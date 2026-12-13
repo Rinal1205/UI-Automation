@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review cases</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr) 410px;gap:20px;align-items:start}
+  @media(max-width:1250px){.layout{grid-template-columns:250px minmax(0,1fr)}.detail{grid-column:1/-1}}
+  @media(max-width:800px){.layout{grid-template-columns:1fr}}
+  .side .card{margin-bottom:18px}
+  .tablewrap{max-height:70vh}
+  td.c{width:28px}td.p{width:44px}td.s{width:112px}
+  .bar{height:6px;background:var(--chip);border-radius:4px;overflow:hidden;margin:2px 0 8px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--action),var(--accent));border-radius:inherit;transform-origin:left;animation:grow 1.1s var(--ease) both}
+  .steps td{font-size:13px}.steps input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]){padding:4px 8px;border-radius:8px;font:12.5px var(--mono)}
+  .kv{display:grid;grid-template-columns:90px 1fr;gap:3px 10px;margin:10px 0;font-size:13px}.kv div:nth-child(odd){color:var(--mute)}
+  .dirty{color:var(--warn);font-size:12px}
+  details summary{cursor:pointer;color:var(--mute);font-size:12px;margin:8px 0}
+  .ringrow{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+  .ringwrap{position:relative;flex:none;width:84px;height:84px}
+  .ring{width:100%;height:100%;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p) * 1%),var(--chip) 0);
+    -webkit-mask:radial-gradient(farthest-side,transparent 72%,#000 73%);mask:radial-gradient(farthest-side,transparent 72%,#000 73%);animation:ringin 1.3s var(--ease) both;filter:drop-shadow(0 0 8px var(--accent-glow))}
+  @keyframes ringin{from{--p:0}}
+  .ringwrap b{position:absolute;inset:0;display:grid;place-items:center;font:600 19px var(--font-heading)}
+  #detail > *{animation:rise .4s var(--ease) both}
+  .detail h2{margin-top:2px}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <section class="hero sm">
+    <span class="eyebrow">Review cases</span>
+    <h1 class="split">Approve the tests <span class="grad">before they run.</span></h1>
+    <p class="lede">Rules draft the cases; the AI step can suggest more. Nothing runs until a person approves it, and your edits survive regeneration.</p>
+  </section>
+  <div class="layout">
+    <aside class="side">
+      <div class="card">
+        <h2>Test suite</h2>
+        <select id="suite" aria-label="Test suite"></select>
+        <div id="sum" class="hint" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:10px"><a id="export" href="#" class="hint">Download JSON</a></div>
+      </div>
+      <div class="card">
+        <h2>Filter</h2>
+        <label class="f" for="show">Show</label><select id="show"></select>
+        <label class="f" for="q">Search</label><input id="q" type="search" placeholder="Title, id, tag…">
+      </div>
+      <div class="card" id="cov"></div>
+    </aside>
+
+    <section>
+      <div class="row" style="margin-bottom:8px">
+        <label class="hint"><input type="checkbox" id="all"> Select shown</label>
+        <button id="bulkOk" class="ok" disabled>Approve selected</button>
+        <button id="bulkNo" class="bad" disabled>Reject selected</button>
+        <button id="bulkDel" class="bad" disabled>Delete selected</button>
+        <span id="msg" role="status" aria-live="polite"></span>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th></th><th>Status</th><th>Pri</th><th>Type</th><th>Case</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="hint" style="margin-top:10px">Keys: <kbd>j</kbd> <kbd>k</kbd> move · <kbd>a</kbd> approve · <kbd>r</kbd> reject · <kbd>n</kbd> needs review</p>
+    </section>
+
+    <section class="detail card" id="detail"><div class="empty">Select a case.</div></section>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+$("#nav").innerHTML = nav("/review");
+const S = {ran: {}, suites: [], path: null, etag: null, suite: null, cov: null, sel: null, picked: new Set(),
+           f: {show: "all", q: ""}, edits: {}};
+const say = (t, cls = "") => { $("#msg").innerHTML = t ? `<span class="${cls}">${esc(t)}</span>` : ""; };
+
+async function loadSuites(keep) {
+  S.suites = await api("/api/suites");
+  const sel = $("#suite");
+  sel.innerHTML = S.suites.length ? S.suites.map(s => `<option value="${esc(s.path)}">${esc(s.name ? `${s.name} · ${s.site}` : s.path)} (${s.needs_review} to review)</option>`).join("") : "";
+  if (!S.suites.length) {
+    $("#rows").innerHTML = "";
+    $("#detail").innerHTML = '<div class="empty">No test suites found here.<br>Create one with <code>designer generate &lt;run folder&gt; -o designer-out</code>, then reload.</div>';
+    return;
+  }
+  const pick = keep && S.suites.some(s => s.path === keep) ? keep : S.suites[0].path;
+  sel.value = pick;
+  await openSuite(pick);
+}
+
+async function openSuite(path) {
+  const d = await api("/api/suite?path=" + encodeURIComponent(path));
+  Object.assign(S, {ran: S.path === path ? S.ran : {}, path, etag: d.etag, suite: d.suite, cov: d.coverage, picked: new Set(), edits: {}});
+  if (!S.suite.cases.some(c => c.id === S.sel)) S.sel = S.suite.cases.length ? S.suite.cases[0].id : null;
+  $("#export").href = "/api/suite/export?path=" + encodeURIComponent(path);
+  renderAll();
+}
+
+const cases = () => S.suite.cases;
+// a suite made by the recorder: "" for the old unsorted folder, the suite's slug for a named suite, null for anything else
+const recordedSlug = () => { const m = /^suites\/([^/]+)\/test_suite\.json$/.exec(S.path || ""); return m ? m[1] : S.suite.suite_id === "recorded" ? "" : null; };
+// one dropdown; each value is "kind:value"
+const matcher = key => {
+  if (key === "all") return () => true;
+  if (key === "status:needs_review") return c => c.review_status === "needs_review" || c.review_status === "pending";
+  const [k, v] = key.split(":");
+  return c => (k === "status" ? c.review_status : k === "prio" ? c.priority : k === "origin" ? c.origin : k === "ran" ? (S.ran[c.id] || {}).status : null) === v;
+};
+const shown = () => {
+  const q = S.f.q.toLowerCase(), m = matcher(S.f.show);
+  return cases().filter(c => m(c) && (!q || [c.title, c.id, ...(c.tags || [])].some(v => (v || "").toLowerCase().includes(q))));
+};
+
+function renderAll() {
+  const cs = cases();
+  const count = st => cs.filter(c => c.review_status === st).length;
+  $("#sum").innerHTML = `${cs.length} cases · ${count("approved")} approved · ${count("needs_review") + count("pending")} to review · ${count("rejected")} rejected`;
+  const n = key => cs.filter(matcher(key)).length;
+  const opt = (key, label) => `<option value="${key}">${label} (${n(key)})</option>`;
+  const origins = [...new Set(cs.map(c => c.origin))].sort();
+  const originName = o => o === "human" ? "Recorded by a person" : o === "ai" ? "AI suggested" : "Generated by rules";
+  $("#show").innerHTML = opt("all", "All cases") +
+    `<optgroup label="Status">${opt("status:needs_review", "Needs review")}${opt("status:approved", "Approved")}${opt("status:rejected", "Rejected")}</optgroup>` +
+    `<optgroup label="Priority">${["P0", "P1", "P2", "P3"].filter(p => n("prio:" + p)).map(p => opt("prio:" + p, p)).join("")}</optgroup>` +
+    `<optgroup label="Origin">${origins.map(o => opt("origin:" + o, originName(o))).join("")}</optgroup>` +
+    (Object.keys(S.ran).length ? `<optgroup label="Last run">${opt("ran:passed", "Passed")}${opt("ran:failed", "Failed")}</optgroup>` : "");
+  $("#show").value = [...$("#show").options].some(o => o.value === S.f.show) ? S.f.show : "all";
+  S.f.show = $("#show").value;
+  renderCov(); renderRows(); renderDetail();
+}
+
+function renderCov() {
+  const c = S.cov;
+  if (!c) { $("#cov").innerHTML = '<h2>Coverage</h2><div class="hint">No coverage.json next to this suite.</div>'; return; }
+  const s = c.summary, pct = s.components_total ? Math.round(100 * s.components_covered / s.components_total) : 0;
+  const reasons = {};
+  (c.uncovered || []).forEach(u => reasons[u.reason] = (reasons[u.reason] || 0) + 1);
+  $("#cov").innerHTML = `<h2>Coverage</h2><div class="ringrow"><div class="ringwrap"><div class="ring" style="--p:${pct}"></div><b class="countup">${pct}%</b></div>
+    <div><b>${s.components_covered}/${s.components_total}</b><div class="hint">components with a test</div></div></div><div class="bar"><i style="width:${pct}%"></i></div>` +
+    Object.entries(s.by_type || {}).map(([t, v]) => `<div class="hint">${esc(t)} ${v.covered}/${v.total}</div>`).join("") +
+    `<details><summary>Not covered (${(c.uncovered || []).length})</summary>` +
+    Object.entries(reasons).map(([r, n]) => `<div class="hint">${esc(r.replace(/_/g, " "))}: ${n}</div>`).join("") +
+    (c.uncovered || []).slice(0, 60).map(u => `<div class="hint">· ${esc(u.type)} ${esc(u.name || "")}</div>`).join("") + `</details>`;
+}
+
+function renderRows() {
+  const rows = shown(), tb = $("#rows");
+  if (!rows.length) { tb.innerHTML = `<tr><td colspan="5" class="empty">${cases().length ? "No cases match the filters." : "This suite has no cases."}</td></tr>`; syncBulk(); return; }
+  tb.innerHTML = rows.map(c => `<tr data-id="${esc(c.id)}" tabindex="0" class="${c.id === S.sel ? "sel" : ""}">
+      <td class="c"><input type="checkbox" aria-label="Select case" ${S.picked.has(c.id) ? "checked" : ""}></td>
+      <td class="s">${badge(c.review_status, "b-" + c.review_status)}${c.enabled ? "" : ' <span class="hint">off</span>'}</td>
+      <td class="p">${esc(c.priority)}</td><td>${esc(c.type)}</td>
+      <td>${esc(c.title)} ${S.ran[c.id] ? badge(S.ran[c.id].status, S.ran[c.id].status === "passed" ? "b-pass" : "b-fail") : ""} ${c.edited ? badge("edited", "b-info") : ""}${c.safety === "destructive" ? " " + badge("destructive", "b-fail") : ""}${c.origin !== "rule" ? " " + badge(c.origin, "b-info") : ""}
+        <div class="hint">${esc(c.id)}</div></td></tr>`).join("");
+  $$("#rows tr").forEach(tr => {
+    tr.onclick = e => { if (e.target.type === "checkbox") { e.target.checked ? S.picked.add(tr.dataset.id) : S.picked.delete(tr.dataset.id); syncBulk(); return; } select(tr.dataset.id); };
+    tr.onkeydown = e => { if (e.key === "Enter") select(tr.dataset.id); };
+  });
+  syncBulk();
+}
+function syncBulk() {
+  const n = S.picked.size;
+  $("#bulkOk").disabled = $("#bulkNo").disabled = !n;
+  $("#bulkOk").textContent = n ? `Approve ${n} selected` : "Approve selected";
+  $("#bulkNo").textContent = n ? `Reject ${n} selected` : "Reject selected";
+  $("#bulkDel").disabled = !n; $("#bulkDel").textContent = n ? `Delete ${n} selected` : "Delete selected";
+  $("#all").checked = shown().length > 0 && shown().every(c => S.picked.has(c.id));
+}
+function select(id) { S.sel = id; S.edits = {}; renderRows(); renderDetail(); }
+
+function renderDetail() {
+  const c = cases().find(x => x.id === S.sel), d = $("#detail");
+  if (!c) { d.innerHTML = '<div class="empty">Select a case.</div>'; return; }
+  const stepRows = c.steps.map(s => {
+    const editable = s.data && s.data.value != null && ["fill", "select", "press", "expect"].includes(s.action);
+    const what = s.expect ? `expect ${s.expect.kind}${s.expect.negate ? " not" : ""} ${s.expect.value ?? ""}` : s.action;
+    return `<tr><td>${s.n}</td><td>${esc(s.description)}<div class="hint">${esc(what)}</div>` +
+      (editable ? `<input type="text" data-step="${s.n}" value="${esc(s.data.value)}" aria-label="Value for step ${s.n}">` : (s.data && s.data.value != null ? `<div class="hint"><code>${esc(s.data.value)}</code></div>` : "")) + `</td></tr>`;
+  }).join("");
+  d.innerHTML = `
+    <h2>Case ${esc(c.id)}</h2>
+    ${c.safety === "destructive" ? '<div class="banner warn"><b>Destructive.</b> This case can change or delete data. It is switched off. Turn it on only for a disposable test environment.</div>' : ""}
+    ${c.description ? `<div class="banner warn">${esc(c.description)}</div>` : ""}
+    <label class="f" for="title">Title</label><input type="text" id="title" value="${esc(c.title)}" maxlength="200">
+    <div class="row" style="margin-top:10px">${badge(c.review_status, "b-" + c.review_status)}
+      <button class="ok" data-st="approved">Approve</button><button class="bad" data-st="rejected">Reject</button><button data-st="needs_review">Needs review</button></div>
+    <div class="row" style="margin-top:8px"><label><input type="checkbox" id="enabled" ${c.enabled ? "checked" : ""}> Enabled (runs when approved)</label>
+      <label class="hint">Priority <select id="prio2">${["P0", "P1", "P2", "P3"].map(p => `<option ${p === c.priority ? "selected" : ""}>${p}</option>`).join("")}</select></label></div>
+    <label class="f" for="exp">Expected result</label><textarea id="exp" maxlength="1000">${esc(c.expected_result)}</textarea>
+    <h2 style="margin-top:14px">Steps</h2>
+    <div class="tablewrap" style="max-height:260px"><table class="steps"><tbody>${stepRows}</tbody></table></div>
+    <div class="kv"><div>Type</div><div>${esc(c.type)}</div><div>Origin</div><div>${esc(c.origin)}${c.ai ? " · " + esc(c.ai.model) : ""}</div>
+      <div>Rule</div><div>${esc(c.rule || "")}</div><div>Page</div><div>${esc(c.page_state.url_pattern)} (${esc(c.page_state.state_id)})</div>
+      <div>Components</div><div>${c.targets.map(t => `<code>${esc(t)}</code>`).join(" ") || "none"}</div>
+      <div>Requirements</div><div>${(c.trace.requirement_ids || []).map(t => `<code>${esc(t)}</code>`).join(" ") || "none"}${recordedSlug() ? ` <a href="/quality?suite=${encodeURIComponent(recordedSlug())}">trace</a>` : ""}</div></div>
+    <div class="row"><button class="primary" id="save" disabled>Save edits</button><span id="dirty" class="dirty"></span></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="delcase" class="bad">Delete this case</button></div>
+    <h2 style="margin-top:14px">Run this case</h2>
+    <div class="row"><button class="primary" id="runcase">Run</button><button id="runwatch">Run and watch</button>
+      ${recordedSlug() !== null ? `<a href="/api/recordings/${encodeURIComponent(c.id)}/export?suite=${encodeURIComponent(recordedSlug())}" download>Download Python</a>` : ""}<span id="runstate" class="hint"></span></div>
+    <div id="runres"></div>`;
+  $("#delcase").onclick = () => deleteCases([c.id]);
+  $("#runcase").onclick = () => runCase(c, false);
+  $("#runwatch").onclick = () => runCase(c, true);
+  if (S.ran[c.id]) showRun(S.ran[c.id]);
+  $$("[data-st]", d).forEach(b => b.onclick = () => patch({review_status: b.dataset.st}));
+  $("#enabled").onchange = e => {
+    if (e.target.checked && c.safety === "destructive") {
+      if (!confirm("This case is destructive. Turn it on only against a disposable test environment. Continue?")) { e.target.checked = false; return; }
+      patch({enabled: true, confirm_destructive: true});
+    } else patch({enabled: e.target.checked});
+  };
+  $("#prio2").onchange = e => patch({priority: e.target.value});
+  const mark = () => {
+    S.edits = {};
+    if ($("#title").value.trim() !== c.title) S.edits.title = $("#title").value;
+    if ($("#exp").value !== c.expected_result) S.edits.expected_result = $("#exp").value;
+    const sd = {};
+    $$("[data-step]", d).forEach(i => { const st = c.steps.find(s => s.n === +i.dataset.step); if (st && i.value !== st.data.value) sd[i.dataset.step] = i.value; });
+    if (Object.keys(sd).length) S.edits.step_data = sd;
+    const n = Object.keys(S.edits).length;
+    $("#save").disabled = !n; $("#dirty").textContent = n ? "Unsaved changes" : "";
+  };
+  $("#title").oninput = $("#exp").oninput = mark;
+  $$("[data-step]", d).forEach(i => i.oninput = mark);
+  $("#save").onclick = () => patch(S.edits, true);
+}
+
+async function runCase(c, headed) {
+  if (Object.keys(S.edits).length) { say("Save your edits first, then run.", "err"); return; }
+  $("#runcase").disabled = $("#runwatch").disabled = true;
+  $("#runstate").textContent = headed ? "Running... a browser window opens" : "Running...";
+  $("#runres").innerHTML = "";
+  try {
+    const r = await api("/api/suite/run-case", jsonBody("POST", {path: S.path, case_id: c.id, headed}));
+    const t = r.tests.find(x => x.case_id === c.id) || r.tests[0] || {};
+    S.ran[c.id] = {status: r.status, message: t.message || r.message, project: r.project, run_id: r.run_id, duration_s: t.duration_s, screenshot: t.screenshot};
+    renderRows(); renderDetail();
+  } catch (e) { $("#runstate").textContent = ""; $("#runcase").disabled = $("#runwatch").disabled = false; say(e.message, "err"); }
+}
+function showRun(r) {
+  $("#runres").innerHTML = `<div style="margin-top:8px">${badge(r.status === "passed" ? "Passed" : "Failed", r.status === "passed" ? "b-pass" : "b-fail")}
+      <span class="hint">${r.duration_s != null ? r.duration_s + " s · " : ""}run ${esc(r.run_id)}</span></div>
+    ${r.message ? `<div class="err" style="margin-top:6px">${esc(r.message)}</div>` : ""}
+    ${r.screenshot ? `<div style="margin-top:8px"><a href="/files/${esc(r.project)}/results/${esc(r.screenshot)}" target="_blank" rel="noopener">
+      <img alt="Screenshot taken at the end of the test" src="/files/${esc(r.project)}/results/${esc(r.screenshot)}" style="max-width:100%;border:1px solid var(--line);border-radius:6px"></a></div>` : ""}
+    <div class="hint" style="margin-top:6px"><a href="/results?project=${encodeURIComponent(r.project)}&run=${encodeURIComponent(r.run_id)}">See it on the Results screen</a></div>`;
+}
+
+async function patch(fields, wording) {
+  const c = cases().find(x => x.id === S.sel);
+  try {
+    const r = await api("/api/suite/case", jsonBody("PATCH", {path: S.path, case_id: c.id, if_match: S.etag, ...fields}));
+    S.etag = r.etag; Object.assign(c, r.case);
+    say(wording ? "Saved. Your edits will be kept when the suite is regenerated." : "Saved", "okmsg");
+    S.edits = {}; renderAll();
+  } catch (e) { fail(e); }
+}
+function fail(e) {
+  if (e.status === 409) { $("#msg").innerHTML = `<span class="err">${esc(e.message)}</span> <button id="reload">Reload</button>`; $("#reload").onclick = () => { say(""); openSuite(S.path); }; }
+  else say(e.message, "err");
+}
+async function bulk(status) {
+  try {
+    const r = await api("/api/suite/bulk", jsonBody("POST", {path: S.path, case_ids: [...S.picked], review_status: status, if_match: S.etag}));
+    S.etag = r.etag; cases().forEach(c => { if (S.picked.has(c.id)) c.review_status = status; });
+    say(`${r.changed} case(s) set to ${status.replace("_", " ")}`, "okmsg"); S.picked = new Set(); renderAll();
+  } catch (e) { fail(e); }
+}
+
+$("#suite").onchange = e => openSuite(e.target.value).catch(fail);
+// delete cases: the ones ticked, or the one open. A recorded suite loses the test files too; a designed suite gets them back when regenerated.
+async function deleteCases(ids) {
+  const recorded = recordedSlug() !== null, n = ids.length;
+  const ask = `Delete ${n === 1 ? "this case" : n + " cases"}${recorded ? ", with the test file and locators" : ""}? This cannot be undone.` +
+    (recorded ? "" : "\n\nIf the suite is generated again, deleted cases come back. To keep a case out for good, reject it instead.");
+  if (!confirm(ask)) return;
+  try {
+    const r = await api("/api/suite/delete-cases", {method: "POST", headers: {"Content-Type": "application/json", "X-Requested-With": "review"},
+      body: JSON.stringify({path: S.path, case_ids: ids, if_match: S.etag})});
+    S.sel = null; say(`${r.deleted} case(s) deleted`, "okmsg"); await loadSuites(S.path);      // reopens the suite once, so ticks made meanwhile are not lost
+  } catch (e) { fail(e); }
+}
+$("#bulkDel").onclick = () => deleteCases([...S.picked]);
+$("#bulkOk").onclick = () => bulk("approved"); $("#bulkNo").onclick = () => bulk("rejected");
+$("#all").onchange = e => { shown().forEach(c => e.target.checked ? S.picked.add(c.id) : S.picked.delete(c.id)); renderRows(); };
+$("#show").onchange = e => { S.f.show = e.target.value; renderAll(); };
+$("#q").oninput = e => { S.f.q = e.target.value; renderRows(); };
+document.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const list = shown(), i = list.findIndex(c => c.id === S.sel);
+  if (e.key === "j" && i < list.length - 1) select(list[i + 1].id);
+  else if (e.key === "k" && i > 0) select(list[i - 1].id);
+  else if (e.key === "a" && S.sel) patch({review_status: "approved"});
+  else if (e.key === "r" && S.sel) patch({review_status: "rejected"});
+  else if (e.key === "n" && S.sel) patch({review_status: "needs_review"});
+});
+loadSuites().catch(fail);
+</script>
+</body>
+</html>

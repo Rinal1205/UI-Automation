@@ -1,0 +1,6 @@
+<!doctype html><html><head><title>Second app</title>
+<script>if (!document.cookie.includes('session=ok')) location.replace('/app/login.html?next=' + encodeURIComponent(location.pathname));</script>
+</head><body><h1>Second app behind the same SSO</h1>
+<button data-expect="button">Do something</button>
+<a href="#" data-expect="link" onclick="document.cookie='session=; path=/; max-age=0'; location.href='/app/login.html'; return false">Sign out</a>
+</body></html>

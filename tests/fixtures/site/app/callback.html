@@ -1,0 +1,5 @@
+<!doctype html><html><head><title>Signing in...</title></head><body><script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('token') === 'ok') document.cookie = 'session=ok; path=/';
+  location.replace(q.get('return') || '/app/dashboard.html');
+</script></body></html>

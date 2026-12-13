@@ -1,0 +1,38 @@
+{
+ "toys": {
+  "4": {
+   "page": "the homepage",
+   "shot": "steps/toys/s4.jpg"
+  },
+  "5": {
+   "page": "the homepage"
+  },
+  "6": {
+   "page": "the homepage"
+  },
+  "7": {
+   "page": "the homepage"
+  },
+  "8": {
+   "page": "the homepage"
+  },
+  "9": {
+   "page": "the homepage"
+  },
+  "11": {
+   "page": "the homepage"
+  },
+  "12": {
+   "page": "the homepage"
+  },
+  "13": {
+   "page": "the homepage"
+  },
+  "15": {
+   "page": "the homepage"
+  },
+  "1": {
+   "shot": "steps/toys/s1.jpg"
+  }
+ }
+}

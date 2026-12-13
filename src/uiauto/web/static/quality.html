@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+  .bar select{width:auto;min-width:240px}
+  .tabs3{display:flex;gap:7px;margin:14px 0 0}
+  .tabs3 button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  .tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0 12px}
+  .tools .sp{flex:1}.tools input{width:auto;min-width:200px;flex:0 1 260px}.tools select{width:auto;min-width:140px}
+  td.n{max-width:320px}
+  .tc{display:inline-flex;align-items:center;gap:6px;margin:2px 6px 2px 0;padding:2px 10px;border-radius:99px;background:var(--chip);font-size:12.5px;white-space:nowrap}
+  .tc i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+  .tc.passed i{background:var(--ok)}.tc.failed i{background:var(--bad)}.tc.not_run i{background:var(--warn)}
+  .st{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+  .st.passed{background:var(--okbg);color:var(--ok)}.st.failed{background:var(--badbg);color:var(--bad)}
+  .st.not_run{background:var(--warnbg);color:var(--warn)}.st.not_covered{background:var(--chip);color:var(--mute)}
+  .sev{font-size:12px;font-weight:600}.sev.critical,.sev.major{color:var(--bad)}.sev.minor{color:var(--warn)}.sev.trivial{color:var(--mute)}
+  .ds{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--chip)}
+  .ds.open,.ds.reopened{background:var(--badbg);color:var(--bad)}.ds.in_progress{background:var(--warnbg);color:var(--warn)}
+  .ds.fixed{background:var(--accent-soft);color:var(--accent)}.ds.closed{background:var(--okbg);color:var(--ok)}
+  tr.clk{cursor:pointer}tr.clk:hover td{background:var(--hover)}
+  .gap{margin-top:22px}.gap h2{font-size:15px}
+  dialog.dlg{width:min(620px,95vw);max-height:92vh;overflow:auto;border:1px solid var(--line2);border-radius:16px;background:var(--raise);color:var(--ink);padding:22px}
+  dialog.dlg::backdrop{background:rgba(1,10,34,.72);backdrop-filter:blur(3px)}
+  dialog.dlg h2{margin:0 0 6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+  .pick{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:6px}
+  .pick label{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:13.5px;cursor:pointer}
+  .hist{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:1px solid var(--line2);font-size:13px}
+  .hist li{margin:0 0 8px;position:relative}.hist li::before{content:"";position:absolute;left:-19px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .hist time{color:var(--mute);font-size:12px;margin-right:8px}
+  .ev img{max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+  .msg{margin-top:10px;font-size:13px;min-height:1.3em}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <section class="hero sm">
+    <span class="eyebrow">Quality</span>
+    <h1 class="split">Every requirement, <span class="grad">traced to a result.</span></h1>
+    <p class="lede">List what the application must do, link the tests that check it, and see at a glance what passed, what failed and what no test covers. Failed tests become defects you can follow to closure.</p>
+  </section>
+  <div class="bar"><label for="suite" class="hint">Test suite</label><select id="suite" aria-label="Test suite"></select><span class="hint" id="site"></span></div>
+  <div class="tabs3" role="tablist"><button data-t="rtm" role="tab">Traceability matrix</button><button data-t="defects" role="tab">Defects</button></div>
+  <section class="card" id="view" style="margin-top:14px"><div class="empty">Loading…</div></section>
+</main>
+<script src="/static/common.js"></script>
+<script>
+$("#nav").innerHTML = nav("/quality");
+const hdr = {"Content-Type": "application/json", "X-Requested-With": "quality"};
+const sendJson = (m, body) => ({method: m, headers: hdr, body: JSON.stringify(body)});
+const LBL = {passed: "Passed", failed: "Failed", not_run: "Not run", not_covered: "Not covered", open: "Open", in_progress: "In progress", fixed: "Fixed (retest)", closed: "Closed", reopened: "Reopened", rejected: "Rejected"};
+const lbl = k => LBL[k] || String(k).replace(/_/g, " ");
+const P = new URLSearchParams(location.search);
+const S = {suites: [], suite: "", tab: P.get("tab") === "defects" ? "defects" : "rtm", rtm: null, defects: null, dq: {status: "", severity: "", q: ""}};
+const base = () => `/api/test-suites/${encodeURIComponent(S.suite)}`;
+const when = iso => { try { return fmtTime(new Date(iso)); } catch { return iso || ""; } };
+
+async function init() {
+  S.suites = (await api("/api/test-suites")).suites;
+  const sel = $("#suite");
+  if (!S.suites.length) {
+    sel.innerHTML = ""; $("#view").innerHTML = '<div class="empty">No test suites yet.<br>Create one on the <a href="/record">Record</a> screen. Requirements and defects are kept per suite, for one website each.</div>'; return;
+  }
+  const want = P.get("suite") || (() => { try { return localStorage.getItem("q-suite"); } catch { return ""; } })();
+  S.suite = S.suites.some(s => s.slug === want) ? want : S.suites[0].slug;
+  sel.innerHTML = S.suites.map(s => `<option value="${esc(s.slug)}">${esc(s.name)}</option>`).join("");
+  sel.value = S.suite;
+  await load();
+  if (P.get("new") && S.tab === "defects") defectDialog({case_id: P.get("case"), run_id: P.get("run")});
+}
+$("#suite").onchange = e => { S.suite = e.target.value; try { localStorage.setItem("q-suite", S.suite); } catch {} load().catch(fail); };
+$$(".tabs3 button").forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); });
+const fail = e => { $("#view").innerHTML = `<p class="err">${esc(e.message)}</p>`; };
+
+async function load() {
+  const s = S.suites.find(x => x.slug === S.suite); $("#site").textContent = s ? s.site : "";
+  [S.rtm, S.defects] = await Promise.all([api(base() + "/rtm"), api(base() + "/defects")]);
+  render();
+}
+function render() {
+  $$(".tabs3 button").forEach(b => { b.classList.toggle("on", b.dataset.t === S.tab); b.setAttribute("aria-selected", b.dataset.t === S.tab); });
+  const open = S.defects.defects.filter(d => ["open", "in_progress", "reopened"].includes(d.status)).length;
+  $('.tabs3 button[data-t="defects"]').textContent = `Defects${open ? ` (${open} open)` : ""}`;
+  (S.tab === "rtm" ? renderRtm : renderDefects)();
+}
+
+// ---------------------------------------------------------------- requirements and the matrix ---------------------------
+function renderRtm() {
+  const m = S.rtm, sm = m.summary, v = $("#view");
+  const tiles = [[sm.requirements, "requirements"], [sm.coverage_pct + "%", "covered by a test"], [sm.passed, "passed"], [sm.failed, "failed"], [sm.not_run, "not run yet"], [sm.not_covered, "without a test"], [sm.open_defects, "open defects"]];
+  v.innerHTML = `<div class="tiles">${tiles.map(([n, t]) => `<div class="tile"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join("")}</div>
+    <div class="tools"><button class="primary" id="addreq">Add requirement</button><span class="sp"></span>${m.requirements.length ? '<button type="button" id="delallreq" class="linkbtn">Delete all requirements</button>' : ""}<a class="btnlink" href="${esc(base())}/rtm.csv" download>Download RTM (.csv)</a></div>` +
+    (m.requirements.length ? `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Result</th><th>Tests</th><th>Open defects</th><th></th></tr></thead><tbody>` +
+      m.requirements.map(r => `<tr><td class="n"><b>${esc(r.id)}</b></td><td class="n" style="white-space:normal">${esc(r.title)}${r.description ? `<div class="hint">${esc(r.description)}</div>` : ""}</td>
+        <td>${esc(r.priority)}</td><td><span class="st ${esc(r.status)}">${esc(lbl(r.status))}</span></td>
+        <td>${r.cases.map(c => `<span class="tc ${esc(c.result)}" title="${esc(c.title)} · ${esc(lbl(c.result))}"><i></i>${esc(c.id)}</span>`).join("") || '<span class="hint">none</span>'}</td>
+        <td>${r.open_defects.map(d => `<a href="#" data-d="${esc(d)}">${esc(d)}</a>`).join(", ") || ""}</td>
+        <td style="white-space:nowrap"><button data-link="${esc(r.id)}">Link tests</button> <button data-edit="${esc(r.id)}">Edit</button> <button data-del="${esc(r.id)}" class="linkbtn">Delete</button></td></tr>`).join("") +
+      `</tbody></table></div>` : '<div class="empty">No requirements yet. Add what the application must do, one per row, then link the tests that check it.</div>') +
+    (m.unlinked_cases.length ? `<div class="gap"><h2>Tests with no requirement (${m.unlinked_cases.length})</h2><div class="hint">These run, but nothing says what they prove. Link each to a requirement.</div>
+      <div class="tablewrap" style="margin-top:8px"><table><tbody>${m.unlinked_cases.map(c => `<tr><td class="n"><span class="tc ${esc(c.result)}"><i></i>${esc(c.id)}</span> ${esc(c.title)}</td>
+        <td style="width:260px"><select data-case="${esc(c.id)}" aria-label="Link ${esc(c.id)} to a requirement"><option value="">Link to a requirement…</option>${m.requirements.map(r => `<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.title.slice(0, 50))}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div></div>` : "");
+  $("#addreq").onclick = () => reqDialog();
+  if ($("#delallreq")) $("#delallreq").onclick = () => deleteAll("requirements", m.requirements.length, "Its links to tests are removed. The tests and defects stay.");
+  $$("[data-edit]").forEach(b => b.onclick = () => reqDialog(m.requirements.find(r => r.id === b.dataset.edit)));
+  $$("[data-link]").forEach(b => b.onclick = () => linkDialog(m.requirements.find(r => r.id === b.dataset.link)));
+  $$("[data-del]").forEach(b => b.onclick = async () => {
+    const r = m.requirements.find(x => x.id === b.dataset.del);
+    if (!confirm(`Delete ${r.id} “${r.title}”? Its links to tests are removed. The tests and defects stay.`)) return;
+    try { await api(`${base()}/requirements/${r.id}`, {method: "DELETE", headers: hdr}); toast("Requirement deleted"); await load(); } catch (e) { toast(e.message, 5000); }
+  });
+  $$("[data-d]").forEach(a => a.onclick = e => { e.preventDefault(); S.tab = "defects"; S.dq = {status: "", severity: "", q: a.dataset.d}; render(); });
+  $$("select[data-case]").forEach(sl => sl.onchange = async () => {
+    if (!sl.value) return;
+    const r = m.requirements.find(x => x.id === sl.value);
+    try { await api(`${base()}/requirements/${r.id}/cases`, sendJson("PUT", {case_ids: [...r.cases.map(c => c.id), sl.dataset.case]})); toast("Linked"); await load(); } catch (e) { toast(e.message, 5000); }
+  });
+}
+
+async function deleteAll(what, n, extra) {
+  if (!confirm(`Delete all ${n} ${what} of this suite? ${extra} This cannot be undone.`)) return;
+  try { await api(`${base()}/${what}?confirm=all`, {method: "DELETE", headers: hdr}); toast(`All ${what} deleted`); await load(); }
+  catch (e) { toast("Could not delete: " + e.message, 5000); }
+}
+
+function dialog(html) {
+  $$("dialog.dlg").forEach(d => d.remove());
+  const d = document.createElement("dialog"); d.className = "dlg"; d.innerHTML = html; document.body.appendChild(d);
+  d.addEventListener("close", () => d.remove()); d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.showModal(); return d;
+}
+function reqDialog(r) {
+  const d = dialog(`<form id="f" autocomplete="off"><h2>${r ? "Edit " + esc(r.id) : "New requirement"}</h2>
+    <label class="f" for="rt">Requirement</label><input id="rt" maxlength="300" required placeholder="A customer can add a product to the cart" value="${esc(r ? r.title : "")}">
+    <label class="f" for="rd">Details <span class="hint">(optional)</span></label><textarea id="rd" maxlength="3000">${esc(r ? r.description : "")}</textarea>
+    <label class="f" for="rp">Priority</label><select id="rp">${["P0", "P1", "P2", "P3"].map(p => `<option ${r && r.priority === p || !r && p === "P1" ? "selected" : ""}>${p}</option>`).join("")}</select>
+    <div class="msg err" id="m"></div><div class="row" style="margin-top:12px"><button class="primary" type="submit">${r ? "Save" : "Add requirement"}</button><button type="button" id="x">Cancel</button></div></form>`);
+  d.querySelector("#x").onclick = () => d.close();
+  d.querySelector("#f").onsubmit = async e => {
+    e.preventDefault();
+    const body = {title: d.querySelector("#rt").value, description: d.querySelector("#rd").value, priority: d.querySelector("#rp").value};
+    try { await api(r ? `${base()}/requirements/${r.id}` : `${base()}/requirements`, sendJson(r ? "PATCH" : "POST", body)); d.close(); toast(r ? "Saved" : "Requirement added"); await load(); }
+    catch (er) { d.querySelector("#m").textContent = er.message; }
+  };
+  d.querySelector("#rt").focus();
+}
+function linkDialog(r) {
+  const have = new Set(r.cases.map(c => c.id));
+  const d = dialog(`<form id="f"><h2>Tests that check ${esc(r.id)}</h2><div class="hint">${esc(r.title)}</div>
+    <div class="pick">${S.rtm.all_cases.map(c => `<label><input type="checkbox" value="${esc(c.id)}" ${have.has(c.id) ? "checked" : ""}> <span>${esc(c.title)} <span class="hint">${esc(c.id)}</span></span></label>`).join("") || '<span class="hint">This suite has no tests yet. Record one first.</span>'}</div>
+    <div class="msg err" id="m"></div><div class="row" style="margin-top:12px"><button class="primary" type="submit">Save links</button><button type="button" id="x">Cancel</button></div></form>`);
+  d.querySelector("#x").onclick = () => d.close();
+  d.querySelector("#f").onsubmit = async e => {
+    e.preventDefault();
+    try { await api(`${base()}/requirements/${r.id}/cases`, sendJson("PUT", {case_ids: [...d.querySelectorAll("input:checked")].map(i => i.value)})); d.close(); toast("Links saved"); await load(); }
+    catch (er) { d.querySelector("#m").textContent = er.message; }
+  };
+}
+
+// ---------------------------------------------------------------- defects ---------------------------------------------
+function renderDefects() {
+  const v = $("#view"), D = S.defects, f = S.dq;
+  const rows = D.defects.filter(d => (!f.status || d.status === f.status) && (!f.severity || d.severity === f.severity) &&
+    (!f.q || [d.id, d.title, d.case_id, d.assignee, d.reason, ...(d.requirement_ids || [])].some(x => String(x || "").toLowerCase().includes(f.q.toLowerCase()))));
+  const count = s => D.defects.filter(d => d.status === s).length;
+  const opts = (arr, cur, all) => `<option value="">${all}</option>` + arr.map(x => `<option value="${esc(x)}" ${cur === x ? "selected" : ""}>${esc(lbl(x))}</option>`).join("");
+  v.innerHTML = `<div class="tiles">${[["open", "open"], ["in_progress", "in progress"], ["fixed", "fixed, to retest"], ["reopened", "reopened"], ["closed", "closed"]].map(([k, t]) => `<div class="tile"><b>${count(k)}</b><span>${t}</span></div>`).join("")}</div>
+    <div class="tools"><button class="primary" id="newdef">Log defect</button>
+      <input type="search" id="dq" placeholder="Search id, title, test, requirement…" value="${esc(f.q)}">
+      <select id="ds" aria-label="Status">${opts(D.statuses, f.status, "Any status")}</select><select id="dv" aria-label="Severity">${opts(D.severities, f.severity, "Any severity")}</select>
+      <span class="sp"></span>${D.defects.length ? '<button type="button" id="delalldef" class="linkbtn">Delete all defects</button>' : ""}<a class="btnlink" href="${esc(base())}/defects.csv" download>Download defects (.csv)</a></div>` +
+    (rows.length ? `<div class="tablewrap"><table><thead><tr><th>ID</th><th>Defect</th><th>Severity</th><th>Status</th><th>Test</th><th>Requirements</th><th>Updated</th></tr></thead><tbody>` +
+      rows.map(d => `<tr class="clk" data-id="${esc(d.id)}" tabindex="0"><td class="n"><b>${esc(d.id)}</b></td><td class="n" style="white-space:normal">${esc(d.title)}${d.reason ? `<div class="hint">${esc(d.reason)}</div>` : ""}</td>
+        <td><span class="sev ${esc(d.severity)}">${esc(d.severity)}</span></td><td><span class="ds ${esc(d.status)}">${esc(lbl(d.status))}</span></td>
+        <td class="n">${esc(d.case_id || "")}</td><td class="n">${esc((d.requirement_ids || []).join(", "))}</td><td class="n">${esc(when(d.updated_at))}</td></tr>`).join("") + `</tbody></table></div>`
+      : `<div class="empty">${D.defects.length ? "No defects match the filters." : "No defects yet. When a test fails, log it as a defect from its failure on the Results screen, or here."}</div>`);
+  $("#newdef").onclick = () => defectDialog({});
+  if ($("#delalldef")) $("#delalldef").onclick = () => deleteAll("defects", D.defects.length, "Their history goes with them.");
+  $("#dq").oninput = e => { f.q = e.target.value; renderDefects(); const i = $("#dq"); i.focus(); i.setSelectionRange(f.q.length, f.q.length); };
+  $("#ds").onchange = e => { f.status = e.target.value; renderDefects(); };
+  $("#dv").onchange = e => { f.severity = e.target.value; renderDefects(); };
+  $$("tr.clk").forEach(tr => { tr.onclick = () => defectView(tr.dataset.id); tr.onkeydown = e => { if (e.key === "Enter") defectView(tr.dataset.id); }; });
+}
+
+function defectDialog(pre) {
+  const cases = S.rtm.all_cases;
+  const c0 = cases.find(c => c.id === pre.case_id);
+  const d = dialog(`<form id="f" autocomplete="off"><h2>Log a defect</h2>
+    ${pre.run_id ? `<div class="hint">From the failed run <b>${esc(pre.run_id)}</b>. The error, the failing step and the screenshot are attached for you.</div>` : ""}
+    <label class="f" for="dt">Title</label><input id="dt" maxlength="300" required placeholder="Cart does not update after adding a product" value="${esc(c0 ? "Test failed: " + c0.title : "")}">
+    <div class="two"><div><label class="f" for="dv2">Severity</label><select id="dv2">${["critical", "major", "minor", "trivial"].map(s => `<option ${s === "major" ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+      <div><label class="f" for="dc">Found by test</label><select id="dc"><option value="">No test</option>${cases.map(c => `<option value="${esc(c.id)}" ${pre.case_id === c.id ? "selected" : ""}>${esc(c.title)}</option>`).join("")}</select></div></div>
+    <label class="f" for="dd">What is wrong</label><textarea id="dd" maxlength="5000"></textarea>
+    <div class="two"><div><label class="f" for="de">Expected</label><input id="de" maxlength="1000"></div><div><label class="f" for="da">Actual</label><input id="da" maxlength="1000"></div></div>
+    <label class="f" for="dn">Assigned to <span class="hint">(optional)</span></label><input id="dn" maxlength="120">
+    <div class="msg err" id="m"></div><div class="row" style="margin-top:12px"><button class="primary" type="submit">Log defect</button><button type="button" id="x">Cancel</button></div></form>`);
+  d.querySelector("#x").onclick = () => d.close();
+  d.querySelector("#f").onsubmit = async e => {
+    e.preventDefault();
+    const cid = d.querySelector("#dc").value || null;
+    const body = {title: d.querySelector("#dt").value, severity: d.querySelector("#dv2").value, case_id: cid, run_id: cid && pre.case_id === cid ? pre.run_id : null,
+      description: d.querySelector("#dd").value, expected: d.querySelector("#de").value, actual: d.querySelector("#da").value, assignee: d.querySelector("#dn").value};
+    try { const r = await api(base() + "/defects", sendJson("POST", body)); d.close(); toast(`${r.id} logged`); S.tab = "defects"; await load(); defectView(r.id); }
+    catch (er) { d.querySelector("#m").textContent = er.message; }
+  };
+  d.querySelector("#dt").focus();
+}
+
+function defectView(id) {
+  const x = S.defects.defects.find(d => d.id === id); if (!x) return;
+  const ev = x.evidence || {}, pj = `/files/suites/${encodeURIComponent(S.suite)}/results/`;
+  const next = {open: ["in_progress", "fixed", "rejected"], in_progress: ["fixed", "open", "rejected"], fixed: ["closed", "reopened"], reopened: ["in_progress", "fixed"], closed: ["reopened"], rejected: ["open"]}[x.status] || [];
+  const d = dialog(`<h2>${esc(x.id)} <span class="ds ${esc(x.status)}">${esc(lbl(x.status))}</span> <span class="sev ${esc(x.severity)}">${esc(x.severity)}</span></h2>
+    <div style="font-weight:600;margin:4px 0 8px">${esc(x.title)}</div>
+    <div class="kv" style="display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:13px">
+      ${x.case_id ? `<div class="hint">Test</div><div>${esc(x.case_id)}${x.run_id ? ` <span class="hint">· run ${esc(x.run_id)}</span>` : ""}</div>` : ""}
+      ${(x.requirement_ids || []).length ? `<div class="hint">Requirements</div><div>${esc(x.requirement_ids.join(", "))}</div>` : ""}
+      ${x.reason ? `<div class="hint">Likely reason</div><div>${esc(x.reason)}</div>` : ""}${x.failed_at ? `<div class="hint">Failed at</div><div>${esc(x.failed_at)}</div>` : ""}
+      ${x.assignee ? `<div class="hint">Assigned to</div><div>${esc(x.assignee)}</div>` : ""}
+      ${x.expected ? `<div class="hint">Expected</div><div>${esc(x.expected)}</div>` : ""}${x.actual ? `<div class="hint">Actual</div><div>${esc(x.actual)}</div>` : ""}</div>
+    ${x.description ? `<p style="white-space:pre-wrap;font-size:13.5px">${esc(x.description)}</p>` : ""}
+    ${x.error ? `<details><summary>Error details</summary><pre>${esc(x.error)}</pre></details>` : ""}
+    <div class="ev">${ev.screenshot ? `<a href="${esc(pj + ev.screenshot)}" target="_blank" rel="noopener"><img alt="Screenshot taken when the test failed" src="${esc(pj + ev.screenshot)}"></a>` : ""}
+      ${ev.trace ? `<div style="margin-top:8px"><a href="${esc(pj + ev.trace)}" download>Download trace</a></div>` : ""}</div>
+    <h2 style="font-size:14px;margin:16px 0 0">History</h2>
+    <ul class="hist">${[...x.history].reverse().map(h => `<li><time>${esc(when(h.at))}</time>${esc(h.event)}</li>`).join("")}</ul>
+    <label class="f" for="nn">Add a note <span class="hint">(optional)</span></label><input id="nn" maxlength="1000" placeholder="What was found or done">
+    <div class="msg err" id="m"></div>
+    <div class="row" style="margin-top:10px">${next.map(s => `<button type="button" data-s="${s}" class="${s === "fixed" || s === "closed" ? "primary" : ""}">Mark ${esc(lbl(s))}</button>`).join("")}
+      <button type="button" id="note">Save note</button><span style="margin-left:auto"></span><button type="button" id="del" class="linkbtn">Delete</button><button type="button" id="x">Close</button></div>
+    ${x.status === "fixed" ? '<div class="hint" style="margin-top:8px">Run its test again: it passes → closed, fails → reopened, automatically.</div>' : ""}`);
+  const patch = async body => {
+    try { await api(`${base()}/defects/${x.id}`, sendJson("PATCH", body)); d.close(); await load(); defectView(x.id); } catch (er) { d.querySelector("#m").textContent = er.message; }
+  };
+  d.querySelector("#x").onclick = () => d.close();
+  d.querySelectorAll("[data-s]").forEach(b => b.onclick = () => patch({status: b.dataset.s, note: d.querySelector("#nn").value}));
+  d.querySelector("#note").onclick = () => { if (d.querySelector("#nn").value.trim()) patch({note: d.querySelector("#nn").value}); };
+  d.querySelector("#del").onclick = async () => {
+    if (!confirm(`Delete ${x.id}? This cannot be undone.`)) return;
+    try { await api(`${base()}/defects/${x.id}`, {method: "DELETE", headers: hdr}); d.close(); toast("Defect deleted"); await load(); } catch (er) { toast(er.message, 5000); }
+  };
+}
+
+init().catch(fail);
+</script>
+</body>
+</html>

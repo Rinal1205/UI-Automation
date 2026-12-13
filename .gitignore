@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.sessions/
+.test_sessions*/
+.test_output/
+output/
+.env
+
+.venv/
+suites/*/results/
+suites/*/reports/
+suites/*/__pycache__/
+recorded_tests.zip
+*.pyc

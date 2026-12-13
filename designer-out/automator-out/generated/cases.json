@@ -1,0 +1,22 @@
+{
+  "suite_id": "suite_beb56f6599",
+  "cases": [
+    {
+      "id": "tc_6ae20d1a93",
+      "title": "'Feedback': submit with valid data",
+      "priority": "P1",
+      "tags": [
+        "form_submit"
+      ],
+      "safety": "destructive",
+      "origin": "rule",
+      "page_key": "app_dashboard_html_authenticated",
+      "module": "test_app_dashboard_html_authenticated",
+      "func": "test_tc_6ae20d1a93",
+      "authenticated": true,
+      "url": "http://127.0.0.1:37547/app/dashboard.html",
+      "state_id": "authenticated",
+      "captured_at": "2026-11-30T14:58:04.268399+00:00"
+    }
+  ]
+}

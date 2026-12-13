@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:850px){.layout{grid-template-columns:1fr}}
+  aside .card + .card{margin-top:18px}
+  pre.code{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;max-height:52vh;font-size:12.5px;line-height:1.6;margin:10px 0}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 10px;margin:0 -10px;border-radius:11px;cursor:pointer;border:1px solid transparent;transition:background .2s,transform .2s var(--ease),border-color .2s}
+  .item:hover{background:var(--hover);transform:translateX(3px)}
+  .item.on{font-weight:500;background:var(--accent-soft);border-color:var(--accent)}
+  .item .hint{white-space:nowrap}
+  /* steps as a timeline */
+  ol.steps{list-style:none;margin:14px 0 8px;padding:0 0 0 4px;position:relative}
+  ol.steps::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--accent),var(--line2) 60%,transparent)}
+  ol.steps li{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0 8px 26px;font-size:13.5px;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*35ms)}
+  ol.steps li::before{content:"";position:absolute;left:5px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  ol.steps li b{color:var(--mute);font-weight:500}
+  ol.steps li.check::before{border-color:var(--ok);background:var(--okbg)}
+  ol.steps li.check b{color:var(--ok)}
+  ol.steps li.check span{color:var(--ink2)}
+  button.shot{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:9px;color:var(--mute);margin-top:-3px}
+  button.shot:hover,button.shot:focus-visible{color:var(--accent);border-color:var(--accent)}
+  button.shot svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #shotdlg{width:min(1000px,95vw);max-height:94vh;overflow:auto;border:1px solid var(--line2);border-radius:16px;background:var(--raise);color:var(--ink);padding:18px}
+  #shotdlg::backdrop{background:rgba(1,10,34,.72);backdrop-filter:blur(3px)}
+  #shotdlg img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+  pre.feature{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;font:13px/1.7 var(--mono);margin:12px 0;white-space:pre-wrap}
+  a.btnlink{border:1px solid var(--line2);border-radius:11px;padding:7px 14px;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:500;transition:border-color .2s,background .2s}
+  a.btnlink:hover{border-color:var(--accent);background:var(--raise2)}
+  .tabs2{display:flex;gap:7px;margin-top:14px}
+  .tabs2 button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  /* open in Playwright / Selenium / Cypress */
+  .openin{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .openin>span{font-size:12.5px;color:var(--mute);margin-right:2px}
+  .openin button{border-radius:99px;padding:4px 13px;font-size:13px}
+  .openin button.on,.langs .chip.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  .langs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 0}
+  .langs .chip{cursor:pointer;font:inherit;font-size:13px}
+  .warnbox{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--warnbg);border:1px solid var(--warn);font-size:13px}
+  .warnbox b{color:var(--warn)}.warnbox ul{margin:6px 0 0;padding-left:18px}
+  .howto{margin-top:12px;font-size:13px}.howto pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;overflow:auto;font-size:12.5px}
+  .howto .hint{margin:6px 0 0}
+  .rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:9px;animation:recp 1.2s ease-in-out infinite}
+  @keyframes recp{0%,100%{box-shadow:0 0 0 0 rgba(255,99,88,.55)}50%{box-shadow:0 0 0 7px rgba(255,99,88,0)}}
+  #msg{margin-top:14px;font-size:13px}
+  .linkbtn{background:none;border:0;padding:6px 8px;font-size:12.5px;color:var(--mute);cursor:pointer;border-radius:8px}
+  .linkbtn:hover,.linkbtn:focus-visible{color:var(--bad);background:var(--badbg)}
+  #newdlg{width:min(460px,94vw);border:1px solid var(--line2);border-radius:16px;background:var(--raise);color:var(--ink);padding:22px}
+  #newdlg::backdrop{background:rgba(1,10,34,.72);backdrop-filter:blur(3px)}
+  #newdlg h2{margin:0 0 4px}
+  .moverow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.moverow select{width:auto;min-width:180px}
+  #res img{animation:rise .5s var(--ease) both}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <section class="hero sm">
+    <span class="eyebrow">Record</span>
+    <h1 class="split">Show it once. <span class="grad">Keep it as code.</span></h1>
+    <p class="lede">Click through your app in a real browser. Each step is saved as a test, with checks added from what the page did. Open it as Playwright, Selenium or Cypress code that drops into any project.</p>
+  </section>
+  <div class="layout">
+    <aside>
+      <div class="card" id="suitecard">
+        <h2>Test suite</h2>
+        <select id="suite" aria-label="Test suite"></select>
+        <div class="hint" id="suiteinfo" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:10px"><button type="button" id="newsuite" class="primary">New suite</button><button type="button" id="delsuite" class="linkbtn" hidden>Delete suite</button></div>
+        <div id="sortbox" class="warnbox" hidden><b>Some tests are not in a suite</b>
+          <div class="hint" style="margin-top:4px">These were recorded before suites existed. One click gives each website its own suite and moves its tests there.</div>
+          <button type="button" id="sortbtn" style="margin-top:8px">Sort them into suites by website</button></div>
+      </div>
+      <form class="card ai" id="form" autocomplete="off">
+        <h2>Record a test</h2>
+        <label class="f" for="url">Page to record <span class="hint" id="urlhint"></span></label>
+        <input id="url" type="url" required placeholder="https://example.com">
+        <label class="f" for="name">Test name (optional)</label>
+        <input id="name" type="text" placeholder="search_paintbrush" maxlength="60">
+        <div class="row" style="margin-top:14px"><label class="inline"><input type="checkbox" id="checks" checked> Add checks automatically</label></div>
+        <div class="hint" style="margin-top:4px">Replays your steps once to see what each one produced (page address, title, values, text), and adds checks for them. A screenshot of every step is always saved with the test.</div>
+        <button class="cta block" id="go" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg>Open browser and record</button>
+        <p class="hint">A browser window opens on the URL. Click, type and select as a user would. Close the window when you finish.</p>
+        <p class="hint">Passwords you type are never saved in the test. The file reads them from the environment variable <code>UIAUTO_PASSWORD</code>.</p>
+        <div id="msg" role="status" aria-live="polite"></div>
+      </form>
+      <div class="card"><div class="row" style="justify-content:space-between"><h2 id="listh" style="margin:0">Recorded tests</h2><button type="button" id="delalltests" class="linkbtn" hidden>Delete all</button></div><div class="row" style="margin-bottom:8px" id="zip" hidden><a id="zipa" href="/api/recordings.zip" download class="hint">Download all as .zip</a></div><div id="list"><span class="hint">None yet.</span></div></div>
+    </aside>
+    <section class="card" id="view"><div class="empty">Record a flow, or pick one to see its steps and code.</div></section>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+$("#nav").innerHTML = nav("/record");
+let current = null, tab = "steps";
+let suite = "", suites = [], unsorted = null;                // suite = the chosen suite's slug; "" is the old unsorted folder
+try { const q = new URLSearchParams(location.search).get("suite"); suite = q !== null ? q : (localStorage.getItem("rec-suite") || ""); } catch {}
+// an address for the chosen suite
+const u = (path, params = {}) => { const p = new URLSearchParams(params); if (suite) p.set("suite", suite); const q = p.toString(); return path + (q ? "?" + q : ""); };
+const curSuite = () => suites.find(s => s.slug === suite) || null;
+const sameSite = (a, b) => { try { const x = new URL(a), y = new URL(b); return x.origin.replace("//www.", "//") === y.origin.replace("//www.", "//"); } catch { return false; } };
+const hdr = {"Content-Type": "application/json", "X-Requested-With": "recorder"};
+
+async function loadSuites(pick) {
+  const d = await api("/api/test-suites");
+  suites = d.suites; unsorted = d.unsorted;
+  if (pick !== undefined) suite = pick;
+  if (suite !== "" && !suites.some(s => s.slug === suite)) suite = "";
+  if (suite === "" && suites.length && !(unsorted && unsorted.cases)) suite = suites[0].slug;   // nothing in the old folder: open the first suite
+  const opts = suites.map(s => `<option value="${esc(s.slug)}">${esc(s.name)} · ${s.cases} test${s.cases === 1 ? "" : "s"}</option>`);
+  if (unsorted) opts.push(`<option value="">${esc(unsorted.name)} · ${unsorted.cases} test${unsorted.cases === 1 ? "" : "s"}</option>`);
+  $("#suite").innerHTML = opts.join("") || '<option value="">No suites yet</option>';
+  $("#suite").value = suite;
+  try { localStorage.setItem("rec-suite", suite); } catch {}
+  const s = curSuite();
+  $("#suiteinfo").innerHTML = s ? `For <b>${esc(s.site)}</b> · ${s.cases} test${s.cases === 1 ? "" : "s"} · ${s.runs} run${s.runs === 1 ? "" : "s"}
+      ${s.runs ? ` · <a href="/results?project=${encodeURIComponent(s.folder)}">see the runs</a>` : ""} · <a href="/review">review cases</a>`
+    : suites.length ? "These tests are not in a suite yet. Pick a suite to record new tests, or sort them below." : "Create a suite for the website you want to test. Its tests and every run are kept under it.";
+  $("#delsuite").hidden = !s;
+  $("#sortbox").hidden = !(unsorted && unsorted.cases);
+  $("#listh").textContent = s ? `Tests in “${s.name}”` : "Recorded tests";
+  // recording needs a suite: a suite is for one website
+  const can = !!s;
+  $("#go").disabled = !can; $("#url").disabled = !can; $("#name").disabled = !can;
+  if (s && (!$("#url").value || !sameSite($("#url").value, s.site) || $("#url").dataset.suite !== suite)) { $("#url").value = s.url; $("#url").dataset.suite = suite; }
+  $("#urlhint").textContent = s ? `(must be on ${s.site})` : "";
+  refreshZip();
+}
+
+$("#delalltests").onclick = async () => {
+  const s = curSuite(), n = $$("#list .item").length;
+  if (!n || !confirm(`Delete all ${n} test${n === 1 ? "" : "s"}${s ? ` in “${s.name}”` : ""}, with their test files? Runs already made are kept. This cannot be undone.`)) return;
+  try { await api(u("/api/recordings", {confirm: "all"}), {method: "DELETE", headers: hdr}); toast("Tests deleted"); current = null;
+    $("#view").innerHTML = '<div class="empty">Deleted.</div>'; await loadSuites(); await refresh(); }
+  catch (e) { toast(e.message, 5000); }
+};
+
+async function switchSuite(v) {
+  suite = v; current = null; $("#view").innerHTML = '<div class="empty">Record a flow, or pick one to see its steps and code.</div>';
+  await loadSuites(); await refresh();
+}
+$("#suite").onchange = e => switchSuite(e.target.value);
+
+// new suite
+const dlg = document.createElement("dialog"); dlg.id = "newdlg";
+dlg.innerHTML = `<form method="dialog" id="newform" autocomplete="off"><h2>New test suite</h2>
+  <div class="hint">A suite holds the tests and every run for one website.</div>
+  <label class="f" for="sname">Suite name</label><input id="sname" type="text" maxlength="80" required placeholder="Amazon checkout">
+  <label class="f" for="surl">Website address</label><input id="surl" type="url" required placeholder="https://www.example.com">
+  <div id="smsg" class="err" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:16px"><button class="primary" id="screate" type="submit">Create suite</button><button type="button" id="scancel">Cancel</button></div></form>`;
+document.body.appendChild(dlg);
+$("#newsuite").onclick = () => { $("#smsg").textContent = ""; $("#sname").value = ""; $("#surl").value = ""; dlg.showModal(); $("#sname").focus(); };
+$("#scancel").onclick = () => dlg.close();
+$("#newform").onsubmit = async ev => {
+  ev.preventDefault();
+  try {
+    const m = await api("/api/test-suites", {method: "POST", headers: hdr, body: JSON.stringify({name: $("#sname").value, url: $("#surl").value.trim()})});
+    dlg.close(); $("#url").dataset.suite = ""; toast(`Suite “${m.name}” created`); await switchSuite(m.slug);
+  } catch (e) { $("#smsg").textContent = e.message; }
+};
+$("#delsuite").onclick = async () => {
+  const s = curSuite(); if (!s) return;
+  if (!confirm(`Delete the suite “${s.name}”, its ${s.cases} test${s.cases === 1 ? "" : "s"} and all ${s.runs} run${s.runs === 1 ? "" : "s"}? This cannot be undone.`)) return;
+  try { await api("/api/test-suites/" + encodeURIComponent(s.slug), {method: "DELETE", headers: hdr}); toast("Suite deleted"); await switchSuite(""); }
+  catch (e) { toast(e.message, 5000); }
+};
+$("#sortbtn").onclick = async () => {
+  try {
+    const r = await api("/api/test-suites/sort-unsorted", {method: "POST", headers: hdr});
+    const n = r.suites.reduce((a, x) => a + x.moved.length, 0);
+    toast(n ? `Moved ${n} test${n === 1 ? "" : "s"} into ${r.suites.length} suite${r.suites.length === 1 ? "" : "s"}` : "Nothing to sort", 5000);
+    await switchSuite(r.suites.length ? r.suites[0].slug : "");
+  } catch (e) { toast(e.message, 5000); }
+};
+
+async function refresh(select) {
+  const items = await api(u("/api/recordings"));
+  $("#zip").hidden = !items.length; $("#delalltests").hidden = !items.length;
+  $("#list").innerHTML = items.length ? items.map(i =>
+    `<div class="item ${i.name === current ? "on" : ""}" data-n="${esc(i.name)}"><span>${esc(i.title)}</span><span class="hint">${i.steps} steps · ${i.checks} checks</span></div>`).join("")
+    : `<span class="hint">None yet.</span>`;
+  $$(".item").forEach(el => el.onclick = () => show(el.dataset.n));
+  if (select) show(select);
+}
+
+// ---- open the test as Playwright, Selenium or Cypress code ----------------------------------------------------------------------
+let targets = [], target = "playwright-python";
+try { target = localStorage.getItem("export-target") || target; } catch {}
+const toolOf = () => (targets.find(t => t.key === target) || {}).tool;
+function refreshZip() {
+  const a = $("#zipa"), t = targets.find(x => x.key === target);
+  if (a && t) { a.href = u("/api/recordings.zip", {target}); a.textContent = `Download all as ${t.label} (.zip)`; }
+}
+function pick(key) { target = key; try { localStorage.setItem("export-target", key); } catch {} refreshZip(); }
+async function loadTargets() {
+  if (targets.length) return;
+  targets = await api("/api/export/targets");
+  if (!targets.some(t => t.key === target)) target = targets[0].key;
+  refreshZip();
+}
+
+async function codeView(name) {
+  const langs = targets.filter(t => t.tool === toolOf());
+  let c;
+  try { c = await api(u(`/api/recordings/${encodeURIComponent(name)}/code`, {target})); }
+  catch (e) { if (name === current) $("#body").innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  if (name !== current || tab !== "code") return;                    // the user moved on while this loaded
+  const pre = target.startsWith("cypress") ? "CYPRESS_" : "";
+  $("#body").innerHTML = `<div class="langs" role="group" aria-label="Language">${langs.map(t => `<button type="button" class="chip ${t.key === target ? "on" : ""}" data-k="${esc(t.key)}">${esc(t.language)}</button>`).join("")}</div>
+    ${c.warnings.length ? `<div class="warnbox"><b>Check these before you run it</b><ul>${c.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : ""}
+    <pre class="code">${esc(c.code)}</pre>
+    <div class="row"><button id="copy">Copy code</button>
+      <a class="btnlink" href="${esc(u(`/api/recordings/${encodeURIComponent(name)}/export`, {target}))}" download>Download ${esc(c.file)}</a></div>
+    <div class="howto"><b>Run it in your own project</b> <span class="hint">(${esc(c.runner)})</span>
+      <pre>${c.install.map(esc).join("\n")}</pre><pre>${c.run.map(esc).join("\n")}</pre>
+      <div class="hint">The file is self-contained: it needs none of this app's code. Set <code>${pre}BASE_URL</code> to run it against another environment. If a step types a password, set <code>${pre}UIAUTO_PASSWORD</code>; it is never stored in the file.</div></div>`;
+  $$(".langs .chip").forEach(b => b.onclick = () => { pick(b.dataset.k); codeView(name); });
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(c.code); toast(`${c.label} code copied`); } catch { toast("Copy failed"); } };
+}
+
+async function show(name) {
+  current = name;
+  const [d] = await Promise.all([api(u("/api/recordings/" + encodeURIComponent(name))), loadTargets()]);
+  const CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  const steps = d.rows.map((r, n) => `<li class="${r.check ? "check" : ""}" style="--i:${Math.min(n, 20)}"><b>${esc(r.label)}</b><span>${esc(r.text)}</span>` +
+    (r.shot ? `<button type="button" class="shot" data-shot="${esc(r.shot)}" data-cap="${esc(r.label + " " + r.text)}" aria-label="Show the screenshot of: ${esc(r.text)}" title="Screenshot of this step">${CAM}</button>` : "<i></i>") + "</li>").join("");
+  const gherkinBody = `<div class="hint">The same test as a Gherkin feature file. Copy it, or save it as a <code>.feature</code> file.</div><pre class="feature">${esc(d.feature)}</pre>
+    <div class="row"><button id="copyg">Copy</button><button id="dlg">Download ${esc(d.name)}.feature</button></div>`;
+  const tools = [...new Set(targets.map(t => t.tool))];
+  $("#view").innerHTML = `<div class="row"><h2 style="margin:0">${esc(d.title)}</h2>
+      <span style="margin-left:auto"></span>
+      <button class="primary" id="run">Run</button><button id="runh">Run and watch</button><button id="del">Delete</button></div>
+    <div class="hint" style="margin-top:6px">${esc(d.url)}</div>
+    <div class="openin" role="group" aria-label="Open this test as code"><span>Open in</span>${tools.map(t => `<button type="button" data-open="${esc(t)}" class="${tab === "code" && toolOf() === t ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
+    <div class="tabs2"><button data-t="steps" class="${tab === "steps" ? "on" : ""}">Recorded steps</button><button data-t="gherkin" class="${tab === "gherkin" ? "on" : ""}">Gherkin</button><button data-t="code" class="${tab === "code" ? "on" : ""}">Code</button></div>
+    <div id="body">${tab === "steps" ? `<div class="hint" style="margin-top:12px">Recorded steps in Gherkin style. Click the camera to see the page at that step.</div><ol class="steps">${steps}</ol>` : tab === "gherkin" ? gherkinBody : `<div class="hint">Loading code…</div>`}</div>
+    <div class="moverow"><span class="hint">Move this test to</span><select id="moveto">${suites.filter(s => s.slug !== suite).map(s => `<option value="${esc(s.slug)}">${esc(s.name)} (${esc(s.site)})</option>`).join("")}</select><button type="button" id="move" ${suites.filter(s => s.slug !== suite).length ? "" : "disabled"}>Move</button></div>
+    <div class="hint" style="margin-top:12px">To change a typed value or an expected value, or to approve or reject this case: <a href="/review">Review cases</a>.</div>
+    <div id="res"></div>`;
+  $$(".tabs2 button").forEach(b => b.onclick = () => { tab = b.dataset.t; show(name); });
+  $$(".openin button").forEach(b => b.onclick = () => {
+    if (toolOf() !== b.dataset.open) pick(targets.find(t => t.tool === b.dataset.open).key);
+    tab = "code"; show(name);
+  });
+  if (tab === "code") codeView(name);
+  $$("button.shot").forEach(b => b.onclick = () => openShot(b.dataset.shot, b.dataset.cap));
+  if ($("#copyg")) {
+    $("#copyg").onclick = async () => { try { await navigator.clipboard.writeText(d.feature); toast("Gherkin copied"); } catch { toast("Copy failed"); } };
+    $("#dlg").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([d.feature], {type: "text/plain"})); a.download = d.name + ".feature"; a.click(); URL.revokeObjectURL(a.href); };
+  }
+  $("#move").onclick = async () => {
+    try { await api(u(`/api/recordings/${encodeURIComponent(name)}/move`), {method: "POST", headers: hdr, body: JSON.stringify({to_suite: $("#moveto").value})});
+      toast("Test moved"); current = null; $("#view").innerHTML = '<div class="empty">Moved.</div>'; await loadSuites(); await refresh(); }
+    catch (e) { toast(e.message, 6000); }
+  };
+  $("#run").onclick = () => run(name, false);
+  $("#runh").onclick = () => run(name, true);
+  $("#del").onclick = async () => {
+    if (!$("#del").dataset.sure) { $("#del").dataset.sure = 1; $("#del").textContent = "Click again to delete"; return; }
+    await api(u("/api/recordings/" + encodeURIComponent(name)), {method: "DELETE"});
+    current = null; $("#view").innerHTML = `<div class="empty">Deleted.</div>`; refresh();
+  };
+  refresh();
+}
+
+// the page as it was at one step, with the element the step acts on framed
+function openShot(src, caption) {
+  $$("#shotdlg").forEach(x => x.remove());
+  const dg = document.createElement("dialog"); dg.id = "shotdlg";
+  dg.innerHTML = `<div class="row" style="justify-content:space-between;gap:14px"><b>${esc(caption)}</b><button type="button" class="primary" id="shotx">Close</button></div><img alt="Screenshot of the page at this step, with the element framed" src="${esc(src)}">`;
+  document.body.appendChild(dg);
+  dg.querySelector("#shotx").onclick = () => dg.close();
+  dg.addEventListener("close", () => dg.remove()); dg.addEventListener("click", e => { if (e.target === dg) dg.close(); });
+  dg.showModal();
+}
+
+async function run(name, headed) {
+  $("#run").disabled = $("#runh").disabled = true; $("#run").classList.add("loading");
+  $("#res").innerHTML = `<p class="hint"><span class="rec" style="background:var(--accent)"></span>Running${headed ? ": a browser window opens" : ""}…</p>`;
+  try {
+    const r = await api(u(`/api/recordings/${encodeURIComponent(name)}/run`, {headed}), {method: "POST"});
+    const t = r.tests[0] || {};
+    $("#res").innerHTML = `<div class="row" style="margin-top:14px">${badge(r.status === "passed" ? "Passed" : "Failed", r.status === "passed" ? "b-pass" : "b-fail")}
+      <span class="hint">${t.duration_s ?? ""} s</span><a href="/results?project=${encodeURIComponent(r.project)}&run=${encodeURIComponent(r.run_id)}" style="margin-left:auto">See it on the Results screen</a></div>
+      ${t.diagnosis ? whyPanel({...t, defect_url: defectLink(r.project, t.case_id, r.run_id), links: {screenshot: t.screenshot ? `/files/${r.project}/results/${t.screenshot}` : null}}) : (t.message ? `<div class="err" style="margin-top:6px">${esc(t.message)}</div>` : "")}
+      ${t.screenshot && !t.diagnosis ? `<div style="margin-top:10px"><a href="/files/${esc(r.project)}/results/${esc(t.screenshot)}" target="_blank" rel="noopener">
+        <img alt="Screenshot taken at the end of the test" src="/files/${esc(r.project)}/results/${esc(t.screenshot)}" style="max-width:100%;border:1px solid var(--line);border-radius:12px"></a></div>` : ""}`;
+  } catch (e) { $("#res").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  $("#run").disabled = $("#runh").disabled = false; $("#run").classList.remove("loading");
+  loadSuites().catch(() => {});                                      // the suite's run count
+}
+
+$("#form").onsubmit = async ev => {
+  ev.preventDefault();
+  $("#msg").textContent = "";
+  try {
+    const {job_id} = await api("/api/record", jsonBody("POST", {url: $("#url").value.trim(), name: $("#name").value.trim() || null, add_checks: $("#checks").checked, suite}));
+    $("#go").disabled = true;
+    $("#msg").innerHTML = '<span class="rec"></span>Recording… perform your steps in the browser window, then close it.';
+    const t = setInterval(async () => {
+      const j = await api("/api/record/" + job_id);
+      if (j.status === "recording") return;
+      if (j.status === "analysing") { $("#msg").innerHTML = '<span class="rec" style="background:var(--accent)"></span>Adding checks: replaying your steps once…'; return; }
+      clearInterval(t); $("#go").disabled = false;
+      if (j.status === "done") {
+        $("#msg").innerHTML = esc(`Saved ${j.file}: ${j.steps} steps, ${j.checks} checks.`) + (j.warnings && j.warnings.length ? `<div class="hint">${j.warnings.map(esc).join("<br>")}</div>` : "");
+        tab = "steps"; loadSuites().catch(() => {}); refresh(j.name);
+      } else $("#msg").textContent = j.error || "Recording failed";
+    }, 1500);
+  } catch (e) { $("#msg").textContent = e.message; }
+};
+loadTargets().catch(() => {});
+loadSuites().then(() => refresh()).catch(e => { $("#msg").textContent = e.message; });
+</script>
+</body>
+</html>

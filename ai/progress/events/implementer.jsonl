@@ -1,0 +1,4 @@
+{"ts": "2026-12-09T16:09:44.277+00:00", "agent": "implementer", "feature": "demo-checkout", "task": "T-003", "event": "claim", "note": ""}
+{"ts": "2026-12-09T16:09:44.983+00:00", "agent": "implementer", "feature": "demo-checkout", "task": "T-003", "event": "review", "note": "ready for tests"}
+{"ts": "2026-12-09T16:09:45.687+00:00", "agent": "implementer", "feature": "demo-checkout", "task": "T-004", "event": "claim", "note": ""}
+{"ts": "2026-12-09T16:09:46.411+00:00", "agent": "implementer", "feature": "demo-checkout", "task": "T-004", "event": "block", "note": "needs decision: which payment provider?"}

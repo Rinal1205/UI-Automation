@@ -1,0 +1,549 @@
+{
+  "$defs": {
+    "AINote": {
+      "properties": {
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "AINote",
+      "type": "object"
+    },
+    "CoverageSummary": {
+      "properties": {
+        "components_total": {
+          "default": 0,
+          "title": "Components Total",
+          "type": "integer"
+        },
+        "components_covered": {
+          "default": 0,
+          "title": "Components Covered",
+          "type": "integer"
+        },
+        "cases_total": {
+          "default": 0,
+          "title": "Cases Total",
+          "type": "integer"
+        },
+        "by_type": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "title": "By Type",
+          "type": "object"
+        }
+      },
+      "title": "CoverageSummary",
+      "type": "object"
+    },
+    "Expect": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "visible",
+            "hidden",
+            "text",
+            "value",
+            "state",
+            "url",
+            "title",
+            "count",
+            "enabled",
+            "disabled"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "negate": {
+          "default": false,
+          "title": "Negate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Expect",
+      "type": "object"
+    },
+    "PageState": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "url_pattern": {
+          "title": "Url Pattern",
+          "type": "string"
+        },
+        "state_id": {
+          "title": "State Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "url_pattern",
+        "state_id"
+      ],
+      "title": "PageState",
+      "type": "object"
+    },
+    "Precondition": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "authenticated",
+            "page",
+            "data"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Precondition",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "page_models": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Page Models",
+          "type": "array"
+        },
+        "designer_version": {
+          "default": "0.1.0",
+          "title": "Designer Version",
+          "type": "string"
+        },
+        "ai_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai Model"
+        }
+      },
+      "title": "Source",
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Step": {
+      "properties": {
+        "n": {
+          "title": "N",
+          "type": "integer"
+        },
+        "action": {
+          "enum": [
+            "goto",
+            "click",
+            "fill",
+            "select",
+            "check",
+            "uncheck",
+            "press",
+            "hover",
+            "upload",
+            "wait_for",
+            "expect"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TargetRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "data": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StepData"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "expect": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expect"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "n",
+        "action",
+        "description"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "StepData": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "from_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Profile"
+        }
+      },
+      "title": "StepData",
+      "type": "object"
+    },
+    "TargetRef": {
+      "properties": {
+        "component_id": {
+          "title": "Component Id",
+          "type": "string"
+        },
+        "role_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role Hint"
+        }
+      },
+      "required": [
+        "component_id"
+      ],
+      "title": "TargetRef",
+      "type": "object"
+    },
+    "TestCase": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "type": {
+          "enum": [
+            "smoke",
+            "functional",
+            "negative",
+            "boundary",
+            "navigation",
+            "e2e"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "origin": {
+          "default": "rule",
+          "enum": [
+            "rule",
+            "ai",
+            "human"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        },
+        "review_status": {
+          "default": "approved",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "needs_review"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "safety": {
+          "default": "safe",
+          "enum": [
+            "safe",
+            "destructive"
+          ],
+          "title": "Safety",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "edited": {
+          "default": false,
+          "title": "Edited",
+          "type": "boolean"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "preconditions": {
+          "items": {
+            "$ref": "#/$defs/Precondition"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "page_state": {
+          "$ref": "#/$defs/PageState"
+        },
+        "targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "expected_result": {
+          "title": "Expected Result",
+          "type": "string"
+        },
+        "trace": {
+          "$ref": "#/$defs/Trace"
+        },
+        "ai": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AINote"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "type",
+        "priority",
+        "page_state",
+        "expected_result"
+      ],
+      "title": "TestCase",
+      "type": "object"
+    },
+    "Trace": {
+      "properties": {
+        "components": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "requirement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Requirement Ids",
+          "type": "array"
+        }
+      },
+      "title": "Trace",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "suite_id": {
+      "title": "Suite Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "config_hash": {
+      "default": "",
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "seed": {
+      "default": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/TestCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "coverage_summary": {
+      "$ref": "#/$defs/CoverageSummary"
+    },
+    "ai": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ai"
+    }
+  },
+  "required": [
+    "suite_id"
+  ],
+  "title": "TestSuite",
+  "type": "object"
+}

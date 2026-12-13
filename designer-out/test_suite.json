@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "suite_beb56f6599",
+  "generated_at": "2026-12-07T12:20:27.481342Z",
+  "source": {
+    "page_models": [
+      {
+        "file": "samples\\fixture-run\\pages\\app-dashboard-html__authenticated.json",
+        "sha256": "5bc399016c9307bd408df717a75cdf658d916f28157b068ece38df83d2a8f736"
+      },
+      {
+        "file": "samples\\fixture-run\\pages\\app-dashboard-html__user-menu-open.json",
+        "sha256": "fd41a53afc493b73a05a7edec198a3a314b7df64f9e313973cf49dce1bc21b4d"
+      },
+      {
+        "file": "samples\\fixture-run\\pages\\app-login-html__login.json",
+        "sha256": "0a2cf9f06663e561b13c88a4bae22328868abfc656784fdd0e86b502b769140c"
+      }
+    ],
+    "designer_version": "0.1.0"
+  },
+  "config_hash": "6df66ec33762ec14",
+  "seed": 1,
+  "cases": [],
+  "coverage_summary": {
+    "components_total": 76,
+    "components_covered": 47,
+    "cases_total": 0,
+    "by_type": {
+      "accordion": {
+        "total": 2,
+        "covered": 2
+      },
+      "button": {
+        "total": 21,
+        "covered": 7
+      },
+      "checkbox": {
+        "total": 3,
+        "covered": 2
+      },
+      "clickable": {
+        "total": 2,
+        "covered": 0
+      },
+      "date_picker": {
+        "total": 2,
+        "covered": 2
+      },
+      "dropdown": {
+        "total": 5,
+        "covered": 1
+      },
+      "file_upload": {
+        "total": 1,
+        "covered": 1
+      },
+      "form": {
+        "total": 2,
+        "covered": 2
+      },
+      "link": {
+        "total": 9,
+        "covered": 6
+      },
+      "menu": {
+        "total": 1,
+        "covered": 1
+      },
+      "menu_item": {
+        "total": 2,
+        "covered": 1
+      },
+      "modal": {
+        "total": 1,
+        "covered": 1
+      },
+      "navigation": {
+        "total": 2,
+        "covered": 2
+      },
+      "option": {
+        "total": 2,
+        "covered": 0
+      },
+      "radio": {
+        "total": 2,
+        "covered": 2
+      },
+      "slider": {
+        "total": 1,
+        "covered": 0
+      },
+      "switch": {
+        "total": 1,
+        "covered": 1
+      },
+      "tab": {
+        "total": 3,
+        "covered": 3
+      },
+      "tab_panel": {
+        "total": 3,
+        "covered": 3
+      },
+      "table": {
+        "total": 1,
+        "covered": 1
+      },
+      "tabs": {
+        "total": 1,
+        "covered": 1
+      },
+      "text_input": {
+        "total": 9,
+        "covered": 8
+      }
+    }
+  }
+}

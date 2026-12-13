@@ -1,0 +1,9 @@
+# Release gate. Every rule must hold for the build to pass.
+# Metrics: pass_rate, p0_pass_rate, heal_rate, flake_rate (percent), failed, errors, flaky, skipped,
+#          new_failures (tests that passed in the previous run and fail now), quarantined.
+# Quarantined tests are left out of every metric. An unfinished run always fails the gate.
+rules:
+  - p0_pass_rate == 100
+  - pass_rate >= 95
+  - new_failures == 0
+  - heal_rate <= 20

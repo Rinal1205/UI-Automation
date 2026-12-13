@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "AppEdge": {
+      "description": "A link on one page that leads to another page.",
+      "properties": {
+        "from_url_pattern": {
+          "title": "From Url Pattern",
+          "type": "string"
+        },
+        "from_component_id": {
+          "title": "From Component Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "href": {
+          "title": "Href",
+          "type": "string"
+        },
+        "to_url_pattern": {
+          "title": "To Url Pattern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_url_pattern",
+        "from_component_id",
+        "href",
+        "to_url_pattern"
+      ],
+      "title": "AppEdge",
+      "type": "object"
+    },
+    "AppPage": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "url_pattern": {
+          "title": "Url Pattern",
+          "type": "string"
+        },
+        "state_id": {
+          "title": "State Id",
+          "type": "string"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "depth": {
+          "default": 0,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "components": {
+          "default": 0,
+          "title": "Components",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "url",
+        "url_pattern",
+        "state_id",
+        "file",
+        "fingerprint",
+        "title"
+      ],
+      "title": "AppPage",
+      "type": "object"
+    },
+    "AppSkip": {
+      "properties": {
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "from_url_pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Url Pattern"
+        }
+      },
+      "required": [
+        "url",
+        "reason"
+      ],
+      "title": "AppSkip",
+      "type": "object"
+    }
+  },
+  "description": "Contract for Phase 2 when a run explored more than one page (spec P1-FR-62).",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "origin": {
+      "title": "Origin",
+      "type": "string"
+    },
+    "start_url": {
+      "title": "Start Url",
+      "type": "string"
+    },
+    "limits": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/AppPage"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/AppEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "skipped": {
+      "items": {
+        "$ref": "#/$defs/AppSkip"
+      },
+      "title": "Skipped",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "origin",
+    "start_url"
+  ],
+  "title": "AppModel",
+  "type": "object"
+}

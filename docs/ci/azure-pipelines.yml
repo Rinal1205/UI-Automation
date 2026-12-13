@@ -1,0 +1,46 @@
+# Azure DevOps pipeline. Create a variable group "uiauto-secrets" with UIAUTO_USERNAME and UIAUTO_PASSWORD (secret).
+trigger: none
+pr:
+  branches: { include: [main] }
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: uiauto-secrets
+  - name: APP_URL
+    value: https://test.yourapp.example.com/dashboard
+
+steps:
+  - task: UsePythonVersion@0
+    inputs: { versionSpec: "3.12" }
+  - script: |
+      pip install -e .
+      playwright install --with-deps chromium
+    displayName: Install
+
+  - task: Cache@2
+    inputs:
+      key: 'uiauto-history | "$(Build.SourceBranchName)"'
+      restoreKeys: uiauto-history
+      path: uiauto-out/history.sqlite
+    displayName: Restore history
+
+  - script: |
+      uiauto run --url "$(APP_URL)" --gate docs/ci/gate.yaml --app-version "$(Build.SourceVersion)" --workers 4 --retries 1
+    displayName: Explore, design, run, report, gate
+    env:
+      UIAUTO_USERNAME: $(UIAUTO_USERNAME)
+      UIAUTO_PASSWORD: $(UIAUTO_PASSWORD)     # secret variables must be mapped explicitly
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: uiauto-out/reports/*/junit.xml
+
+  - task: PublishBuildArtifacts@1
+    condition: always()
+    inputs:
+      pathToPublish: uiauto-out/reports
+      artifactName: ui-test-report

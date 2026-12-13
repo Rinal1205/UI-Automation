@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent status</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .ag-bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:4px 0 4px}
+  .ag-live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+  .ag-live i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+  .ag-live.on i{background:var(--accent);animation:agpulse 1.8s infinite}
+  .ag-live.off i{background:var(--bad)}
+  @keyframes agpulse{0%{box-shadow:0 0 0 0 var(--accent-glow)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  h2.ag-h{font-size:18px;margin:30px 0 12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  h2.ag-h small{font:400 12px var(--font-body);color:var(--mute)}
+  h2.ag-h .sp{flex:1}
+  h2.ag-h button{font-size:13px;padding:4px 12px;letter-spacing:0;text-transform:none}
+  .ag-tile-go b{color:var(--ok)}
+  .ag-meter{height:6px;border-radius:4px;background:var(--raise2);overflow:hidden;margin-top:9px}
+  .ag-meter i{display:block;height:100%;background:linear-gradient(90deg,var(--action),var(--accent));border-radius:inherit;transition:width .8s var(--ease)}
+  .ag-agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .ag-agent{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .3s,box-shadow .3s}
+  .ag-agent:hover{border-color:var(--line2)}
+  .ag-agent:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .ag-agent.busy{border-color:var(--line2);box-shadow:0 0 0 1px var(--accent-glow) inset}
+  .ag-agent.pick{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset,0 0 24px -8px var(--accent-glow)}
+  .ag-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .ag-top .cnt{margin-left:auto;font-size:12px;color:var(--mute)}
+  .ag-av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:600 14px var(--font-heading);background:var(--raise3);color:var(--ink)}
+  .ag-agent.busy .ag-av{background:var(--action);color:#fff}
+  .ag-agent h3{margin:0;font-size:16px}
+  .ag-job{font-size:12.5px;color:var(--mute);margin:0 0 10px;min-height:2.6em}
+  .ag-now{font-size:13px}.ag-now div{display:flex;gap:6px;align-items:baseline;margin-top:3px}
+  .ag-id{font:600 12px var(--font-heading);color:var(--accent);letter-spacing:.04em;white-space:nowrap}
+  .ag-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .ag-chips button{border-radius:99px;padding:3px 13px;font-size:13px}
+  .ag-chips button.on{background:var(--action);border-color:var(--action);color:#fff}
+  .ag-filter{font-size:13px;color:var(--ink2)}
+  .ag-board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+  .ag-col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:120px}
+  .ag-col h3{font:400 12.5px var(--font-heading);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between;margin:2px 4px 10px}
+  .ag-col h3 b{color:var(--ink);font-weight:600}
+  .ag-card{background:var(--raise);border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin-bottom:8px;animation:rise .45s var(--ease) both}
+  .ag-card .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .ag-card p{margin:4px 0 6px;font-size:14px}
+  .ag-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}
+  .ag-who{background:var(--infobg);color:var(--accent);border-radius:99px;padding:1px 9px;font-size:12px}
+  .ag-who.planned{background:transparent;border:1px dashed var(--line2);color:var(--mute)}
+  .ag-note{font-size:12.5px;color:var(--ink2);margin-top:6px;border-left:2px solid var(--line2);padding-left:8px}
+  .ag-act{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+  .ag-act button{font-size:12px;padding:2px 9px;border-radius:8px;line-height:1.6}
+  .ag-act button.pri{background:var(--action);border-color:var(--action);color:#fff}
+  .ag-col.blocked .ag-card{border-color:var(--warn)}.ag-col.blocked .ag-note{border-color:var(--warn)}
+  .ag-none{color:var(--mute);font-size:13px;text-align:center;padding:14px 0}
+  .ag-feed{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px;max-height:420px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));column-gap:32px}
+  .ag-ev{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;align-content:start}
+  .ag-ev .t{color:var(--mute);font-size:12px;grid-column:1/-1}
+  .ag-k{font:600 11px var(--font-heading);letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:1px 7px;align-self:start;background:var(--raise2);color:var(--ink2)}
+  .ag-k.claim,.ag-k.progress{background:var(--infobg);color:var(--accent)}.ag-k.block{background:var(--warnbg);color:var(--warn)}
+  .ag-k.done{background:var(--deep);color:#fff}.ag-k.review{background:var(--raise3);color:var(--ink)}
+  .ag-problems{background:var(--warnbg);border:1px solid var(--warn);border-radius:12px;padding:10px 14px;margin:16px 0 0;font-size:13px}
+  .ag-problems b{color:var(--warn)}
+  .ag-setup code{display:block;margin:8px auto 0;max-width:60ch;text-align:left;white-space:pre-wrap}
+  dialog.ag-dlg{background:var(--raise);color:var(--ink);border:1px solid var(--line2);border-radius:16px;padding:20px 22px;width:min(440px,92vw);box-shadow:0 30px 70px -20px rgba(0,0,0,.65)}
+  dialog.ag-dlg::backdrop{background:rgba(1,10,34,.62);backdrop-filter:blur(3px)}
+  .ag-dlg h3{margin:0 0 4px;font-size:18px}.ag-dlg .sub{margin:0 0 14px;font-size:13px;color:var(--mute)}
+  .ag-dlg label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+  .ag-dlg input,.ag-dlg select{width:100%}
+  .ag-err{color:var(--bad);font-size:13px;min-height:1.3em;margin:10px 0 0}
+  .ag-dact{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <section class="hero sm">
+    <span class="eyebrow">Agent status</span>
+    <h1 class="split">Who is doing <span class="grad">what, right now.</span></h1>
+    <p class="lede">Each agent's current task, the task board and recent activity, built from the spec-driven plans and the agents' own progress logs. Start, log, block, review and finish work here, or add a task.</p>
+  </section>
+  <div class="ag-bar">
+    <span class="ag-live" id="live" role="status" aria-live="polite"><i></i><span id="livetext">Loading</span></span>
+    <button type="button" id="refresh">Refresh</button>
+  </div>
+  <div id="content"></div>
+</main>
+
+<dialog class="ag-dlg" id="dlg" aria-labelledby="dtitle">
+  <form id="dform" autocomplete="off">
+    <h3 id="dtitle"></h3>
+    <p class="sub" id="dsub"></p>
+    <div id="dfields"></div>
+    <p class="ag-err" id="derr" role="alert"></p>
+    <div class="ag-dact"><button type="button" id="dcancel">Cancel</button><button type="submit" class="primary" id="dgo">Confirm</button></div>
+  </form>
+</dialog>
+
+<script src="/static/common.js"></script>
+<script>
+$("#nav").innerHTML = nav("/agents");
+const COLS = [["todo", "To do", ["todo", "waiting"]], ["in-progress", "In progress", ["in-progress"]], ["in-review", "In review", ["in-review"]], ["blocked", "Blocked", ["blocked"]], ["done", "Done", ["done"]]];
+// [event, label, force?, primary?]. The server enforces the rules (one owner, dependencies, known agent); these are just the sensible next steps.
+const ACTIONS = {
+  "todo": [["claim", "Claim", 0, 1]],
+  "waiting": [["claim", "Start anyway", 1]],
+  "in-progress": [["progress", "Log progress", 0, 1], ["review", "To review"], ["done", "Done"], ["block", "Block"], ["claim", "Reassign", 1], ["release", "Release"]],
+  "in-review": [["done", "Approve", 0, 1], ["release", "Send back"], ["block", "Block"]],
+  "blocked": [["progress", "Unblock", 0, 1], ["release", "Release"]],
+  "done": [["release", "Reopen"]],
+};
+const VERB = {claim: "Claim", progress: "Log progress on", review: "Send to review", done: "Mark done", block: "Block", release: "Release"};
+const S = {feature: "all", agent: "", data: null, sig: ""};
+const live = (kind, text) => { $("#live").className = "ag-live " + kind; $("#livetext").textContent = text; };
+const post = (path, body) => api(path, {method: "POST", headers: {"Content-Type": "application/json", "X-Requested-With": "agent-board"}, body: JSON.stringify(body)});
+
+function setup(d) {
+  $("#content").innerHTML = `<div class="card empty ag-setup">${esc(d.reason)}<br><span class="hint">${esc(d.hint)}</span>
+    <code>ai/specs/&lt;feature&gt;/tasks.md\n- [ ] T-001 Write the spec @spec-writer deps:-\n- [ ] T-002 Plan the work @planner deps:T-001</code></div>`;
+}
+
+function render(d) {
+  S.data = d;
+  if (!d.available) return setup(d);
+  const rows = d.rows, shown = S.feature === "all" ? rows : rows.filter(r => r.feature === S.feature);
+  const boardRows = S.agent ? shown.filter(r => r.agent === S.agent) : shown;
+  const n = st => shown.filter(r => r.status === st).length;
+  const total = shown.length, done = n("done"), pct = total ? Math.round(done * 100 / total) : 0;
+  const feats = [...new Set(rows.map(r => r.feature))];
+  const names = Object.keys(d.jobs || {}); Object.keys(d.agents).forEach(a => { if (!names.includes(a)) names.push(a); });
+  const working = names.filter(a => (d.agents[a] || []).some(r => r.status === "in-progress" && (S.feature === "all" || r.feature === S.feature))).length;
+
+  const tiles = `<div class="tiles">
+    <div class="tile"><b>${total}</b><span>Tasks</span></div>
+    <div class="tile"><b>${n("in-progress")}</b><span>In progress</span></div>
+    <div class="tile"><b>${n("in-review")}</b><span>In review</span></div>
+    <div class="tile"><b>${n("blocked")}</b><span>Blocked</span></div>
+    <div class="tile ag-tile-go"><b>${pct}%</b><span>Complete</span><div class="ag-meter"><i style="width:${pct}%"></i></div></div></div>`;
+
+  const problems = d.problems && d.problems.length ? `<div class="ag-problems"><b>Tracking problems</b><br>${d.problems.map(esc).join("<br>")}</div>` : "";
+
+  const agents = names.map(a => {
+    const items = (d.agents[a] || []).filter(r => S.feature === "all" || r.feature === S.feature);
+    const busy = items.some(r => r.status === "in-progress");
+    const doneN = shown.filter(r => r.agent === a && r.status === "done").length;
+    const now = items.length ? items.map(r => `<div><span class="ag-id">${esc(r.task)}</span><span>${esc(r.title)}${r.status !== "in-progress" ? ` <em class="mute">(${esc(r.status)})</em>` : ""}</span></div>`).join("") : '<span class="mute">Idle</span>';
+    return `<div class="ag-agent${busy ? " busy" : ""}${S.agent === a ? " pick" : ""}" tabindex="0" role="button" aria-pressed="${S.agent === a}" data-agent="${esc(a)}" title="Show only ${esc(a)}'s work">
+      <div class="ag-top"><span class="ag-av">${esc(a.charAt(0).toUpperCase())}</span><h3>${esc(a)}</h3><span class="cnt">${doneN} done</span></div><p class="ag-job">${esc((d.jobs || {})[a] || "")}</p><div class="ag-now">${now}</div></div>`;
+  }).join("");
+
+  const chips = `<div class="ag-chips">${feats.length > 1 ? ["all", ...feats].map(f => `<button type="button" class="${f === S.feature ? "on" : ""}" data-f="${esc(f)}">${f === "all" ? "All features" : esc(f)}</button>`).join("") : ""}
+    ${S.agent ? `<span class="ag-filter">Showing <b>${esc(S.agent)}</b> only</span><button type="button" data-clear="1">Show all agents</button>` : ""}</div>`;
+
+  const board = COLS.map(([key, label, sts]) => {
+    const items = boardRows.filter(r => sts.includes(r.status));
+    const cards = items.map(r => {
+      const who = r.agent ? `<span class="ag-who">${esc(r.agent)}</span>` : (r.planned ? `<span class="ag-who planned">@${esc(r.planned)}</span>` : "");
+      const acts = (ACTIONS[r.status] || []).map(([ev, lab, force, pri]) => `<button type="button" class="${pri ? "pri" : ""}" data-act="${ev}" data-feat="${esc(r.feature)}" data-task="${esc(r.task)}" data-force="${force ? 1 : ""}">${lab}</button>`).join("");
+      return `<div class="ag-card"><div class="row"><span class="ag-id">${esc(r.task)}</span><span class="ag-meta">${esc(r.updated ? ago(r.updated) : "")}</span></div><p>${esc(r.title)}</p>
+        <div class="ag-meta">${who}${feats.length > 1 ? `<span>${esc(r.feature)}</span>` : ""}${r.status === "waiting" ? `<span>waiting on ${esc(r.waiting_on.join(", "))}</span>` : ""}</div>${r.note ? `<div class="ag-note">${esc(r.note)}</div>` : ""}<div class="ag-act">${acts}</div></div>`;
+    }).join("");
+    return `<div class="ag-col ${key}"><h3>${label} <b>${items.length}</b></h3>${cards || '<div class="ag-none">Nothing here</div>'}</div>`;
+  }).join("");
+
+  const ev = d.events.filter(e => (S.feature === "all" || e.feature === S.feature) && (!S.agent || e.agent === S.agent));
+  const feed = ev.map(e => `<div class="ag-ev"><span class="ag-k ${esc(e.event)}">${esc(e.event)}</span><span><b>${esc(e.agent)}</b> &middot; <span class="ag-id">${esc(e.task)}</span>${e.note ? " &ndash; " + esc(e.note) : ""}</span><span class="t">${esc(e.feature)} &middot; ${esc(ago(e.ts))}</span></div>`).join("");
+
+  $("#content").innerHTML = `${total ? "" : '<div class="card empty">No tasks yet. Use <b>Add task</b> below, or create <code>ai/specs/&lt;feature&gt;/tasks.md</code>.</div>'}${problems}${tiles}
+    <h2 class="ag-h">Agents <small>${working} of ${names.length} working &middot; click one to filter</small></h2><div class="ag-agents">${agents}</div>
+    <h2 class="ag-h">Task board <span class="sp"></span><button type="button" class="primary" id="addtask">Add task</button></h2>${chips}<div class="ag-board">${board}</div>
+    <h2 class="ag-h">Recent activity${S.agent ? ` <small>by ${esc(S.agent)}</small>` : ""}</h2><div class="ag-feed">${feed || '<div class="ag-none" style="grid-column:1/-1">No activity yet</div>'}</div>`;
+}
+
+// ---- dialogs -----------------------------------------------------------------------------------------------------------------
+const dlg = $("#dlg");
+let pending = null;                                  // what the open dialog will do on Confirm
+const agentOptions = sel => (Object.keys((S.data && S.data.jobs) || {})).map(a => `<option value="${esc(a)}"${a === sel ? " selected" : ""}>${esc(a)}</option>`).join("");
+const taskRow = (f, t) => S.data.rows.find(r => r.feature === f && r.task === t);
+
+function openAction(feature, task, event, force) {
+  const r = taskRow(feature, task); if (!r) return;
+  const who = r.agent || r.planned || Object.keys(S.data.jobs)[0];
+  pending = {kind: "event", feature, task, event, force};
+  $("#dtitle").textContent = `${VERB[event]} ${task}`;
+  $("#dsub").textContent = `${feature} · ${r.title}`;
+  $("#dfields").innerHTML = `<label for="fa">Agent</label><select id="fa">${agentOptions(who)}</select>
+    <label for="fn">${event === "block" ? "What is blocking it?" : "Note (optional)"}</label><input id="fn" maxlength="300" placeholder="${event === "block" ? "e.g. needs a decision on the payment provider" : "e.g. validation done"}">`;
+  show("Confirm");
+  $("#fn").focus();
+}
+
+function openAddTask() {
+  const feats = [...new Set(S.data.rows.map(r => r.feature))];
+  pending = {kind: "task"};
+  $("#dtitle").textContent = "Add task";
+  $("#dsub").textContent = "Appends a line to the feature's tasks.md. A new feature name creates its plan.";
+  $("#dfields").innerHTML = `<label for="tf">Feature</label><input id="tf" list="tfl" maxlength="64" placeholder="e.g. checkout" value="${esc(S.feature === "all" ? (feats[0] || "") : S.feature)}"><datalist id="tfl">${feats.map(f => `<option value="${esc(f)}">`).join("")}</datalist>
+    <label for="tt">Task</label><input id="tt" maxlength="200" placeholder="e.g. Validate card number">
+    <label for="tr">Planned agent</label><select id="tr"><option value="">(none)</option>${agentOptions("")}</select>
+    <label for="td">Depends on (optional)</label><input id="td" maxlength="120" placeholder="e.g. T-001, T-002">`;
+  show("Add task");
+  $("#tt").focus();
+}
+
+function show(label) { $("#derr").textContent = ""; $("#dgo").textContent = label; $("#dgo").disabled = false; if (!dlg.open) dlg.showModal(); }
+
+$("#dform").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!pending) return;
+  const go = $("#dgo"), err = m => { $("#derr").textContent = m; go.disabled = false; };
+  go.disabled = true; $("#derr").textContent = "";
+  try {
+    if (pending.kind === "event") {
+      const note = $("#fn").value.trim();
+      if (pending.event === "block" && !note) return err("Say what is blocking this, so the next person can act on it.");
+      const r = await post("/api/agents/event", {feature: pending.feature, task: pending.task, event: pending.event, agent: $("#fa").value, note, force: !!pending.force});
+      toast(r.message);
+    } else {
+      const deps = $("#td").value.split(",").map(s => s.trim()).filter(Boolean);
+      const r = await post("/api/agents/task", {feature: $("#tf").value.trim(), title: $("#tt").value.trim(), role: $("#tr").value, deps});
+      toast(`Added ${r.feature}/${r.task}`);
+    }
+    dlg.close(); pending = null; load(true);
+  } catch (ex) { err(ex.message || "Could not save"); }
+});
+$("#dcancel").onclick = () => { dlg.close(); pending = null; };
+dlg.addEventListener("click", e => { if (e.target === dlg) { dlg.close(); pending = null; } });     // click on the backdrop
+
+// ---- loading -----------------------------------------------------------------------------------------------------------------
+async function load(force) {
+  try {
+    const d = await api("/api/agents/board");
+    // Redraw only when something changed (or a minute passed, so "5 min ago" stays right): no flicker every 3 seconds.
+    const sig = JSON.stringify({...d, generated: 0}) + S.feature + S.agent + Math.floor(Date.now() / 60000);
+    if (force || sig !== S.sig) { S.sig = sig; render(d); }
+    live("on", "Live, updated " + new Date().toLocaleTimeString());
+  } catch (e) { live("off", e.message || "Disconnected"); }
+}
+
+const pickAgent = a => { S.agent = S.agent === a ? "" : a; S.sig = ""; render(S.data); };
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-act],[data-f],[data-clear],#addtask,[data-agent]");
+  if (!t || !S.data) return;
+  if (t.dataset.act) openAction(t.dataset.feat, t.dataset.task, t.dataset.act, !!t.dataset.force);
+  else if (t.id === "addtask") openAddTask();
+  else if (t.dataset.clear) { S.agent = ""; S.sig = ""; render(S.data); }
+  else if (t.dataset.f) { S.feature = t.dataset.f; S.sig = ""; render(S.data); }
+  else if (t.dataset.agent) pickAgent(t.dataset.agent);
+});
+document.addEventListener("keydown", e => {
+  const a = e.target.closest && e.target.closest("[data-agent]");
+  if (a && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickAgent(a.dataset.agent); }
+});
+$("#refresh").onclick = () => load(true);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+load(true);
+setInterval(() => { if (!document.hidden && !dlg.open) load(); }, 3000);
+</script>
+</body>
+</html>

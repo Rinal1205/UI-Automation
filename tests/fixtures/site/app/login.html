@@ -1,0 +1,6 @@
+<!doctype html><html><head><title>Acme Admin - Sign in</title></head><body>
+<main style="text-align:center;padding:40px">
+  <h1>Welcome to Acme Admin</h1>
+  <button data-expect="button" onclick="location.href='http://localhost:' + location.port + '/idp/login.html?return=' + encodeURIComponent(location.origin + (new URLSearchParams(location.search).get('next') || '/app/dashboard.html'))">Sign in with SSO</button>
+  <p><a href="/help" data-expect="link">Need help?</a></p>
+</main></body></html>

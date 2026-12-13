@@ -1,0 +1,6 @@
+<!doctype html><html><head><title>Stay signed in?</title></head><body>
+<h1>Stay signed in?</h1><p>Do this to reduce the number of times you are asked to sign in.</p>
+<input type="button" value="No" onclick="go()"> <input type="submit" value="Yes" onclick="go()">
+<script>function go(){ const r = new URLSearchParams(location.search).get('return');
+  const u = new URL(r); location.href = u.origin + '/app/callback.html?token=ok&return=' + encodeURIComponent(r); }</script>
+</body></html>

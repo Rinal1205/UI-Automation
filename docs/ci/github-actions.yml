@@ -1,0 +1,58 @@
+# Copy to .github/workflows/ui-tests.yml
+# Secrets to create in the repository settings: UIAUTO_USERNAME, UIAUTO_PASSWORD (a dedicated test account).
+name: UI tests
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      UIAUTO_USERNAME: ${{ secrets.UIAUTO_USERNAME }}
+      UIAUTO_PASSWORD: ${{ secrets.UIAUTO_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: playwright install --with-deps chromium
+
+      # Restore the history so regressions and flaky tests are detected across runs.
+      - uses: actions/cache@v4
+        with:
+          path: uiauto-out/history.sqlite
+          key: uiauto-history-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: uiauto-history-
+
+      - name: Explore, design, run, report, gate
+        run: |
+          uiauto run --url "${{ vars.APP_URL }}" \
+            --gate docs/ci/gate.yaml \
+            --app-version "${{ github.sha }}" \
+            --workers 4 --retries 1
+
+      - name: Pull request summary
+        if: always()
+        run: cat uiauto-out/reports/*/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-report
+          path: |
+            uiauto-out/reports
+            uiauto-out/results
+          retention-days: 14
+
+      - name: Test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit
+          path: uiauto-out/reports/*/junit.xml
+
+# Exit codes from `uiauto run`: 0 gate passed, 1 gate failed, 2 needs a person (MFA / sign-in), 3 configuration error.
+# MFA cannot be automated. Use a test account without MFA, or a session saved from a headed run.

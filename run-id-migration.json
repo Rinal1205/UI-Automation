@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "explorer run",
+    "where": "output/127-0-0-1-59388",
+    "old": "2026-11-30T15-19-36",
+    "new": "2026-11-30T20-49-36"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/tinybricks-in",
+    "old": "2026-12-08T09-40-33",
+    "new": "2026-12-08T15-10-33"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/tinybricks-in",
+    "old": "2026-12-08T14-46-35",
+    "new": "2026-12-08T20-16-35"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-amazon-in",
+    "old": "2026-12-07T15-04-30",
+    "new": "2026-12-07T20-34-30"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-amazon-in",
+    "old": "2026-12-07T15-05-02",
+    "new": "2026-12-07T20-35-02"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-11-30T15-20-56",
+    "new": "2026-11-30T20-50-56"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-11-30T15-30-17",
+    "new": "2026-11-30T21-00-17"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-11-30T16-03-03",
+    "new": "2026-11-30T21-33-03"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-11-30T16-03-39",
+    "new": "2026-11-30T21-33-39"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-12-01T06-59-44",
+    "new": "2026-12-01T12-29-44"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-12-02T08-21-38",
+    "new": "2026-12-02T13-51-38"
+  },
+  {
+    "kind": "explorer run",
+    "where": "output/www-flipkart-com",
+    "old": "2026-12-07T15-05-24",
+    "new": "2026-12-07T20-35-24"
+  },
+  {
+    "kind": "report run",
+    "where": "recorded_tests",
+    "old": "2026-12-07T16-31-51",
+    "new": "2026-12-07T22-01-51"
+  },
+  {
+    "kind": "report run",
+    "where": "recorded_tests",
+    "old": "2026-12-07T16-34-18",
+    "new": "2026-12-07T22-04-18"
+  },
+  {
+    "kind": "history row",
+    "where": "recorded_tests",
+    "old": "2026-12-07T16-31-51",
+    "new": "2026-12-07T22-01-51"
+  },
+  {
+    "kind": "history row",
+    "where": "recorded_tests",
+    "old": "2026-12-07T16-34-18",
+    "new": "2026-12-07T22-04-18"
+  }
+]

@@ -1,0 +1,3 @@
+{"ts": "2026-12-09T16:09:42.801+00:00", "agent": "planner", "feature": "demo-checkout", "task": "T-002", "event": "claim", "note": ""}
+{"ts": "2026-12-09T16:09:43.615+00:00", "agent": "planner", "feature": "demo-checkout", "task": "T-002", "event": "done", "note": "5 tasks created"}
+{"ts": "2026-12-09T16:09:50.455+00:00", "agent": "planner", "feature": "demo-login", "task": "T-002", "event": "claim", "note": "drafting tasks"}

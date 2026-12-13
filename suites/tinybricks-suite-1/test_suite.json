@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "tinybricks-suite-1",
+  "generated_at": "2026-12-10T17:00:37.867110Z",
+  "source": {
+    "page_models": [],
+    "designer_version": "0.1.0"
+  },
+  "config_hash": "",
+  "seed": 0,
+  "cases": [
+    {
+      "id": "toys",
+      "title": "Toys",
+      "description": "Recorded from https://tinybricks.in/",
+      "type": "e2e",
+      "priority": "P1",
+      "origin": "human",
+      "review_status": "approved",
+      "safety": "safe",
+      "enabled": true,
+      "edited": false,
+      "tags": [
+        "recorded"
+      ],
+      "preconditions": [],
+      "page_state": {
+        "url": "https://tinybricks.in/",
+        "url_pattern": "/",
+        "state_id": "recorded"
+      },
+      "targets": [],
+      "steps": [
+        {
+          "n": 1,
+          "action": "goto",
+          "data": {
+            "value": "https://tinybricks.in/"
+          },
+          "description": "Open https://tinybricks.in/"
+        },
+        {
+          "n": 2,
+          "action": "expect",
+          "data": {
+            "value": "https://tinybricks.in/"
+          },
+          "expect": {
+            "kind": "url",
+            "value": "https://tinybricks.in/",
+            "negate": false
+          },
+          "description": "Check the page address is \"https://tinybricks.in/\""
+        },
+        {
+          "n": 3,
+          "action": "expect",
+          "data": {
+            "value": "TinyBricks – Mini Brick Collectibles for Every Fan – Tiny Bricks"
+          },
+          "expect": {
+            "kind": "title",
+            "value": "TinyBricks – Mini Brick Collectibles for Every Fan – Tiny Bricks",
+            "negate": false
+          },
+          "description": "Check the page title is \"TinyBricks – Mini Brick Collectibles for Every Fan – Tiny Bricks\""
+        },
+        {
+          "n": 4,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s4"
+          },
+          "description": "Click on \"Anime Collection\" link"
+        },
+        {
+          "n": 5,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s5"
+          },
+          "description": "Click on \"Naruto Uzumaki Mini Building\" link"
+        },
+        {
+          "n": 6,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s6"
+          },
+          "description": "Click on text \"BUILD\""
+        },
+        {
+          "n": 7,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s7"
+          },
+          "description": "Click on \"Buy it now\" button"
+        },
+        {
+          "n": 8,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s8"
+          },
+          "description": "Click on \"Enter coupon code\" textbox in element iframe[title=\"Checkout window\"]"
+        },
+        {
+          "n": 9,
+          "action": "fill",
+          "target": {
+            "component_id": "toys:s9"
+          },
+          "data": {
+            "value": "123456789"
+          },
+          "description": "Enter \"123456789\" in \"Enter coupon code\" textbox in element iframe[title=\"Checkout window\"]"
+        },
+        {
+          "n": 10,
+          "action": "expect",
+          "target": {
+            "component_id": "toys:s10"
+          },
+          "data": {
+            "value": "123456789"
+          },
+          "expect": {
+            "kind": "value",
+            "value": "123456789",
+            "negate": false
+          },
+          "description": "Check the field holds \"123456789\""
+        },
+        {
+          "n": 11,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s11"
+          },
+          "description": "Click on \"Apply\" button in element iframe[title=\"Checkout window\"]"
+        },
+        {
+          "n": 12,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s12"
+          },
+          "description": "Click on \"Enter Mobile Number\" textbox in element iframe[title=\"Checkout window\"]"
+        },
+        {
+          "n": 13,
+          "action": "fill",
+          "target": {
+            "component_id": "toys:s13"
+          },
+          "data": {
+            "value": "98765 432"
+          },
+          "description": "Enter \"98765 432\" in \"Enter Mobile Number\" textbox in element iframe[title=\"Checkout window\"]"
+        },
+        {
+          "n": 14,
+          "action": "expect",
+          "target": {
+            "component_id": "toys:s14"
+          },
+          "data": {
+            "value": "98765 432"
+          },
+          "expect": {
+            "kind": "value",
+            "value": "98765 432",
+            "negate": false
+          },
+          "description": "Check the field holds \"98765 432\""
+        },
+        {
+          "n": 15,
+          "action": "click",
+          "target": {
+            "component_id": "toys:s15"
+          },
+          "description": "Click on \"Close\" button in element iframe[title=\"Checkout window\"]"
+        }
+      ],
+      "expected_result": "All 4 check(s) hold after the 11 recorded step(s).",
+      "trace": {
+        "components": [],
+        "requirement_ids": []
+      }
+    }
+  ],
+  "coverage_summary": {
+    "components_total": 0,
+    "components_covered": 0,
+    "cases_total": 1,
+    "by_type": {}
+  }
+}

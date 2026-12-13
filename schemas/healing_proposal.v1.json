@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "Heal": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "step_n": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step N"
+        },
+        "component_key": {
+          "title": "Component Key",
+          "type": "string"
+        },
+        "component_id": {
+          "title": "Component Id",
+          "type": "string"
+        },
+        "old": {
+          "additionalProperties": true,
+          "title": "Old",
+          "type": "object"
+        },
+        "new": {
+          "additionalProperties": true,
+          "title": "New",
+          "type": "object"
+        },
+        "method": {
+          "enum": [
+            "fallback",
+            "rematch",
+            "ai"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "evidence": {
+          "additionalProperties": true,
+          "title": "Evidence",
+          "type": "object"
+        },
+        "status": {
+          "default": "applied_in_run",
+          "enum": [
+            "applied_in_run",
+            "proposed",
+            "accepted",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "case_id",
+        "component_key",
+        "component_id",
+        "old",
+        "new",
+        "method"
+      ],
+      "title": "Heal",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "heals": {
+      "items": {
+        "$ref": "#/$defs/Heal"
+      },
+      "title": "Heals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id"
+  ],
+  "title": "HealingProposal",
+  "type": "object"
+}

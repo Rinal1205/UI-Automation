@@ -1,0 +1,34 @@
+<!doctype html><html><head><title>Implicit forms</title></head><body>
+<main>
+  <h1>Account</h1>
+
+  <section>
+    <h2>Sign up</h2>
+    <div id="signup">
+      <label for="e">Email</label><input id="e" type="email" required>
+      <label for="p">Display name</label><input id="p" required>
+      <button type="button">Create account</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Date filters</h2>
+    <div id="filters">
+      <label for="from">From</label><input id="from">
+      <label for="to">To</label><input id="to">
+      <button type="button">Toggle advanced</button>
+    </div>
+  </section>
+
+  <h2>Contact</h2>
+  <div class="card" id="contact">
+    <div class="row"><label>Your name <input name="n"></label></div>
+    <div class="row"><label>Message <textarea name="m"></textarea></label></div>
+    <div class="row"><button type="button">Submit message</button></div>
+  </div>
+
+  <form aria-label="Real form">
+    <input name="x" aria-label="X"><input name="y" aria-label="Y"><button type="submit">Save</button>
+  </form>
+</main>
+</body></html>

@@ -1,0 +1,60 @@
+{
+  "toys": {
+    "4": {
+      "loc": "page.get_by_role(\"link\", name=\"Anime Collection\")",
+      "method": "click",
+      "extra": ""
+    },
+    "5": {
+      "loc": "page.get_by_role(\"link\", name=\"Naruto Uzumaki Mini Building\")",
+      "method": "click",
+      "extra": ""
+    },
+    "6": {
+      "loc": "page.get_by_text(\"BUILD\", exact=True)",
+      "method": "click",
+      "extra": ""
+    },
+    "7": {
+      "loc": "page.get_by_role(\"button\", name=\"Buy it now\")",
+      "method": "click",
+      "extra": ""
+    },
+    "8": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"textbox\", name=\"Enter coupon code\")",
+      "method": "click",
+      "extra": ""
+    },
+    "9": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"textbox\", name=\"Enter coupon code\")",
+      "method": "fill",
+      "extra": ""
+    },
+    "10": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"textbox\", name=\"Enter coupon code\")"
+    },
+    "11": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"button\", name=\"Apply\")",
+      "method": "click",
+      "extra": ""
+    },
+    "12": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"textbox\", name=\"Enter Mobile Number\")",
+      "method": "click",
+      "extra": ""
+    },
+    "13": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"textbox\", name=\"Enter Mobile Number\")",
+      "method": "fill",
+      "extra": ""
+    },
+    "14": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"textbox\", name=\"Enter Mobile Number\")"
+    },
+    "15": {
+      "loc": "page.locator(\"iframe[title=\\\"Checkout window\\\"]\").content_frame.get_by_role(\"button\", name=\"Close\")",
+      "method": "click",
+      "extra": ""
+    }
+  }
+}

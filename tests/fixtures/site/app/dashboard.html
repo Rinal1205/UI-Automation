@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- Fixture app page. Every element marked data-expect is a component the Explorer
+     should find, with that type. Anything detected without data-expect is a false positive. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Admin - Dashboard</title>
+<script>
+  if (!document.cookie.includes('session=ok')) location.replace('/app/login.html?next=' + encodeURIComponent(location.pathname));
+</script>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { display: flex; gap: 16px; align-items: center; padding: 8px 16px; background: #eee; }
+  .menu { position: absolute; right: 16px; top: 48px; background: #fff; border: 1px solid #ccc; list-style: none; padding: 4px; margin: 0; }
+  .menu li { padding: 4px 12px; cursor: pointer; }
+  .btn { display: inline-block; padding: 6px 12px; background: #36c; color: #fff; cursor: pointer; border-radius: 4px; }
+  .card { border: 1px solid #ccc; padding: 12px; width: 220px; cursor: pointer; }
+  label { cursor: pointer; }
+  [role=tab][aria-selected=true] { font-weight: bold; }
+  .fake-check { display: inline-block; width: 16px; height: 16px; border: 1px solid #333; cursor: pointer; }
+  .combo { border: 1px solid #999; padding: 4px; width: 160px; cursor: pointer; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 1000; }
+  .loading { position: fixed; top: 0; left: 0; }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main" data-expect="navigation">
+    <a href="/app/dashboard.html" data-expect="link">Home</a>
+    <a href="/app/reports.html" data-expect="link"><span>Reports</span></a>
+    <a href="/app/settings.html" data-expect="link">Settings</a>
+  </nav>
+  <input type="search" placeholder="Search..." aria-label="Search" data-expect="text_input">
+  <button aria-label="Notifications" data-expect="button"><svg width="16" height="16"><circle cx="8" cy="8" r="6"/></svg></button>
+  <button class="icon-btn" data-expect="button"><svg width="16" height="16"><rect width="12" height="12"/></svg></button>
+  <button id="account-btn" class="avatar" aria-label="Account" aria-haspopup="menu" aria-expanded="false" data-expect="button"
+          onclick="const m=document.getElementById('user-menu'); m.hidden=!m.hidden; this.setAttribute('aria-expanded', String(!m.hidden));">AK</button>
+  <ul id="user-menu" class="menu" role="menu" hidden data-expect="menu">
+    <li role="menuitem" tabindex="-1" data-expect="menu_item">Profile</li>
+    <li role="menuitem" tabindex="-1" data-expect="menu_item" onclick="document.cookie='session=; path=/; max-age=0'; location.href='/app/login.html'">Log out</li>
+  </ul>
+</header>
+
+<main style="padding:16px">
+  <h1>Dashboard</h1>
+  <p>Welcome back. <span style="cursor:pointer" data-expect="clickable">(details)</span></p>
+
+  <div role="tablist" aria-label="Views" data-expect="tabs">
+    <button role="tab" aria-selected="true" aria-controls="p1" id="t1" data-expect="tab">Overview</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="t2" data-expect="tab">Users</button>
+    <button role="tab" aria-selected="false" aria-controls="p3" id="t3" data-expect="tab">Billing</button>
+  </div>
+  <div role="tabpanel" id="p1" aria-labelledby="t1" data-expect="tab_panel"><p>Overview content</p></div>
+  <div role="tabpanel" id="p2" aria-labelledby="t2" hidden data-expect="tab_panel"><button data-expect="button">Invite user</button></div>
+  <div role="tabpanel" id="p3" aria-labelledby="t3" hidden data-expect="tab_panel"><p>Billing</p></div>
+
+  <h2>Create user</h2>
+  <form aria-label="Create user" data-expect="form" onsubmit="return false">
+    <p><label for="mat-input-123">Full name</label> <input id="mat-input-123" name="fullName" required data-expect="text_input"></p>
+    <p><label>Work email <input type="email" name="email" data-testid="user-email" data-expect="text_input"></label></p>
+    <p>Phone <input type="tel" name="phone" data-expect="text_input"></p>
+    <p><label for="role">Role</label>
+      <select id="role" name="role" data-expect="dropdown"><option>Viewer</option><option selected>Editor</option><option>Admin</option></select></p>
+    <fieldset><legend>Plan</legend>
+      <label><input type="radio" name="plan" value="free" checked data-expect="radio"> Free</label>
+      <label><input type="radio" name="plan" value="pro" data-expect="radio"> Pro</label>
+    </fieldset>
+    <p><label><input type="checkbox" name="welcome" data-expect="checkbox"> Send welcome email</label></p>
+    <p>Active <button type="button" role="switch" aria-checked="true" aria-label="Active" data-expect="switch">On</button></p>
+    <p><label for="notes">Notes</label><textarea id="notes" name="notes" data-expect="text_input"></textarea></p>
+    <p><label for="start">Start date</label><input type="date" id="start" name="start" data-expect="date_picker"></p>
+    <p><label for="dob">Date of birth</label><input type="text" id="dob" name="dob" placeholder="dd/mm/yyyy" data-expect="date_picker"></p>
+    <p><label for="avatar">Photo</label><input type="file" id="avatar" name="avatar" accept="image/*" data-expect="file_upload"></p>
+    <p><label for="quota">Quota</label><input type="range" id="quota" name="quota" min="0" max="100" data-expect="slider"></p>
+    <p><label for="team">Team</label><input id="team" name="team" list="teams" data-expect="dropdown">
+       <datalist id="teams"><option value="Alpha"><option value="Beta"></datalist></p>
+    <button type="submit" data-expect="button">Create user</button>
+    <button type="reset" data-expect="button">Clear</button>
+    <button type="button" disabled data-expect="button">Archive</button>
+  </form>
+
+  <h2>Custom widgets</h2>
+  <div class="btn primary" onclick="void 0" data-expect="button">Export</div>
+  <div class="card" data-expect="clickable"><strong>Monthly report</strong><p>Opens the report</p></div>
+  <span role="checkbox" aria-checked="false" tabindex="0" class="fake-check" aria-label="Accept terms" data-expect="checkbox"></span>
+  <div role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-list" aria-label="Country" tabindex="0" class="combo" data-expect="dropdown">Select country</div>
+  <ul role="listbox" id="country-list" hidden data-expect="ignore">
+    <li role="option" data-expect="option">India</li><li role="option" data-expect="option">Japan</li>
+  </ul>
+  <div contenteditable="true" aria-label="Comment" style="border:1px solid #ccc;min-height:40px" data-expect="text_input"></div>
+
+  <h2>Users</h2>
+  <table data-expect="table">
+    <caption>Team members</caption>
+    <thead><tr><th aria-sort="ascending"><button data-expect="button">Name</button></th><th>Email</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr><td>Asha Rao</td><td>asha@example.com</td><td><button data-expect="button">Edit</button> <button data-expect="button">Delete</button></td></tr>
+      <tr><td>Ben Ito</td><td>ben@example.com</td><td><button data-expect="button">Edit</button> <button data-expect="button">Delete</button></td></tr>
+      <tr><td>Chen Li</td><td>chen@example.com</td><td><button data-expect="button">Edit</button> <button data-expect="button">Delete</button></td></tr>
+    </tbody>
+  </table>
+  <nav aria-label="Pagination" data-expect="navigation">
+    <a href="?page=1" data-expect="link">1</a> <a href="?page=2" data-expect="link">2</a> <a href="?page=2" aria-label="Next page" data-expect="link">&rsaquo;</a>
+  </nav>
+
+  <h2>More</h2>
+  <details><summary data-expect="accordion">Advanced options</summary>
+    <label><input type="checkbox" name="beta" data-expect="checkbox"> Enable beta features</label></details>
+  <button aria-expanded="false" aria-controls="filters" data-expect="accordion"
+          onclick="const f=document.getElementById('filters'); f.hidden=!f.hidden; this.setAttribute('aria-expanded', String(!f.hidden));">More filters</button>
+  <div id="filters" hidden><label>Status <select name="status" data-expect="dropdown"><option>Any</option></select></label></div>
+
+  <button onclick="document.getElementById('settings').hidden=false" data-expect="button">Open settings</button>
+  <div id="settings" class="modal" role="dialog" aria-modal="true" aria-labelledby="st" hidden data-expect="modal">
+    <div style="background:#fff;margin:80px auto;padding:16px;width:320px">
+      <h2 id="st">Settings</h2>
+      <label>Display name <input name="display" data-expect="text_input"></label>
+      <button onclick="document.getElementById('settings').hidden=true" data-expect="button">Close</button>
+    </div>
+  </div>
+
+  <user-card data-expect="ignore"></user-card>
+
+  <iframe title="Feedback" src="feedback.html" width="420" height="200"></iframe>
+
+  <p><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="decorative"> Plain text that should not be detected.</p>
+</main>
+<footer>
+  <a href="/privacy" data-expect="link">Privacy</a>
+  <a href="https://example.org/terms" target="_blank" data-expect="link">Terms</a>
+</footer>
+<script>
+  customElements.define('user-card', class extends HTMLElement {
+    constructor() { super(); this.attachShadow({mode: 'open'}).innerHTML =
+      '<div><input aria-label="Nickname" data-expect="text_input"><button data-expect="button">Save nickname</button></div>'; }
+  });
+  document.querySelectorAll('[role=switch],[role=checkbox]').forEach(el => el.addEventListener('click', () =>
+    el.setAttribute('aria-checked', String(el.getAttribute('aria-checked') !== 'true'))));
+  document.querySelectorAll('[role=tab]').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('[role=tabpanel]').forEach(p => p.hidden = p.id !== t.getAttribute('aria-controls'));
+  }));
+  // Simulate late-loading content: a section appears after 700ms.
+  setTimeout(() => {
+    const s = document.createElement('section');
+    s.innerHTML = '<h2>Late content</h2><button data-expect="button">Refresh data</button>';
+    document.querySelector('main').appendChild(s);
+  }, 700);
+</script>
+</body>
+</html>

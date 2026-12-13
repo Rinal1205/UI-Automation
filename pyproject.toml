@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uiauto"
+version = "0.1.0"
+description = "AI-powered UI automation platform - Phase 1: automatic UI component identification (Explorer)"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.49",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "structlog>=24.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "httpx>=0.27",
+    "pytest-playwright>=0.5",   # recorded tests use its `page` fixture
+    "pytest-asyncio>=0.23",   # generated tests are async, so `pytest generated/` needs it
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27"]
+
+[project.scripts]
+explorer = "uiauto.cli:app"
+designer = "uiauto.designer.cli:app"
+automator = "uiauto.automator.cli:app"
+reporter = "uiauto.reporter.cli:app"
+uiauto = "uiauto.pipeline:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"uiauto.explorer.extraction" = ["js/*.js"]
+"uiauto.web" = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,506 @@
+{
+  "$defs": {
+    "CaseRef": {
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "title"
+      ],
+      "title": "CaseRef",
+      "type": "object"
+    },
+    "CoverageInfo": {
+      "properties": {
+        "components_total": {
+          "title": "Components Total",
+          "type": "integer"
+        },
+        "components_covered": {
+          "title": "Components Covered",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "components_total",
+        "components_covered"
+      ],
+      "title": "CoverageInfo",
+      "type": "object"
+    },
+    "FailureEntry": {
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "priority": {
+          "title": "Priority",
+          "type": "string"
+        },
+        "cause": {
+          "enum": [
+            "assertion",
+            "locator",
+            "timeout",
+            "navigation",
+            "auth",
+            "environment",
+            "data",
+            "unknown"
+          ],
+          "title": "Cause",
+          "type": "string"
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "quarantined": {
+          "default": false,
+          "title": "Quarantined",
+          "type": "boolean"
+        },
+        "evidence_links": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "title",
+        "priority",
+        "cause",
+        "message"
+      ],
+      "title": "FailureEntry",
+      "type": "object"
+    },
+    "FlakyEntry": {
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "quarantined": {
+          "default": false,
+          "title": "Quarantined",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_id",
+        "title",
+        "score"
+      ],
+      "title": "FlakyEntry",
+      "type": "object"
+    },
+    "HealingSummary": {
+      "properties": {
+        "count": {
+          "default": 0,
+          "title": "Count",
+          "type": "integer"
+        },
+        "by_method": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Method",
+          "type": "object"
+        },
+        "pending_review": {
+          "default": 0,
+          "title": "Pending Review",
+          "type": "integer"
+        }
+      },
+      "title": "HealingSummary",
+      "type": "object"
+    },
+    "Links": {
+      "properties": {
+        "report": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report"
+        },
+        "evidence_dir": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Dir"
+        }
+      },
+      "title": "Links",
+      "type": "object"
+    },
+    "Rates": {
+      "description": "Percent, 0-100. None when there is nothing to divide by. Quarantined tests are excluded.",
+      "properties": {
+        "pass_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pass Rate"
+        },
+        "p0_pass_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P0 Pass Rate"
+        },
+        "heal_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heal Rate"
+        },
+        "flake_rate": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Flake Rate"
+        }
+      },
+      "title": "Rates",
+      "type": "object"
+    },
+    "RuleResult": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "name",
+        "expected",
+        "actual",
+        "passed"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    },
+    "Totals": {
+      "properties": {
+        "total": {
+          "default": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "passed": {
+          "default": 0,
+          "title": "Passed",
+          "type": "integer"
+        },
+        "passed_healed": {
+          "default": 0,
+          "title": "Passed Healed",
+          "type": "integer"
+        },
+        "failed": {
+          "default": 0,
+          "title": "Failed",
+          "type": "integer"
+        },
+        "flaky": {
+          "default": 0,
+          "title": "Flaky",
+          "type": "integer"
+        },
+        "skipped": {
+          "default": 0,
+          "title": "Skipped",
+          "type": "integer"
+        },
+        "error": {
+          "default": 0,
+          "title": "Error",
+          "type": "integer"
+        },
+        "quarantined": {
+          "default": 0,
+          "title": "Quarantined",
+          "type": "integer"
+        }
+      },
+      "title": "Totals",
+      "type": "object"
+    },
+    "Verdict": {
+      "properties": {
+        "gate": {
+          "default": "none",
+          "enum": [
+            "pass",
+            "fail",
+            "none"
+          ],
+          "title": "Gate",
+          "type": "string"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/RuleResult"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "title": "Verdict",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "suite_id": {
+      "title": "Suite Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "environment": {
+      "default": "",
+      "title": "Environment",
+      "type": "string"
+    },
+    "app_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "App Version"
+    },
+    "run_status": {
+      "default": "completed",
+      "title": "Run Status",
+      "type": "string"
+    },
+    "incomplete": {
+      "default": false,
+      "title": "Incomplete",
+      "type": "boolean"
+    },
+    "message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Message"
+    },
+    "verdict": {
+      "$ref": "#/$defs/Verdict"
+    },
+    "totals": {
+      "$ref": "#/$defs/Totals"
+    },
+    "rates": {
+      "$ref": "#/$defs/Rates"
+    },
+    "duration_s": {
+      "default": 0.0,
+      "title": "Duration S",
+      "type": "number"
+    },
+    "failures": {
+      "items": {
+        "$ref": "#/$defs/FailureEntry"
+      },
+      "title": "Failures",
+      "type": "array"
+    },
+    "regressions": {
+      "items": {
+        "$ref": "#/$defs/CaseRef"
+      },
+      "title": "Regressions",
+      "type": "array"
+    },
+    "fixed": {
+      "items": {
+        "$ref": "#/$defs/CaseRef"
+      },
+      "title": "Fixed",
+      "type": "array"
+    },
+    "flaky": {
+      "items": {
+        "$ref": "#/$defs/FlakyEntry"
+      },
+      "title": "Flaky",
+      "type": "array"
+    },
+    "healing": {
+      "$ref": "#/$defs/HealingSummary"
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CoverageInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "baseline": {
+      "default": false,
+      "title": "Baseline",
+      "type": "boolean"
+    },
+    "links": {
+      "$ref": "#/$defs/Links"
+    }
+  },
+  "required": [
+    "run_id",
+    "suite_id"
+  ],
+  "title": "Summary",
+  "type": "object"
+}

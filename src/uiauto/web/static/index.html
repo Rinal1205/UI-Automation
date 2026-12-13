@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Explorer</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .grid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:22px;align-items:start}
+  @media(max-width:960px){.grid{grid-template-columns:1fr}}
+  aside .card + .card{margin-top:18px}
+  .intro{margin:0 0 2px;font-size:13px;color:var(--mute)}
+  #status{margin-top:14px;font-size:13px}
+  .running{display:inline-flex;align-items:center;gap:9px;color:var(--accent)}
+  .running::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rot .7s linear infinite}
+  .runs{list-style:none;margin:0 -8px;padding:0;max-height:46vh;overflow:auto}
+  .histhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.histhead h2{margin:0}
+  .linkbtn{background:none;border:0;padding:4px 6px;font-size:12px;color:var(--mute);cursor:pointer;border-radius:8px}
+  .linkbtn:hover,.linkbtn:focus-visible{color:var(--bad);background:var(--badbg)}
+  .runs li{position:relative;padding:10px 38px 10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+  .runs li:hover{background:var(--hover);transform:translateX(3px)}
+  .runs li.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .rundel{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:8px;border:1px solid transparent;background:none;color:var(--mute);cursor:pointer;opacity:.55;transition:opacity .2s,color .2s,background .2s}
+  .runs li:hover .rundel,.rundel:focus-visible{opacity:1}
+  .rundel:hover,.rundel:focus-visible{color:var(--bad);background:var(--badbg)}
+  .rundel svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .runs .u{font-weight:500;word-break:break-all;font-size:13.5px}.runs .m{font-size:12px;color:var(--mute);margin-top:2px}
+  .runs .m .st{display:inline-flex;align-items:center;gap:5px}
+  .runs .m .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .completed,.ok{color:var(--ok)}.needs_sign_in,.running{color:var(--warn)}.failed,.bad{color:var(--bad)}
+  .running{color:var(--accent)}
+  .badge.completed{background:var(--okbg)}.badge.failed{background:var(--badbg)}.badge.needs_sign_in{background:var(--warnbg)}
+  .runhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .runhead h2{margin:0;text-transform:none;letter-spacing:0;font:600 20px var(--font-heading);color:var(--ink);word-break:break-all}
+  .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 0}
+  .tabs button.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+  .chips{margin:4px 0 14px}
+  .tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.tools input{flex:1;min-width:180px;width:auto}
+  .split2{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start}
+  @media(max-width:1200px){.split2{grid-template-columns:1fr}}
+  .tablewrap{max-height:62vh}
+  td.n,th.n{white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+  .ty{font:500 12px var(--mono);color:var(--accent)}
+  .meter{display:inline-block;width:44px;height:5px;border-radius:3px;background:var(--chip);vertical-align:middle;margin-right:7px;overflow:hidden}
+  .meter i{display:block;height:100%;width:calc(var(--v) * 100%);background:linear-gradient(90deg,var(--action),var(--accent));border-radius:inherit}
+  .meter.low i{background:var(--warn)}
+  .detail{font-size:13px;animation:rise .45s var(--ease) both}.detail h3{margin:0 0 4px;font-size:17px;word-break:break-word}
+  .kv{display:grid;grid-template-columns:105px 1fr;gap:4px 10px;margin:12px 0}.kv div:nth-child(odd){color:var(--mute)}.kv div{word-break:break-word}
+  .loc{margin:12px 0}.loc small{color:var(--mute)}
+  .loc .row{margin-top:4px}
+  img.shot{max-width:100%;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+
+  /* the scan shown while a run is in progress */
+  .scan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:center;padding:6px}
+  @media(max-width:900px){.scan{grid-template-columns:1fr}}
+  .scan-frame{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--raise);box-shadow:0 0 60px -20px var(--accent-glow)}
+  .scan-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--mute)}
+  .scan-bar i{width:9px;height:9px;border-radius:50%;background:var(--raise3)}
+  .scan-bar span{margin-left:10px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--chip);border-radius:99px;padding:2px 12px}
+  .scan-body{position:relative;height:290px;overflow:hidden}
+  .wf{position:absolute;border-radius:8px;background:var(--chip);animation:wfp 2.6s ease-in-out infinite}
+  .wf:nth-child(2n){animation-delay:.5s}.wf:nth-child(3n){animation-delay:1s}
+  @keyframes wfp{50%{background:var(--raise3)}}
+  .det{position:absolute;border:1.5px solid var(--accent);border-radius:7px;background:var(--accent-soft);opacity:0;animation:detect 4.8s ease-in-out infinite;animation-delay:var(--d)}
+  .det::after{content:attr(data-l);position:absolute;top:-9px;left:7px;font:600 9px var(--font-heading);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:1px 6px;border-radius:4px}
+  @keyframes detect{0%,8%{opacity:0;transform:scale(.94)}18%,72%{opacity:1;transform:none}88%,100%{opacity:0}}
+  .beam{position:absolute;left:0;right:0;height:70px;background:linear-gradient(180deg,transparent,var(--accent-soft));border-bottom:1.5px solid var(--accent);box-shadow:0 8px 30px var(--accent-glow);animation:beam 3.4s ease-in-out infinite alternate}
+  @keyframes beam{from{top:-70px}to{top:calc(100% - 70px)}}
+  .scan-steps{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .scan-steps li{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13.5px;transition:color .4s}
+  .scan-steps li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);transition:all .4s var(--ease)}
+  .scan-steps li.on{color:var(--ink)}
+  .scan-steps li.on::before{border-color:var(--accent);border-right-color:transparent;animation:rot .8s linear infinite}
+  .scan-steps li.done{color:var(--ink2)}
+  .scan-steps li.done::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23010A22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9.3l2.7 2.7L13 6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+  .scan-note{margin-top:14px;font-size:12px;color:var(--mute)}
+  .found{margin-top:16px;font-size:12.5px}
+  .found b{font:600 13px var(--font-heading);color:var(--ink)}
+  .found ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;max-height:170px;overflow:hidden}
+  .found li{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:rise .35s var(--ease) both}
+  .found li.now{color:var(--accent)}
+  .found li.now::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rot .7s linear infinite}
+  .pagepick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 0}
+  .pagepick label{white-space:nowrap}.pagepick select{flex:1;min-width:220px;width:auto}
+  #crawlopts[hidden]{display:none}
+
+  /* where an element is on the page: a close-up on the screenshot, and a full viewer */
+  .locate{position:relative;height:230px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--raise);cursor:zoom-in}
+  #locate{margin-bottom:14px}
+  .locate img{position:absolute;max-width:none;display:block}
+  .hlbox{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;border:3px solid #FF2D87;border-radius:6px;animation:hlpulse 1.3s ease-in-out infinite}
+  @keyframes hlpulse{0%,100%{box-shadow:0 0 0 3px rgba(255,45,135,.30),0 0 12px rgba(255,45,135,.5)}50%{box-shadow:0 0 0 8px rgba(255,45,135,.16),0 0 26px rgba(255,45,135,.8)}}
+  .hlbox.on::after{content:attr(data-l);position:absolute;left:-3px;bottom:100%;margin-bottom:5px;background:#FF2D87;color:#fff;font:600 12px var(--font-heading);padding:2px 9px;border-radius:6px;white-space:nowrap}
+  #viewer{width:min(1180px,96vw);height:92vh;max-height:92vh;border:1px solid var(--line2);border-radius:16px;background:var(--raise);color:var(--ink);padding:0;overflow:hidden}
+  #viewer[open]{display:flex;flex-direction:column}
+  #viewer::backdrop{background:rgba(1,10,34,.72);backdrop-filter:blur(3px)}
+  .vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .vhead pre{margin:6px 0 0;max-width:640px;overflow:auto}
+  .vhead .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .vbody{flex:1;overflow:auto;padding:14px}
+  .vstage{position:relative}.vstage img{display:block;width:100%;border:1px solid var(--line)}
+  .vstage i{position:absolute;display:block}
+  .vo{border:1px solid rgba(39,170,225,.55);background:rgba(39,170,225,.07);cursor:pointer;box-sizing:border-box}
+  .vo:hover{background:rgba(39,170,225,.28);border-color:#27AAE1}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <section class="hero">
+    <span class="eyebrow">AI-native test automation</span>
+    <h1 class="split">See your app the way a <span class="grad">test does.</span></h1>
+    <p class="lede">Point it at a URL. It maps every interactive component and writes a verified Playwright locator for each. Then it designs the tests, runs them, and repairs the locators that break.</p>
+    <div class="flow" aria-label="Pipeline: Explore, Design, Automate, Report">
+      <div class="n" style="--k:0"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg></div><b>Explore</b><span>Maps every component on the page</span><i class="cn" style="--k:0"></i></div>
+      <div class="n" style="--k:1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3"/></svg></div><b>Design</b><span>Writes test cases you approve</span><i class="cn" style="--k:1"></i></div>
+      <div class="n" style="--k:2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></div><b>Automate</b><span>Runs them and heals locators</span><i class="cn" style="--k:2"></i></div>
+      <div class="n" style="--k:3"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V11M11 20V4M17 20v-6M3 20h18"/></svg></div><b>Report</b><span>Gates the release on the result</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+  <aside>
+    <form class="card ai" id="form" autocomplete="off">
+      <h2>New run</h2>
+      <p class="intro">Open a site, find every page you can reach from it, and list every interactive element on each, with a locator for each.</p>
+      <label class="f" for="url">Page URL</label>
+      <input id="url" type="url" placeholder="https://www.example.com" required>
+      <label class="f" for="suite">Test suite <span class="hint">(optional)</span></label>
+      <select id="suite"><option value="">No suite</option></select>
+      <div class="hint" id="suitehint" style="margin-top:6px">Put this exploration under a suite, to keep it with that website's tests and runs. <a href="/record">Create a suite</a></div>
+      <label class="f" for="user">Email ID <span class="hint">(only if sign-in is needed)</span></label>
+      <input id="user" type="text" placeholder="you@company.com">
+      <label class="f" for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="new-password">
+      <div class="hint" style="margin-top:6px">Used for this run only. It is never saved or logged.</div>
+      <div class="checks">
+        <label><input type="checkbox" id="headed"> Show Chrome window</label>
+        <label><input type="checkbox" id="vl"> Verify logout</label>
+        <label><input type="checkbox" id="shots" checked> Save screenshots</label>
+      </div>
+      <label class="f" for="scope">What to explore</label>
+      <select id="scope">
+        <option value="site" selected>This page and every page it links to</option>
+        <option value="page">Only this page</option>
+      </select>
+      <div id="crawlopts">
+        <label class="f" for="pages">Most pages to explore</label>
+        <input id="pages" type="number" min="2" max="300" value="50">
+        <div class="checks" style="margin-top:8px"><label><input type="checkbox" id="under"> Stay under this URL's folder</label></div>
+        <div class="hint" style="margin-top:6px">It follows links on the same site, up to 5 clicks deep. It never clicks buttons, submits forms, or opens log out and delete links.</div>
+      </div>
+      <button class="cta block" id="go" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>Explore</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+    <div class="card">
+      <div class="histhead"><h2>Previous runs</h2><button type="button" id="delall" class="linkbtn" hidden>Delete all</button></div>
+      <select id="histsuite" aria-label="Show runs of" style="margin:10px 0 8px" hidden></select>
+      <ul class="runs" id="runs"><li><span class="skel" style="width:80%"></span><span class="skel" style="width:50%"></span></li><li><span class="skel" style="width:70%"></span><span class="skel" style="width:40%"></span></li></ul>
+    </div>
+  </aside>
+  <section class="card" id="view"><div class="empty">Start a run, or pick a previous run.</div></section>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+$("#nav").innerHTML = nav("/");
+// Containers group other things; they are not what a test clicks or types into. The page opens on interactive elements.
+const CONTAINERS = new Set(["form", "table", "navigation", "menu", "modal", "tabs", "tab_panel", "radio_group"]);
+const state = {run: null, manifest: null, page: null, pageFile: null, type: "interactive", q: "", sel: null};
+
+async function loadRuns(selectKey) {
+  const all = await api("/api/runs");
+  const want = $("#histsuite").value;
+  const known = new Set(SUITES.map(x => x.slug));
+  const suiteOf = r => (r.suite && known.has(r.suite) ? r.suite : "");        // a run of a deleted suite counts as having none
+  const runs = all.filter(r => !want || (want === "__none" ? !suiteOf(r) : suiteOf(r) === want));
+  const ul = $("#runs");
+  ul.innerHTML = runs.length ? "" : '<li class="m">No runs yet.</li>';
+  for (const r of runs) {
+    const li = document.createElement("li");
+    const key = r.host + "/" + r.run_id;
+    if (state.run === key) li.className = "sel";
+    const total = r.pages.reduce((a, p) => a + p.components, 0);
+    li.innerHTML = `<div class="u">${esc(r.target_url)}</div>
+      <div class="m">${suiteOf(r) ? `<span class="badge">${esc(SUITES.find(x => x.slug === suiteOf(r)).name)}</span> ` : ""}<span class="st ${esc(r.status)}">${esc(String(r.status).replace(/_/g, " "))}</span> · ${r.pages.length > 1 ? r.pages.length + " pages · " : ""}${total} components · ${esc(fmtTime(new Date(r.started_at)) || r.run_id)}</div>`;
+    li.onclick = () => openRun(r.host, r.run_id);
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "rundel"; del.title = "Delete this run"; del.setAttribute("aria-label", "Delete run of " + r.target_url);
+    del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+    del.onclick = ev => { ev.stopPropagation(); deleteRuns(key, r); };
+    li.appendChild(del);
+    ul.appendChild(li);
+  }
+  $("#delall").hidden = !all.length;
+  if (selectKey) { const [h, i] = selectKey.split("/"); openRun(h, i); }
+}
+
+let SUITES = [];
+async function loadSuiteList() {
+  try { SUITES = (await api("/api/test-suites")).suites; } catch { SUITES = []; }
+  const keep = $("#suite").value, keepH = $("#histsuite").value;
+  $("#suite").innerHTML = '<option value="">No suite</option>' + SUITES.map(x => `<option value="${esc(x.slug)}">${esc(x.name)} · ${esc(x.site)}</option>`).join("");
+  $("#suite").value = SUITES.some(x => x.slug === keep) ? keep : "";
+  $("#histsuite").hidden = !SUITES.length;
+  $("#histsuite").innerHTML = '<option value="">All runs</option><option value="__none">Not in a suite</option>' + SUITES.map(x => `<option value="${esc(x.slug)}">${esc(x.name)}</option>`).join("");
+  $("#histsuite").value = keepH && (keepH === "__none" || SUITES.some(x => x.slug === keepH)) ? keepH : "";
+}
+$("#histsuite").onchange = () => loadRuns().catch(() => {});
+$("#suite").onchange = () => {
+  const x = SUITES.find(v => v.slug === $("#suite").value);
+  if (x) { $("#url").value = x.url; $("#suitehint").textContent = `Only pages of ${x.site} can go in this suite.`; }
+  else $("#suitehint").innerHTML = 'Put this exploration under a suite, to keep it with that website\'s tests and runs. <a href="/record">Create a suite</a>';
+};
+
+// delete one run (key = "host/run_id") or, with no key, the whole history. Deleting removes its saved pages, screenshots and JSON.
+async function deleteRuns(key, r) {
+  const all = !key;
+  const ask = all ? "Delete ALL previous runs, with their saved pages and screenshots? This cannot be undone."
+    : `Delete this run (${r.target_url}${r.pages.length > 1 ? ", " + r.pages.length + " pages" : ""}) with its saved pages and screenshots? This cannot be undone.`;
+  if (!confirm(ask)) return;
+  try {
+    await api(all ? "/api/runs?confirm=all" : `/api/runs/${key}`, {method: "DELETE", headers: {"X-Requested-With": "explorer"}});
+    if (all || state.run === key) {
+      state.run = state.manifest = state.page = state.pageFile = state.sel = null;
+      $("#view").innerHTML = '<div class="empty">Start a run, or pick a previous run.</div>';
+    }
+    toast(all ? "History deleted" : "Run deleted");
+    await loadRuns();
+  } catch (e) { toast("Could not delete: " + e.message, 5000); }
+}
+$("#delall").onclick = () => deleteRuns(null);
+
+async function openRun(host, runId) {
+  state.run = host + "/" + runId;
+  const m = state.manifest = await api(`/api/runs/${host}/${runId}`);
+  state.pageFile = null; state.sel = null;
+  document.querySelectorAll(".runs li").forEach(l => l.classList.remove("sel"));
+  if (m.pages.length) await openPage(m.pages[0].file); else renderRun();
+  loadRunsQuiet();
+}
+async function loadRunsQuiet() { try { await loadRuns(); } catch {} }
+
+async function openPage(file) {
+  const [h, i] = state.run.split("/");
+  state.pageFile = file; state.type = "interactive"; state.q = ""; state.sel = null;
+  state.page = await api(`/api/runs/${h}/${i}/page?file=${encodeURIComponent(file)}`);
+  renderRun();
+}
+
+function filtered() {
+  const q = state.q.toLowerCase();
+  return state.page.components.filter(c =>
+    (state.type === "all" || (state.type === "interactive" ? !CONTAINERS.has(c.type) : state.type === "containers" ? CONTAINERS.has(c.type) : c.type === state.type)) &&
+    (!q || [c.label, c.accessible_name, c.text, c.placeholder, c.id, c.role_hint, c.subtype].some(v => (v || "").toLowerCase().includes(q))));
+}
+const name = c => c.label || c.accessible_name || c.text || c.placeholder || "";
+const pageLabel = p => { try { const u = new URL(p.url); return (u.pathname + u.search) || "/"; } catch { return p.state_id; } };
+
+function renderRun() {
+  const m = state.manifest, v = $("#view");
+  let h = `<div class="runhead"><h2>${esc(m.target_url)}</h2><span class="badge ${esc(m.status)}">${esc(String(m.status).replace(/_/g, " "))}</span></div>
+    <div class="hint" style="margin-top:6px">sign-in: ${esc(m.auth.status)}${m.duration_s ? " · " + m.duration_s.toFixed(1) + "s" : ""}${m.started_at ? " · " + esc(fmtTime(new Date(m.started_at))) : ""}
+    ${m.auth.logout_found ? " · logout found" + (m.auth.logout_verified == null ? "" : m.auth.logout_verified ? " (verified)" : " (not verified)") : ""}</div>`;
+  if (m.errors.length) h += `<div class="banner warn err" style="margin-top:10px">${esc(m.errors.join("\n"))}</div>`;
+  if (!state.page) { v.innerHTML = h + '<div class="empty">No pages were captured.</div>'; return; }
+  const sm = state.page.summary;
+  const by = Object.entries(sm.by_type || {}).sort((a, b) => b[1] - a[1]);
+  const nInter = by.filter(([t]) => !CONTAINERS.has(t)).reduce((a, [, n]) => a + n, 0);
+  const nCont = by.filter(([t]) => CONTAINERS.has(t)).reduce((a, [, n]) => a + n, 0);
+  const verified = sm.total ? Math.round(100 * (sm.total - (sm.unresolved_locators || 0)) / sm.total) : 0;
+  if (m.pages.length > 1) {
+    const sk = Object.entries((m.crawl || {}).skipped || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k.replace(/_/g, " ")} ${n}`).join(", ");
+    h += `<div class="pagepick"><label for="pagesel"><b>${m.pages.length} pages explored</b>${sk ? ` <span class="hint">· not followed: ${esc(sk)}</span>` : ""}</label>
+      <select id="pagesel">${m.pages.map((p, k) => `<option value="${esc(p.file)}" ${p.file === state.pageFile ? "selected" : ""}>${k + 1}. ${esc(pageLabel(p))} (${p.components} components)</option>`).join("")}</select></div>`;
+  } else {
+    h += '<div class="tabs">' + m.pages.map(p =>
+      `<button data-f="${esc(p.file)}" class="${p.file === state.pageFile ? "on" : ""}">${esc(p.state_id)} (${p.components})</button>`).join("") + "</div>";
+  }
+  h += `<div class="tiles"><div class="tile"><b>${sm.total}</b><span>components detected</span></div>
+    <div class="tile"><b>${nInter}</b><span>interactive elements</span></div>
+    <div class="tile"><b>${verified}%</b><span>with a verified locator</span></div>
+    <div class="tile"><b>${sm.low_confidence || 0}</b><span>low confidence, flagged for AI review</span></div></div>`;
+  const chip = (key, text) => `<span class="chip ${state.type === key ? "on" : ""}" data-t="${esc(key)}">${text}</span>`;
+  h += `<div class="chips">${chip("interactive", `interactive elements ${nInter}`)}` +
+    by.filter(([t]) => !CONTAINERS.has(t)).map(([t, n]) => chip(t, `${esc(t)} ${n}`)).join("") +
+    (nCont ? chip("containers", `containers (forms, tables, menus) ${nCont}`) : "") + chip("all", `all ${sm.total}`) + "</div>";
+  h += `<div class="tools"><input type="search" id="q" placeholder="Search label, text, id…" value="${esc(state.q)}">
+    <button id="dl">Download JSON</button><button id="shot">Screenshot</button></div>
+    <div class="split2"><div class="tablewrap"><table><thead><tr><th>Type</th><th>Name</th><th>Primary locator</th><th>Conf.</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="detail" id="detail"><div class="empty">Select an element to see its locators.</div></div></div>`;
+  v.innerHTML = h;
+  v.querySelectorAll(".tabs button").forEach(b => b.onclick = () => openPage(b.dataset.f));
+  if ($("#pagesel")) $("#pagesel").onchange = e => openPage(e.target.value);
+  v.querySelectorAll(".chip").forEach(c => c.onclick = () => { state.type = c.dataset.t; renderRun(); });
+  $("#q").oninput = e => { state.q = e.target.value; renderRows(); };
+  $("#q").focus({preventScroll: true}); $("#q").setSelectionRange(state.q.length, state.q.length);
+  $("#dl").onclick = downloadJson;
+  $("#shot").onclick = showShot;
+  renderRows();
+}
+
+function renderRows() {
+  const rows = filtered(), tb = $("#rows");
+  tb.innerHTML = "";
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="4" class="empty">No components match.</td></tr>'; return; }
+  for (const c of rows.slice(0, 1000)) {
+    const p = c.locators.find(l => l.primary) || c.locators[0];
+    const conf = c.detection.confidence || 0;
+    const tr = document.createElement("tr");
+    if (state.sel === c.id) tr.className = "sel";
+    tr.innerHTML = `<td class="n"><span class="ty">${esc(c.type)}${c.subtype ? " / " + esc(c.subtype) : ""}</span></td><td class="n" title="${esc(name(c))}">${esc(name(c))}</td>
+      <td class="n" title="${esc(p ? p.value : "")}">${esc(p ? p.value : "—")}</td>
+      <td class="n"><span class="meter ${conf < 0.7 ? "low" : ""}" style="--v:${conf}"><i></i></span>${conf.toFixed(2)}</td>`;
+    tr.onclick = () => { state.sel = c.id; renderRows(); renderDetail(c); };
+    tb.appendChild(tr);
+  }
+  const sel = state.page.components.find(c => c.id === state.sel);
+  if (sel) renderDetail(sel);
+}
+
+function renderDetail(c) {
+  const kv = [["id", c.id], ["type", c.type + (c.subtype ? " / " + c.subtype : "")], ["tag", c.tag], ["role", c.role], ["role hint", c.role_hint],
+    ["name", name(c)], ["visible", c.state.visible], ["enabled", c.state.enabled], ["in shadow DOM", c.in_shadow_dom],
+    ["iframe", c.frame_path.join(" > ")], ["parent", c.parent_id], ["confidence", c.detection.confidence], ["detector", c.detection.detector]]
+    .filter(([, v]) => v !== null && v !== undefined && v !== "");
+  $("#detail").innerHTML = `<h3>${esc(name(c) || c.id)}</h3>
+    <div class="kv">${kv.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div>
+    <h2>Where it is on the page</h2><div id="locate"></div>
+    <h2>Locators (${c.locators.length})</h2>` +
+    (c.locators.map((l, k) => `<div class="loc"><small>${esc(l.strategy)} · stability ${l.stability}${l.primary ? " · primary" : ""}${l.unique ? "" : " · not unique"}</small>
+      <pre>${hl(l.value)}</pre><div class="row"><button data-copy="${esc(l.value)}">Copy</button> <button data-live="${k}" title="Opens the page in Chrome and frames this element so you can inspect it">Show on live page</button></div></div>`).join("") || '<div class="hint">No verified locator.</div>') +
+    ((c.detection.signals || []).length ? `<h2>Why this type</h2><pre>${esc(c.detection.signals.join("\n"))}</pre>` : "");
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; toast("Locator copied"); setTimeout(() => b.textContent = "Copy", 1200); } catch { b.textContent = "Copy failed"; }
+  });
+  document.querySelectorAll("[data-live]").forEach(b => b.onclick = () => showLive(c, +b.dataset.live, b));
+  renderLocate(c, $("#locate"));
+}
+
+// ---- where an element is: its place on the screenshot, and on the real page -------------------------------------------------------
+const shotUrl = () => {
+  const s = state.page.page.screenshot; if (!s) return null;
+  const [h, i] = state.run.split("/"); return `/api/runs/${h}/${i}/screenshot?file=${encodeURIComponent(s)}`;
+};
+const hasBox = c => c.bbox && c.bbox.width > 0 && c.bbox.height > 0;
+
+// a close-up of the screenshot around the element, with a frame drawn on it
+function renderLocate(c, host) {
+  const url = shotUrl();
+  if (!url) { host.innerHTML = '<div class="hint">No screenshot was saved for this page. Run again with “Save screenshots” ticked.</div>'; return; }
+  if (!hasBox(c)) { host.innerHTML = '<div class="hint">This element is hidden on the page (for example inside a closed menu), so it has no place on the screenshot. “Show on live page” below still finds it in the code.</div>'; return; }
+  host.innerHTML = `<div class="locate" title="Click to enlarge"><img alt="Screenshot around the selected element" src="${esc(url)}"><i class="hlbox"></i></div>
+    <div class="row" style="margin-top:8px"><button id="enlarge">Enlarge</button> <button id="dlshot">Download this view (PNG)</button></div>`;
+  const box = host.querySelector(".locate"), img = box.querySelector("img"), fr = box.querySelector(".hlbox");
+  const place = () => {
+    const W = box.clientWidth, H = box.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight, b = c.bbox;
+    const regionW = Math.max(b.width + 160, 420), s = Math.min(1.6, W / regionW), regionH = H / s;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const rx = clamp(b.x + b.width / 2 - regionW / 2, 0, Math.max(0, nw - regionW)), ry = clamp(b.y + b.height / 2 - regionH / 2, 0, Math.max(0, nh - regionH));
+    img.style.cssText = `width:${nw * s}px;left:${-rx * s}px;top:${-ry * s}px`;
+    fr.style.cssText = `left:${(b.x - rx) * s - 4}px;top:${(b.y - ry) * s - 4}px;width:${b.width * s + 8}px;height:${b.height * s + 8}px`;
+  };
+  if (img.complete && img.naturalWidth) place(); else img.onload = place;
+  box.onclick = () => openViewer(c);
+  host.querySelector("#enlarge").onclick = () => openViewer(c);
+  host.querySelector("#dlshot").onclick = () => downloadView(c, img);
+}
+
+// the whole screenshot, scrolled to the element, with every other element faintly outlined (click one to switch to it)
+function openViewer(c) {
+  const url = shotUrl(); if (!url) return;
+  let dlg = $("#viewer"); if (dlg) dlg.remove();
+  dlg = document.createElement("dialog"); dlg.id = "viewer";
+  dlg.innerHTML = `<div class="vhead"><div><b>${esc(name(c) || c.id)}</b> <span class="ty">${esc(c.type)}</span>
+      <pre>${hl((c.locators.find(l => l.primary) || c.locators[0] || {}).value || "")}</pre></div>
+      <div class="row"><label class="hint"><input type="checkbox" id="vall" checked> outline other elements</label>
+      <button id="vlive">Show on live page</button><button id="vclose" class="cta">Close</button></div></div>
+    <div class="vbody"><div class="vstage"><img alt="Page screenshot" src="${esc(url)}"></div></div>`;
+  document.body.appendChild(dlg);
+  const stage = dlg.querySelector(".vstage"), img = stage.querySelector("img"), body = dlg.querySelector(".vbody");
+  const draw = () => {
+    stage.querySelectorAll("i").forEach(n => n.remove());
+    const nw = img.naturalWidth, nh = img.naturalHeight; if (!nw) return;
+    const add = (o, cls) => { const i = document.createElement("i"); i.className = cls;
+      i.style.cssText = `left:${o.bbox.x / nw * 100}%;top:${o.bbox.y / nh * 100}%;width:${o.bbox.width / nw * 100}%;height:${o.bbox.height / nh * 100}%`; stage.appendChild(i); return i; };
+    if (dlg.querySelector("#vall").checked) {
+      for (const o of state.page.components.filter(o => o.id !== c.id && !CONTAINERS.has(o.type) && hasBox(o)).slice(0, 800)) {
+        const i = add(o, "vo"); i.title = `${o.type}: ${name(o)}`;
+        i.onclick = () => { state.sel = o.id; dlg.close(); renderRows(); renderDetail(o); openViewer(o); };
+      }
+    }
+    if (hasBox(c)) { add(c, "hlbox on").setAttribute("data-l", name(c).slice(0, 40) || c.type); }
+  };
+  const go = () => { draw(); const t = stage.querySelector(".hlbox"); if (t) body.scrollTo({top: Math.max(0, t.offsetTop - body.clientHeight / 2 + t.offsetHeight / 2), behavior: "instant"}); };
+  if (img.complete && img.naturalWidth) go(); else img.onload = go;
+  dlg.querySelector("#vall").onchange = draw;
+  dlg.querySelector("#vclose").onclick = () => dlg.close();
+  dlg.querySelector("#vlive").onclick = e => showLive(c, Math.max(0, c.locators.findIndex(l => l.primary)), e.target);
+  dlg.addEventListener("close", () => dlg.remove());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.showModal();
+}
+
+// a PNG of what you would see in the browser with this element scrolled into view, with the frame and the locator drawn on it
+function downloadView(c, img) {
+  const b = c.bbox, W = Math.min(img.naturalWidth, 1440), H = Math.min(img.naturalHeight, 900);
+  const sx = Math.max(0, Math.min(img.naturalWidth - W, b.x + b.width / 2 - W / 2)), sy = Math.max(0, Math.min(img.naturalHeight - H, b.y + b.height / 2 - H / 2));
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  g.drawImage(img, sx, sy, W, H, 0, 0, W, H);
+  const x = b.x - sx - 4, y = b.y - sy - 4, w = b.width + 8, h = b.height + 8;
+  g.shadowColor = "rgba(255,45,135,.8)"; g.shadowBlur = 18; g.lineWidth = 3; g.strokeStyle = "#FF2D87"; g.strokeRect(x, y, w, h); g.shadowBlur = 0;
+  const p = c.locators.find(l => l.primary) || c.locators[0];
+  const text = (p ? p.value : (name(c) || c.type)).slice(0, 110);
+  g.font = "600 13px system-ui, sans-serif";
+  const tw = g.measureText(text).width + 18, ty = y > 34 ? y - 30 : y + h + 6;
+  g.fillStyle = "#FF2D87"; g.beginPath(); g.roundRect(x, ty, tw, 24, 6); g.fill();
+  g.fillStyle = "#fff"; g.fillText(text, x + 9, ty + 16);
+  cv.toBlob(bl => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(bl);
+    a.download = `${(name(c) || c.id).replace(/[^\w-]+/g, "_").slice(0, 40) || "element"}-highlighted.png`; a.click(); URL.revokeObjectURL(a.href);
+  });
+}
+
+// the real thing: Chrome opens the page and frames the element with the saved locator. The window stays open for F12.
+async function showLive(c, k, btn) {
+  const [h, i] = state.run.split("/"), old = btn.textContent;
+  btn.disabled = true; btn.textContent = "Opening Chrome…";
+  try {
+    const r = await api(`/api/runs/${h}/${i}/highlight`, {method: "POST", headers: {"Content-Type": "application/json", "X-Requested-With": "explorer"},
+      body: JSON.stringify({file: state.pageFile, component_id: c.id, locator: k})});
+    toast(r.ok ? r.message : (r.error || r.message), 7000);
+  } catch (e) { toast(e.message, 7000); }
+  btn.disabled = false; btn.textContent = old;
+}
+
+function downloadJson() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state.page, null, 2)], {type: "application/json"}));
+  a.download = state.pageFile.split("/").pop(); a.click(); URL.revokeObjectURL(a.href);
+}
+function showShot() {
+  const s = state.page.page.screenshot;
+  if (!s) { $("#detail").innerHTML = '<div class="empty">No screenshot saved for this page.</div>'; return; }
+  const [h, i] = state.run.split("/");
+  $("#detail").innerHTML = `<h2>Screenshot</h2><img class="shot" alt="Page screenshot" src="/api/runs/${h}/${i}/screenshot?file=${encodeURIComponent(s)}">`;
+}
+
+// While a run is going: a wireframe of a page, a beam sweeping it, boxes snapping onto components, and the stages ticking over.
+// The stages are a guide to what the Explorer does, in order; they are not live progress from the browser.
+const STAGES = ["Opening the page in Chrome", "Signing in if the page asks", "Waiting for the page to settle", "Reading the DOM and accessibility tree",
+  "Classifying each component", "Checking every locator is unique", "Writing the Page Model"];
+function scanView(url) {
+  const box = (cls, st) => `<div class="${cls}" style="${st}"></div>`;
+  $("#view").innerHTML = `<div class="scan"><div><div class="scan-frame"><div class="scan-bar"><i></i><i></i><i></i><span>${esc(url)}</span></div>
+    <div class="scan-body">
+      ${box("wf", "left:4%;top:7%;width:22%;height:9%")}${box("wf", "left:60%;top:7%;width:10%;height:9%")}${box("wf", "left:74%;top:7%;width:22%;height:9%")}
+      ${box("wf", "left:4%;top:24%;width:56%;height:22%")}${box("wf", "left:66%;top:24%;width:30%;height:22%")}
+      ${box("wf", "left:4%;top:54%;width:26%;height:30%")}${box("wf", "left:34%;top:54%;width:26%;height:30%")}${box("wf", "left:64%;top:54%;width:32%;height:12%")}${box("wf", "left:64%;top:72%;width:32%;height:12%")}
+      <div class="det" data-l="link" style="--d:0s;left:59%;top:5%;width:12%;height:13%"></div>
+      <div class="det" data-l="button" style="--d:.7s;left:73%;top:5%;width:24%;height:13%"></div>
+      <div class="det" data-l="text_input" style="--d:1.4s;left:3%;top:22%;width:58%;height:26%"></div>
+      <div class="det" data-l="dropdown" style="--d:2.1s;left:65%;top:52%;width:32%;height:16%"></div>
+      <div class="det" data-l="table" style="--d:2.8s;left:3%;top:52%;width:58%;height:34%"></div>
+      <div class="det" data-l="checkbox" style="--d:3.5s;left:63%;top:70%;width:34%;height:16%"></div>
+      <div class="beam"></div></div></div></div>
+    <div><h2>Exploring</h2><ol class="scan-steps">${STAGES.map((s, i) => `<li data-i="${i}">${esc(s)}</li>`).join("")}</ol>
+      <div class="found" id="found"></div>
+      <div class="scan-note">A page can take up to a minute to settle. Components found are saved as a Page Model.</div></div></div>`;
+  let i = 0;
+  const mark = () => $$(".scan-steps li").forEach((li, k) => { li.className = k < i ? "done" : k === i ? "on" : ""; });
+  mark();
+  const t = setInterval(() => { if (i < STAGES.length - 1) { i++; mark(); } }, 3200);
+  return () => clearInterval(t);
+}
+
+// pages found so far, as the run reports them
+function showFound(j) {
+  const box = $("#found"); if (!box || !(j.pages || []).length && !j.current) return;
+  const last = (j.pages || []).slice(-6).map(p => { try { const u = new URL(p.url); return u.pathname + u.search || "/"; } catch { return p.url; } });
+  let cur = ""; try { if (j.current) { const u = new URL(j.current); cur = u.pathname + u.search || "/"; } } catch { cur = j.current || ""; }
+  box.innerHTML = `<b>${j.pages.length} page${j.pages.length === 1 ? "" : "s"} explored${j.max_pages > 1 ? ` of up to ${j.max_pages}` : ""}${j.queued ? ` · ${j.queued} waiting` : ""}</b><ul>` +
+    last.map(p => `<li>${esc(p)}</li>`).join("") + (cur ? `<li class="now">${esc(cur)}</li>` : "") + "</ul>";
+}
+
+$("#scope").onchange = () => { $("#crawlopts").hidden = $("#scope").value === "page"; };
+
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const go = $("#go"), st = $("#status");
+  go.disabled = true; go.classList.add("loading"); st.innerHTML = `<span class="running">Exploring… ${$("#scope").value === "page" ? "this can take up to a minute." : "a whole site can take several minutes."}</span>`;
+  let stopScan = () => {};
+  try {
+    const {job_id} = await api("/api/runs", jsonBody("POST", {
+      url: $("#url").value.trim(), username: $("#user").value.trim() || null, password: $("#pass").value || null,
+      headed: $("#headed").checked, verify_logout: $("#vl").checked, screenshots: $("#shots").checked,
+      max_pages: $("#scope").value === "page" ? 1 : Math.max(2, Math.min(300, parseInt($("#pages").value, 10) || 50)),
+      max_depth: 5, stay_under: $("#under").checked, suite: $("#suite").value}));
+    $("#pass").value = "";
+    stopScan = scanView($("#url").value.trim());
+    for (;;) {
+      await new Promise(r => setTimeout(r, 1500));
+      const j = await api("/api/jobs/" + job_id);
+      if (j.status === "running") { showFound(j); continue; }
+      stopScan();
+      st.innerHTML = `<span class="${esc(j.status)}">${esc(String(j.status).replace(/_/g, " "))}</span>` + (j.errors.length ? `<div class="err">${esc(j.errors.join("\n"))}</div>` : "") +
+        (j.status === "needs_sign_in" ? '<div class="hint">MFA/CAPTCHA can’t be automated. Tick “Show Chrome window”, leave the password empty, and sign in by hand once.</div>' : "");
+      if (j.host && j.run_id) await loadRuns(j.host + "/" + j.run_id);
+      else { $("#view").innerHTML = '<div class="empty">The run did not produce a Page Model. See the message on the left.</div>'; await loadRunsQuiet(); }
+      break;
+    }
+  } catch (err) { stopScan(); st.innerHTML = `<span class="bad">${esc(err.message)}</span>`; if ($(".scan")) $("#view").innerHTML = '<div class="empty">The run could not start.</div>'; }
+  go.disabled = false; go.classList.remove("loading");
+};
+
+loadSuiteList().then(() => loadRuns());
+</script>
+</body>
+</html>

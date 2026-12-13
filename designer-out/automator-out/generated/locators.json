@@ -1,0 +1,104 @@
+{
+  "app_dashboard_html_authenticated::cmp_32d4c1488f": {
+    "descriptor": {
+      "attributes": {},
+      "label": "Your feedback",
+      "name": "Your feedback",
+      "ordinal": 0,
+      "parent": {
+        "name": "Feedback",
+        "type": "form"
+      },
+      "placeholder": null,
+      "role": "textbox",
+      "row_key": null,
+      "subtype": "textarea",
+      "text": "",
+      "type": "text_input"
+    },
+    "frame_path": [
+      "iframe[title=\"Feedback\"]"
+    ],
+    "locators": [
+      {
+        "args": {
+          "kind": "role",
+          "name": "Your feedback",
+          "role": "textbox"
+        },
+        "strategy": "role",
+        "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_role('textbox', name='Your feedback', exact=True)"
+      },
+      {
+        "args": {
+          "kind": "label",
+          "label": "Your feedback"
+        },
+        "strategy": "label",
+        "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_label('Your feedback', exact=True)"
+      },
+      {
+        "args": {
+          "css": "textarea[id=\"fb\"]",
+          "kind": "css"
+        },
+        "strategy": "id",
+        "value": "page.frame_locator('iframe[title=\"Feedback\"]').locator('textarea[id=\"fb\"]')"
+      }
+    ],
+    "page_key": "app_dashboard_html_authenticated",
+    "url_pattern": "/app/dashboard.html"
+  },
+  "app_dashboard_html_authenticated::cmp_8e060d3b32": {
+    "descriptor": {
+      "attributes": {
+        "type": "submit"
+      },
+      "label": null,
+      "name": "Send feedback",
+      "ordinal": 0,
+      "parent": {
+        "name": "Feedback",
+        "type": "form"
+      },
+      "placeholder": null,
+      "role": "button",
+      "row_key": null,
+      "subtype": "submit",
+      "text": "Send feedback",
+      "type": "button"
+    },
+    "frame_path": [
+      "iframe[title=\"Feedback\"]"
+    ],
+    "locators": [
+      {
+        "args": {
+          "kind": "role",
+          "name": "Send feedback",
+          "role": "button"
+        },
+        "strategy": "role",
+        "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_role('button', name='Send feedback', exact=True)"
+      },
+      {
+        "args": {
+          "kind": "text",
+          "text": "Send feedback"
+        },
+        "strategy": "text",
+        "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_text('Send feedback', exact=True)"
+      },
+      {
+        "args": {
+          "css": "body > form > button",
+          "kind": "css"
+        },
+        "strategy": "css",
+        "value": "page.frame_locator('iframe[title=\"Feedback\"]').locator('body > form > button')"
+      }
+    ],
+    "page_key": "app_dashboard_html_authenticated",
+    "url_pattern": "/app/dashboard.html"
+  }
+}

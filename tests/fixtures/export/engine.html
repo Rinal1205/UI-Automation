@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Holdout</title>
+<style>
+ body{font:14px sans-serif;margin:20px} .row{margin:8px 0} .btn{padding:6px 12px;border:1px solid #888;border-radius:4px;display:inline-block}
+ .sr{position:absolute;opacity:0;width:1px;height:1px} .pill{cursor:pointer;display:inline-block;padding:4px 10px;border:1px solid #aaa}
+ .sw{display:inline-block;width:40px;height:20px;background:#ccc;border-radius:10px}
+</style></head><body>
+<h1>Account settings</h1>
+<nav aria-label="Main"><a data-expect="link" href="/home">Home</a> <a data-expect="link" href="/billing">Billing</a> <a data-expect="link" href="/team">Team</a></nav>
+
+<section><h2>Profile</h2>
+ <form id="profile" action="/save" method="post">
+  <div class="row"><label for="fn">First name</label> <input data-expect="text_input" id="fn" type="text" name="fn"></div>
+  <div class="row"><label for="em">Email</label> <input data-expect="text_input" id="em" type="email" name="em"></div>
+  <div class="row"><label for="ph">Phone</label> <input data-expect="text_input" id="ph" type="tel" name="ph"></div>
+  <div class="row"><label for="ag">Age</label> <input data-expect="text_input" id="ag" type="number" name="ag"></div>
+  <div class="row"><label for="pw">Password</label> <input data-expect="text_input" id="pw" type="password" name="pw"></div>
+  <div class="row"><label for="bio">Bio</label> <textarea data-expect="text_input" id="bio" name="bio"></textarea></div>
+  <div class="row"><input data-expect="text_input" type="search" placeholder="Search settings" aria-label="Search settings"></div>
+  <div class="row"><span id="nl">Nickname</span> <div data-expect="text_input" role="textbox" contenteditable="true" aria-labelledby="nl" style="border:1px solid #999;min-width:120px;display:inline-block"></div></div>
+  <input type="hidden" name="csrf" value="abc">
+  <div class="row"><label for="cty">Country</label> <select data-expect="dropdown" id="cty"><option>India</option><option>Norway</option></select></div>
+  <div class="row"><span id="lg">Language</span> <div data-expect="dropdown" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lg" class="pill">English</div></div>
+  <div class="row"><label><input data-expect="checkbox" type="checkbox" name="n"> Email me updates</label></div>
+  <div class="row"><input data-expect="checkbox" class="sr" type="checkbox" id="hc"><label for="hc" class="pill">Weekly digest (visually-hidden checkbox)</label></div>
+  <div class="row"><span data-expect="checkbox" role="checkbox" aria-checked="false" tabindex="0" aria-label="Accept terms" class="pill">☐ Accept terms</span></div>
+  <div class="row"><span id="dm">Dark mode</span> <button data-expect="switch" type="button" role="switch" aria-checked="true" aria-labelledby="dm" class="sw"></button></div>
+  <div class="row"><label>Beta <input data-expect="switch" type="checkbox" role="switch"></label></div>
+  <fieldset><legend>Plan</legend>
+   <label><input data-expect="radio" type="radio" name="plan" value="f"> Free</label>
+   <label><input data-expect="radio" type="radio" name="plan" value="p"> Pro</label></fieldset>
+  <div role="radiogroup" aria-label="Billing cycle">
+   <span data-expect="radio" role="radio" aria-checked="true" tabindex="0" class="pill">Monthly</span>
+   <span data-expect="radio" role="radio" aria-checked="false" tabindex="-1" class="pill">Yearly</span></div>
+  <div class="row"><label for="vol">Volume</label> <input data-expect="slider" id="vol" type="range" min="0" max="10"></div>
+  <div class="row"><span id="br">Brightness</span> <div data-expect="slider" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-labelledby="br" class="pill">40</div></div>
+  <div class="row"><label for="av">Avatar</label> <input data-expect="file_upload" id="av" type="file"></div>
+  <div class="row"><label for="dob">Date of birth</label> <input data-expect="date_picker" id="dob" type="date"></div>
+  <div class="row"><label for="tm">Preferred time</label> <input data-expect="date_picker" id="tm" type="time"></div>
+  <div class="row">
+   <input data-expect="button" type="submit" value="Save changes">
+   <input data-expect="button" type="reset" value="Reset">
+   <input data-expect="button" type="button" value="Preview">
+   <button data-expect="button" type="button" class="btn">Cancel</button>
+   <button data-expect="button" type="button" disabled>Disabled action</button>
+   <button data-expect="button" type="button" aria-label="Close dialog"><svg width="12" height="12"><path d="M0 0L12 12"/></svg></button>
+   <button data-expect="button" type="button" class="navbar-toggler" aria-expanded="false" aria-controls="menu" aria-label="Toggle navigation"><span class="icon">≡</span></button>
+   <div data-expect="button" role="button" tabindex="0" class="btn">Add member</div>
+   <a data-expect="button" role="button" class="btn">Invite (anchor with role=button)</a>
+  </div>
+ </form>
+</section>
+
+<section><h2>Team</h2>
+ <table><thead><tr><th></th><th>Name</th><th>Actions</th></tr></thead><tbody>
+  <tr><td><input data-expect="checkbox" type="checkbox" aria-label="Select Ann"></td><td>Ann</td><td><button data-expect="button" type="button">Edit</button> <button data-expect="button" type="button">Remove</button></td></tr>
+  <tr><td><input data-expect="checkbox" type="checkbox" aria-label="Select Bo"></td><td>Bo</td><td><button data-expect="button" type="button">Edit</button> <button data-expect="button" type="button">Remove</button></td></tr>
+ </tbody></table>
+ <nav aria-label="Pagination"><a data-expect="link" href="#" aria-label="Previous page">‹</a> <a data-expect="link" href="#p2">2</a> <a data-expect="link" href="#" aria-label="Next page">›</a></nav>
+</section>
+
+<section><h2>Help</h2>
+ <details><summary data-expect="accordion">How do I reset my password?</summary><p>Use the reset link.</p></details>
+ <div role="tablist" aria-label="Docs">
+  <button data-expect="tab" role="tab" aria-selected="true" id="t1" aria-controls="p1" type="button">Guides</button>
+  <button data-expect="tab" role="tab" aria-selected="false" id="t2" aria-controls="p2" type="button">API</button></div>
+ <div role="tabpanel" id="p1" aria-labelledby="t1">Guides content</div>
+ <ul role="menu" aria-label="Actions"><li data-expect="menu_item" role="menuitem" tabindex="0">Export</li><li data-expect="menu_item" role="menuitem" tabindex="-1">Archive</li></ul>
+ <div data-expect="clickable" class="card" style="cursor:pointer;border:1px solid #aaa;padding:8px;display:inline-block" onclick="void 0">Open the changelog</div>
+</section>
+
+<section><h2>Decoys: must NOT be detected</h2>
+ <div class="btn">Not a button (no role, no handler)</div>
+ <span class="pill">Static badge</span>
+ <p tabindex="-1">Programmatic focus target</p>
+ <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="logo" width="20" height="20">
+ <progress value="30" max="100"></progress> <meter value="0.4"></meter>
+ <label>Just a label</label>
+</section>
+
+<section><h2>Extra</h2>
+ <a href="/help" title="Help">?</a> <button data-testid="go" type="button">Go</button> <button type="button" style="display:none">Hidden one</button>
+ <shadow-card></shadow-card>
+ <script>const h=document.querySelector("shadow-card"); const r=h.attachShadow({mode:"open"}); r.innerHTML='<button type="button">Inside shadow</button>';</script>
+</section></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Account form</title></head>
+<body>
+<h1>Account</h1>
+<!-- Field names that shadow built-in form properties (form.id, form.attributes, form.children ...) -->
+<form id="account" action="/save" method="post">
+  <label>Customer id <input type="text" name="id"></label>
+  <label>Extra <input type="text" name="attributes"></label>
+  <label>Rows <input type="text" name="children"></label>
+  <label>Off <input type="text" name="disabled"></label>
+  <label>Target <input type="text" name="action"></label>
+  <button type="submit">Save account</button>
+</form>
+<a href="/help">Help centre</a>
+</body></html>

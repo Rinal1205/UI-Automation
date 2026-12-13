@@ -1,0 +1,318 @@
+{
+  "summary": {
+    "components_total": 76,
+    "components_covered": 47,
+    "cases_total": 34,
+    "by_type": {
+      "accordion": {
+        "total": 2,
+        "covered": 2
+      },
+      "button": {
+        "total": 21,
+        "covered": 7
+      },
+      "checkbox": {
+        "total": 3,
+        "covered": 2
+      },
+      "clickable": {
+        "total": 2,
+        "covered": 0
+      },
+      "date_picker": {
+        "total": 2,
+        "covered": 2
+      },
+      "dropdown": {
+        "total": 5,
+        "covered": 1
+      },
+      "file_upload": {
+        "total": 1,
+        "covered": 1
+      },
+      "form": {
+        "total": 2,
+        "covered": 2
+      },
+      "link": {
+        "total": 9,
+        "covered": 6
+      },
+      "menu": {
+        "total": 1,
+        "covered": 1
+      },
+      "menu_item": {
+        "total": 2,
+        "covered": 1
+      },
+      "modal": {
+        "total": 1,
+        "covered": 1
+      },
+      "navigation": {
+        "total": 2,
+        "covered": 2
+      },
+      "option": {
+        "total": 2,
+        "covered": 0
+      },
+      "radio": {
+        "total": 2,
+        "covered": 2
+      },
+      "slider": {
+        "total": 1,
+        "covered": 0
+      },
+      "switch": {
+        "total": 1,
+        "covered": 1
+      },
+      "tab": {
+        "total": 3,
+        "covered": 3
+      },
+      "tab_panel": {
+        "total": 3,
+        "covered": 3
+      },
+      "table": {
+        "total": 1,
+        "covered": 1
+      },
+      "tabs": {
+        "total": 1,
+        "covered": 1
+      },
+      "text_input": {
+        "total": 9,
+        "covered": 8
+      }
+    }
+  },
+  "uncovered": [
+    {
+      "component_id": "cmp_f7ff209c59",
+      "type": "link",
+      "name": "Home",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_b32dcc62ea",
+      "type": "button",
+      "name": "Notifications",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_8f6895bfa8",
+      "type": "button",
+      "name": null,
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_c5c34a6718",
+      "type": "menu_item",
+      "name": "Profile",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_a30010d32f",
+      "type": "clickable",
+      "name": "(details)",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_9119a62134",
+      "type": "button",
+      "name": "Invite user",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_4fd0f53259",
+      "type": "slider",
+      "name": "Quota",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_aed276d7e3",
+      "type": "dropdown",
+      "name": "Team",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_484d1af957",
+      "type": "button",
+      "name": "Clear",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_f4958ed1ad",
+      "type": "button",
+      "name": "Archive",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_5919b1f303",
+      "type": "button",
+      "name": "Export",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_406e896ca9",
+      "type": "clickable",
+      "name": "Monthly report Opens the report",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_96212fcf6f",
+      "type": "dropdown",
+      "name": "Country",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_05c703f8d3",
+      "type": "dropdown",
+      "name": null,
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_49cf30db66",
+      "type": "option",
+      "name": "India",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_ec6f014b87",
+      "type": "option",
+      "name": "Japan",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_7aa9d57a76",
+      "type": "button",
+      "name": "Edit",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_d54a95ee54",
+      "type": "button",
+      "name": "Delete",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_ed4be94606",
+      "type": "button",
+      "name": "Edit",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_28dc874bee",
+      "type": "button",
+      "name": "Delete",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_967f4ea02f",
+      "type": "link",
+      "name": "Next page",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_8f582a5715",
+      "type": "checkbox",
+      "name": "Enable beta features",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_c91ac761da",
+      "type": "dropdown",
+      "name": "Status",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_b92aba8fd2",
+      "type": "button",
+      "name": "Open settings",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_07d9409627",
+      "type": "text_input",
+      "name": "Display name",
+      "page_state": "authenticated",
+      "reason": "hidden_or_disabled"
+    },
+    {
+      "component_id": "cmp_869bc4299c",
+      "type": "button",
+      "name": "Save nickname",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_e5e4cee553",
+      "type": "button",
+      "name": "Refresh data",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_ef16f7468d",
+      "type": "link",
+      "name": "Terms",
+      "page_state": "authenticated",
+      "reason": "no_rule"
+    },
+    {
+      "component_id": "cmp_b96814ff6d",
+      "type": "button",
+      "name": "Sign in with SSO",
+      "page_state": "login",
+      "reason": "no_rule"
+    }
+  ],
+  "rules_applied": {
+    "accordion": 2,
+    "dropdown_options": 2,
+    "file_upload": 1,
+    "form_submit": 4,
+    "logout": 1,
+    "modal": 2,
+    "navigation_links": 6,
+    "search": 1,
+    "smoke_load": 2,
+    "table_basic": 1,
+    "tabs_navigation": 1,
+    "text_input": 8,
+    "toggle": 3
+  },
+  "skipped_by_cap": 0
+}

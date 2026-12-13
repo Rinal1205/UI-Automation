@@ -1,0 +1,5531 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-30T14-57-54",
+  "page": {
+    "url": "http://127.0.0.1:37547/app/dashboard.html",
+    "url_pattern": "/app/dashboard.html",
+    "title": "Acme Admin - Dashboard",
+    "state_id": "authenticated",
+    "fingerprint": "sha1:1fa95103ab83e629",
+    "screenshot": "screenshots/app-dashboard-html__authenticated.png",
+    "captured_at": "2026-11-30T14:58:04.268399Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "summary": {
+    "total": 74,
+    "by_type": {
+      "accordion": 2,
+      "button": 20,
+      "checkbox": 3,
+      "clickable": 2,
+      "date_picker": 2,
+      "dropdown": 5,
+      "file_upload": 1,
+      "form": 2,
+      "link": 8,
+      "menu": 1,
+      "menu_item": 2,
+      "modal": 1,
+      "navigation": 2,
+      "option": 2,
+      "radio": 2,
+      "slider": 1,
+      "switch": 1,
+      "tab": 3,
+      "tab_panel": 3,
+      "table": 1,
+      "tabs": 1,
+      "text_input": 9
+    },
+    "unresolved_locators": 0,
+    "low_confidence": 3
+  },
+  "logout": {
+    "component_id": "cmp_0be9fd6107",
+    "state_id": "user_menu_open",
+    "opener_id": "cmp_f185242ed1",
+    "opener_locator": "page.get_by_role('button', name='Account', exact=True)",
+    "locator": "page.get_by_role('menuitem', name='Log out', exact=True)"
+  },
+  "components": [
+    {
+      "id": "grp_0817f187b3",
+      "type": "navigation",
+      "role": "navigation",
+      "accessible_name": "Main",
+      "label": "Main",
+      "tag": "nav",
+      "attributes": {
+        "aria-label": "Main"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 12.0,
+        "width": 165.0,
+        "height": 18.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_f7ff209c59",
+        "cmp_f87a814c02",
+        "cmp_95209c948b"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('navigation', name='Main', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "navigation",
+            "name": "Main"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > nav')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > nav"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "container=nav",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:0"
+    },
+    {
+      "id": "cmp_f7ff209c59",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Home",
+      "text": "Home",
+      "tag": "a",
+      "attributes": {
+        "href": "/app/dashboard.html"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/app/dashboard.html",
+        "internal": true
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 12.0,
+        "width": 43.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_0817f187b3",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Home', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Home"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Home', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Home"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > nav > a:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > nav > a:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:1"
+    },
+    {
+      "id": "cmp_f87a814c02",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Reports",
+      "text": "Reports",
+      "tag": "a",
+      "attributes": {
+        "href": "/app/reports.html"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/app/reports.html",
+        "internal": true
+      },
+      "bbox": {
+        "x": 63.0,
+        "y": 12.0,
+        "width": 56.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_0817f187b3",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Reports', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Reports"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > nav > a:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > nav > a:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:2"
+    },
+    {
+      "id": "cmp_95209c948b",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Settings",
+      "text": "Settings",
+      "tag": "a",
+      "attributes": {
+        "href": "/app/settings.html"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/app/settings.html",
+        "internal": true
+      },
+      "bbox": {
+        "x": 124.0,
+        "y": 12.0,
+        "width": 58.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_0817f187b3",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Settings', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Settings"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > nav > a:nth-of-type(3)')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > nav > a:nth-of-type(3)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:3"
+    },
+    {
+      "id": "cmp_cc318e2e7c",
+      "type": "text_input",
+      "subtype": "search",
+      "role": "searchbox",
+      "role_hint": "search",
+      "accessible_name": "Search",
+      "label": "Search",
+      "placeholder": "Search...",
+      "tag": "input",
+      "attributes": {
+        "type": "search",
+        "placeholder": "Search...",
+        "aria-label": "Search"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "search"
+      },
+      "bbox": {
+        "x": 197.0,
+        "y": 10.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('searchbox', name='Search', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "searchbox",
+            "name": "Search"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Search', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Search"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "placeholder",
+          "value": "page.get_by_placeholder('Search...', exact=True)",
+          "args": {
+            "kind": "placeholder",
+            "placeholder": "Search..."
+          },
+          "unique": true,
+          "stability": 0.8,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "input[type=search]",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:4"
+    },
+    {
+      "id": "cmp_b32dcc62ea",
+      "type": "button",
+      "subtype": "icon_only",
+      "role": "button",
+      "accessible_name": "Notifications",
+      "label": "Notifications",
+      "tag": "button",
+      "attributes": {
+        "aria-label": "Notifications"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 398.0,
+        "y": 8.0,
+        "width": 32.0,
+        "height": 25.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Notifications', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Notifications"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:5"
+    },
+    {
+      "id": "cmp_8f6895bfa8",
+      "type": "button",
+      "subtype": "icon_only",
+      "role": "button",
+      "tag": "button",
+      "attributes": {
+        "class": "icon-btn"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 446.0,
+        "y": 8.0,
+        "width": 32.0,
+        "height": 25.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "page.locator('body > header > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > header > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": true
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:6"
+    },
+    {
+      "id": "cmp_f185242ed1",
+      "type": "button",
+      "subtype": "menu_trigger",
+      "role": "button",
+      "role_hint": "user_menu",
+      "accessible_name": "Account",
+      "label": "Account",
+      "text": "AK",
+      "tag": "button",
+      "attributes": {
+        "id": "account-btn",
+        "class": "avatar",
+        "aria-label": "Account",
+        "aria-haspopup": "menu",
+        "aria-expanded": "false"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "expanded": false
+      },
+      "properties": {
+        "haspopup": "menu"
+      },
+      "bbox": {
+        "x": 494.0,
+        "y": 10.0,
+        "width": 34.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Account', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Account"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('button[id=\"account-btn\"]')",
+          "args": {
+            "kind": "css",
+            "css": "button[id=\"account-btn\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('AK', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "AK"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:7"
+    },
+    {
+      "id": "grp_e46e7bac78",
+      "type": "menu",
+      "subtype": "menu",
+      "role": "menu",
+      "tag": "ul",
+      "attributes": {
+        "id": "user-menu",
+        "class": "menu",
+        "role": "menu"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_c5c34a6718",
+        "cmp_0be9fd6107"
+      ],
+      "locators": [
+        {
+          "strategy": "id",
+          "value": "page.locator('ul[id=\"user-menu\"]')",
+          "args": {
+            "kind": "css",
+            "css": "ul[id=\"user-menu\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": true
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.93,
+        "detector": "ContainerDetector",
+        "signals": [
+          "role=menu"
+        ]
+      },
+      "dom_ref": "0:8"
+    },
+    {
+      "id": "cmp_c5c34a6718",
+      "type": "menu_item",
+      "role": "menuitem",
+      "accessible_name": "Profile",
+      "text": "Profile",
+      "tag": "li",
+      "attributes": {
+        "role": "menuitem",
+        "tabindex": "-1"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_e46e7bac78",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('menuitem', name='Profile', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "menuitem",
+            "name": "Profile",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Profile', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Profile"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('ul[id=\"user-menu\"] > li:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "ul[id=\"user-menu\"] > li:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.93,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=menuitem"
+        ]
+      },
+      "dom_ref": "0:9"
+    },
+    {
+      "id": "cmp_0be9fd6107",
+      "type": "menu_item",
+      "role": "menuitem",
+      "role_hint": "logout",
+      "accessible_name": "Log out",
+      "text": "Log out",
+      "tag": "li",
+      "attributes": {
+        "role": "menuitem",
+        "tabindex": "-1"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_e46e7bac78",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('menuitem', name='Log out', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "menuitem",
+            "name": "Log out",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Log out', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Log out"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('ul[id=\"user-menu\"] > li:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "ul[id=\"user-menu\"] > li:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.93,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=menuitem"
+        ]
+      },
+      "dom_ref": "0:10"
+    },
+    {
+      "id": "cmp_a30010d32f",
+      "type": "clickable",
+      "subtype": "custom",
+      "accessible_name": "(details)",
+      "text": "(details)",
+      "tag": "span",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 130.0,
+        "y": 137.0,
+        "width": 57.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('(details)', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "(details)"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > p:nth-of-type(1) > span')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > p:nth-of-type(1) > span"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.5,
+        "detector": "ClickableFallbackDetector",
+        "signals": [
+          "pointer-cursor"
+        ]
+      },
+      "dom_ref": "0:11"
+    },
+    {
+      "id": "grp_dfb7df9c9a",
+      "type": "tabs",
+      "role": "tablist",
+      "accessible_name": "Views",
+      "label": "Views",
+      "tag": "div",
+      "attributes": {
+        "role": "tablist",
+        "aria-label": "Views"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 171.0,
+        "width": 1408.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_41f6ccf46e",
+        "cmp_f42ecb904d",
+        "cmp_7c0b33b65e"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tablist', name='Views', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "tablist",
+            "name": "Views"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "role=tablist",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:12"
+    },
+    {
+      "id": "cmp_41f6ccf46e",
+      "type": "tab",
+      "role": "tab",
+      "accessible_name": "Overview",
+      "text": "Overview",
+      "tag": "button",
+      "attributes": {
+        "role": "tab",
+        "aria-selected": "true",
+        "aria-controls": "p1",
+        "id": "t1"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "selected": true
+      },
+      "properties": {
+        "controls": "p1"
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 171.0,
+        "width": 75.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_dfb7df9c9a",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tab', name='Overview', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "tab",
+            "name": "Overview"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Overview', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Overview"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(1) > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(1) > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=tab"
+        ]
+      },
+      "dom_ref": "0:13"
+    },
+    {
+      "id": "cmp_f42ecb904d",
+      "type": "tab",
+      "role": "tab",
+      "accessible_name": "Users",
+      "text": "Users",
+      "tag": "button",
+      "attributes": {
+        "role": "tab",
+        "aria-selected": "false",
+        "aria-controls": "p2",
+        "id": "t2"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "selected": false
+      },
+      "properties": {
+        "controls": "p2"
+      },
+      "bbox": {
+        "x": 96.0,
+        "y": 171.0,
+        "width": 51.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_dfb7df9c9a",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tab', name='Users', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "tab",
+            "name": "Users"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(1) > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(1) > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=tab"
+        ]
+      },
+      "dom_ref": "0:14"
+    },
+    {
+      "id": "cmp_7c0b33b65e",
+      "type": "tab",
+      "role": "tab",
+      "accessible_name": "Billing",
+      "text": "Billing",
+      "tag": "button",
+      "attributes": {
+        "role": "tab",
+        "aria-selected": "false",
+        "aria-controls": "p3",
+        "id": "t3"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "selected": false
+      },
+      "properties": {
+        "controls": "p3"
+      },
+      "bbox": {
+        "x": 151.0,
+        "y": 171.0,
+        "width": 52.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_dfb7df9c9a",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tab', name='Billing', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "tab",
+            "name": "Billing"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(1) > button:nth-of-type(3)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(1) > button:nth-of-type(3)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=tab"
+        ]
+      },
+      "dom_ref": "0:15"
+    },
+    {
+      "id": "grp_22e2582735",
+      "type": "tab_panel",
+      "role": "tabpanel",
+      "accessible_name": "Overview",
+      "label": "Overview",
+      "tag": "div",
+      "attributes": {
+        "role": "tabpanel",
+        "id": "p1",
+        "aria-labelledby": "t1"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 208.0,
+        "width": 1408.0,
+        "height": 18.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tabpanel', name='Overview', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "tabpanel",
+            "name": "Overview"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.9,
+        "detector": "ContainerDetector",
+        "signals": [
+          "role=tabpanel",
+          "label:aria-labelledby"
+        ]
+      },
+      "dom_ref": "0:16"
+    },
+    {
+      "id": "grp_3b7e629993",
+      "type": "tab_panel",
+      "role": "tabpanel",
+      "accessible_name": "Users",
+      "label": "Users",
+      "tag": "div",
+      "attributes": {
+        "role": "tabpanel",
+        "id": "p2",
+        "aria-labelledby": "t2"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_9119a62134"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tabpanel', name='Users', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "tabpanel",
+            "name": "Users",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(3)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(3)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.9,
+        "detector": "ContainerDetector",
+        "signals": [
+          "role=tabpanel",
+          "label:aria-labelledby"
+        ]
+      },
+      "dom_ref": "0:17"
+    },
+    {
+      "id": "cmp_9119a62134",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Invite user",
+      "text": "Invite user",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_3b7e629993",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Invite user', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Invite user",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Invite user', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Invite user"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(3) > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(3) > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:18"
+    },
+    {
+      "id": "grp_b719c747c5",
+      "type": "tab_panel",
+      "role": "tabpanel",
+      "accessible_name": "Billing",
+      "label": "Billing",
+      "tag": "div",
+      "attributes": {
+        "role": "tabpanel",
+        "id": "p3",
+        "aria-labelledby": "t3"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('tabpanel', name='Billing', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "tabpanel",
+            "name": "Billing",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(4)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(4)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.9,
+        "detector": "ContainerDetector",
+        "signals": [
+          "role=tabpanel",
+          "label:aria-labelledby"
+        ]
+      },
+      "dom_ref": "0:19"
+    },
+    {
+      "id": "grp_cee3afe0c1",
+      "type": "form",
+      "role": "form",
+      "accessible_name": "Create user",
+      "label": "Create user",
+      "tag": "form",
+      "attributes": {
+        "aria-label": "Create user"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 294.0,
+        "width": 1408.0,
+        "height": 554.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_ba7a05d838",
+        "cmp_2778071ac9",
+        "cmp_7eb28102ba",
+        "cmp_e8b9cb9c10",
+        "cmp_bd0efab1f2",
+        "cmp_4c48b11af8",
+        "cmp_8332e4e3a4",
+        "cmp_49b96299e4",
+        "cmp_dda662b85a",
+        "cmp_ecae86484d",
+        "cmp_cb581507b6",
+        "cmp_4b2870451d",
+        "cmp_4fd0f53259",
+        "cmp_aed276d7e3",
+        "cmp_8a045d9f11",
+        "cmp_484d1af957",
+        "cmp_f4958ed1ad"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('form', name='Create user', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "form",
+            "name": "Create user"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "container=form",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:20"
+    },
+    {
+      "id": "cmp_ba7a05d838",
+      "type": "text_input",
+      "subtype": "text",
+      "role": "textbox",
+      "accessible_name": "Full name",
+      "label": "Full name",
+      "tag": "input",
+      "attributes": {
+        "id": "mat-input-123",
+        "name": "fullName",
+        "required": ""
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "required": true
+      },
+      "properties": {
+        "input_type": "text"
+      },
+      "bbox": {
+        "x": 91.0,
+        "y": 294.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('textbox', name='Full name', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Full name"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Full name', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Full name"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"fullName\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"fullName\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > p:nth-of-type(1) > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > p:nth-of-type(1) > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "input[type=text]",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:21"
+    },
+    {
+      "id": "cmp_2778071ac9",
+      "type": "text_input",
+      "subtype": "email",
+      "role": "textbox",
+      "accessible_name": "Work email",
+      "label": "Work email",
+      "tag": "input",
+      "attributes": {
+        "type": "email",
+        "name": "email",
+        "data-testid": "user-email"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "email"
+      },
+      "bbox": {
+        "x": 100.0,
+        "y": 331.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "test_id",
+          "value": "page.get_by_test_id('user-email')",
+          "args": {
+            "kind": "css",
+            "css": "[data-testid=\"user-email\"]"
+          },
+          "unique": true,
+          "stability": 0.98,
+          "primary": true
+        },
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('textbox', name='Work email', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Work email"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": false
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Work email', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Work email"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"email\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"email\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "input[type=email]",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:22"
+    },
+    {
+      "id": "cmp_7eb28102ba",
+      "type": "text_input",
+      "subtype": "tel",
+      "role": "textbox",
+      "label": "Phone",
+      "tag": "input",
+      "attributes": {
+        "type": "tel",
+        "name": "phone"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "tel"
+      },
+      "bbox": {
+        "x": 67.0,
+        "y": 368.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"phone\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"phone\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > p:nth-of-type(3) > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > p:nth-of-type(3) > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "input[type=tel]",
+          "label:nearby-text"
+        ]
+      },
+      "dom_ref": "0:23"
+    },
+    {
+      "id": "cmp_e8b9cb9c10",
+      "type": "dropdown",
+      "subtype": "native",
+      "role": "combobox",
+      "accessible_name": "Role",
+      "label": "Role",
+      "tag": "select",
+      "attributes": {
+        "id": "role",
+        "name": "role"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "options": [
+          {
+            "text": "Viewer",
+            "value": "Viewer",
+            "selected": false
+          },
+          {
+            "text": "Editor",
+            "value": "Editor",
+            "selected": true
+          },
+          {
+            "text": "Admin",
+            "value": "Admin",
+            "selected": false
+          }
+        ],
+        "multiple": false
+      },
+      "bbox": {
+        "x": 53.0,
+        "y": 405.0,
+        "width": 63.0,
+        "height": 19.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('combobox', name='Role', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "combobox",
+            "name": "Role"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Role', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Role"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('select[id=\"role\"]')",
+          "args": {
+            "kind": "css",
+            "css": "select[id=\"role\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('select[name=\"role\"]')",
+          "args": {
+            "kind": "css",
+            "css": "select[name=\"role\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "DropdownDetector",
+        "signals": [
+          "tag=select",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:24"
+    },
+    {
+      "id": "cmp_bd0efab1f2",
+      "type": "radio",
+      "role": "radio",
+      "accessible_name": "Free",
+      "label": "Free",
+      "tag": "input",
+      "attributes": {
+        "type": "radio",
+        "name": "plan",
+        "value": "free"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "checked": true
+      },
+      "properties": {
+        "group_name": "plan",
+        "value": "free"
+      },
+      "bbox": {
+        "x": 37.0,
+        "y": 466.0,
+        "width": 13.0,
+        "height": 13.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('radio', name='Free', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "radio",
+            "name": "Free"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Free', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Free"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"plan\"][value=\"free\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"plan\"][value=\"free\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > fieldset > label:nth-of-type(1) > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > fieldset > label:nth-of-type(1) > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "CheckRadioDetector",
+        "signals": [
+          "input[type=radio]",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:25"
+    },
+    {
+      "id": "cmp_4c48b11af8",
+      "type": "radio",
+      "role": "radio",
+      "accessible_name": "Pro",
+      "label": "Pro",
+      "tag": "input",
+      "attributes": {
+        "type": "radio",
+        "name": "plan",
+        "value": "pro"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "checked": false
+      },
+      "properties": {
+        "group_name": "plan",
+        "value": "pro"
+      },
+      "bbox": {
+        "x": 100.0,
+        "y": 466.0,
+        "width": 13.0,
+        "height": 13.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('radio', name='Pro', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "radio",
+            "name": "Pro"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Pro', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Pro"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"plan\"][value=\"pro\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"plan\"][value=\"pro\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > fieldset > label:nth-of-type(2) > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > fieldset > label:nth-of-type(2) > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "CheckRadioDetector",
+        "signals": [
+          "input[type=radio]",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:26"
+    },
+    {
+      "id": "cmp_8332e4e3a4",
+      "type": "checkbox",
+      "role": "checkbox",
+      "accessible_name": "Send welcome email",
+      "label": "Send welcome email",
+      "tag": "input",
+      "attributes": {
+        "type": "checkbox",
+        "name": "welcome"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "checked": false
+      },
+      "properties": {},
+      "bbox": {
+        "x": 20.0,
+        "y": 514.0,
+        "width": 13.0,
+        "height": 13.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('checkbox', name='Send welcome email', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "checkbox",
+            "name": "Send welcome email"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Send welcome email', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Send welcome email"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"welcome\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"welcome\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > p:nth-of-type(5) > label > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > p:nth-of-type(5) > label > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "CheckRadioDetector",
+        "signals": [
+          "input[type=checkbox]",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:27"
+    },
+    {
+      "id": "cmp_49b96299e4",
+      "type": "switch",
+      "role": "switch",
+      "accessible_name": "Active",
+      "label": "Active",
+      "text": "On",
+      "tag": "button",
+      "attributes": {
+        "type": "button",
+        "role": "switch",
+        "aria-checked": "true",
+        "aria-label": "Active"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "checked": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 64.0,
+        "y": 547.0,
+        "width": 34.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('switch', name='Active', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "switch",
+            "name": "Active"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > p:nth-of-type(6) > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > p:nth-of-type(6) > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.9,
+        "detector": "CheckRadioDetector",
+        "signals": [
+          "role=switch",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:28"
+    },
+    {
+      "id": "cmp_dda662b85a",
+      "type": "text_input",
+      "subtype": "textarea",
+      "role": "textbox",
+      "accessible_name": "Notes",
+      "label": "Notes",
+      "tag": "textarea",
+      "attributes": {
+        "id": "notes",
+        "name": "notes"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 58.0,
+        "y": 584.0,
+        "width": 182.0,
+        "height": 36.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('textbox', name='Notes', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Notes"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Notes', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Notes"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('textarea[id=\"notes\"]')",
+          "args": {
+            "kind": "css",
+            "css": "textarea[id=\"notes\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('textarea[name=\"notes\"]')",
+          "args": {
+            "kind": "css",
+            "css": "textarea[name=\"notes\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "tag=textarea",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:29"
+    },
+    {
+      "id": "cmp_ecae86484d",
+      "type": "date_picker",
+      "subtype": "date",
+      "accessible_name": "Start date",
+      "label": "Start date",
+      "tag": "input",
+      "attributes": {
+        "type": "date",
+        "id": "start",
+        "name": "start"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "date"
+      },
+      "bbox": {
+        "x": 85.0,
+        "y": 640.0,
+        "width": 125.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Start date', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Start date"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": true
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('input[id=\"start\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[id=\"start\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"start\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"start\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "DatePickerDetector",
+        "signals": [
+          "input[type=date]",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:30"
+    },
+    {
+      "id": "cmp_cb581507b6",
+      "type": "date_picker",
+      "subtype": "custom",
+      "role": "textbox",
+      "accessible_name": "Date of birth",
+      "label": "Date of birth",
+      "placeholder": "dd/mm/yyyy",
+      "tag": "input",
+      "attributes": {
+        "type": "text",
+        "id": "dob",
+        "name": "dob",
+        "placeholder": "dd/mm/yyyy"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "text"
+      },
+      "bbox": {
+        "x": 103.0,
+        "y": 678.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('textbox', name='Date of birth', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Date of birth"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Date of birth', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Date of birth"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('input[id=\"dob\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[id=\"dob\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "placeholder",
+          "value": "page.get_by_placeholder('dd/mm/yyyy', exact=True)",
+          "args": {
+            "kind": "placeholder",
+            "placeholder": "dd/mm/yyyy"
+          },
+          "unique": true,
+          "stability": 0.8,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.98,
+        "detector": "DatePickerDetector",
+        "signals": [
+          "text input with date hints",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:31"
+    },
+    {
+      "id": "cmp_4b2870451d",
+      "type": "file_upload",
+      "role": "button",
+      "accessible_name": "Photo",
+      "label": "Photo",
+      "tag": "input",
+      "attributes": {
+        "type": "file",
+        "id": "avatar",
+        "name": "avatar",
+        "accept": "image/*"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "accept": "image/*",
+        "multiple": false
+      },
+      "bbox": {
+        "x": 58.0,
+        "y": 715.0,
+        "width": 253.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Photo', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Photo"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Photo', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Photo"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('input[id=\"avatar\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[id=\"avatar\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"avatar\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"avatar\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "input[type=file]",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:32"
+    },
+    {
+      "id": "cmp_4fd0f53259",
+      "type": "slider",
+      "role": "slider",
+      "accessible_name": "Quota",
+      "label": "Quota",
+      "tag": "input",
+      "attributes": {
+        "type": "range",
+        "id": "quota",
+        "name": "quota",
+        "min": "0",
+        "max": "100"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "min": "0",
+        "max": "100"
+      },
+      "bbox": {
+        "x": 62.0,
+        "y": 754.0,
+        "width": 129.0,
+        "height": 16.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('slider', name='Quota', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "slider",
+            "name": "Quota"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Quota', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Quota"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('input[id=\"quota\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[id=\"quota\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"quota\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"quota\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "range/slider",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:33"
+    },
+    {
+      "id": "cmp_aed276d7e3",
+      "type": "dropdown",
+      "subtype": "autocomplete",
+      "role": "combobox",
+      "accessible_name": "Team",
+      "label": "Team",
+      "tag": "input",
+      "attributes": {
+        "id": "team",
+        "name": "team",
+        "list": "teams"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "options_load_on_open": true
+      },
+      "bbox": {
+        "x": 55.0,
+        "y": 790.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('combobox', name='Team', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "combobox",
+            "name": "Team"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Team', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Team"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('input[id=\"team\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[id=\"team\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"team\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"team\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.93,
+        "detector": "DropdownDetector",
+        "signals": [
+          "input with datalist",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "0:34"
+    },
+    {
+      "id": "cmp_8a045d9f11",
+      "type": "button",
+      "subtype": "submit",
+      "role": "button",
+      "accessible_name": "Create user",
+      "text": "Create user",
+      "tag": "button",
+      "attributes": {
+        "type": "submit"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 827.0,
+        "width": 86.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Create user', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Create user"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:35"
+    },
+    {
+      "id": "cmp_484d1af957",
+      "type": "button",
+      "subtype": "reset",
+      "role": "button",
+      "accessible_name": "Clear",
+      "text": "Clear",
+      "tag": "button",
+      "attributes": {
+        "type": "reset"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 106.0,
+        "y": 827.0,
+        "width": 48.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Clear', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Clear"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Clear', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Clear"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:36"
+    },
+    {
+      "id": "cmp_f4958ed1ad",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Archive",
+      "text": "Archive",
+      "tag": "button",
+      "attributes": {
+        "type": "button",
+        "disabled": ""
+      },
+      "state": {
+        "visible": true,
+        "enabled": false
+      },
+      "properties": {},
+      "bbox": {
+        "x": 158.0,
+        "y": 827.0,
+        "width": 60.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_cee3afe0c1",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Archive', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Archive"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Archive', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Archive"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > form > button:nth-of-type(3)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > form > button:nth-of-type(3)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:37"
+    },
+    {
+      "id": "cmp_5919b1f303",
+      "type": "button",
+      "subtype": "custom",
+      "accessible_name": "Export",
+      "text": "Export",
+      "tag": "div",
+      "attributes": {
+        "class": "btn primary"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 915.0,
+        "width": 70.0,
+        "height": 30.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Export', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Export"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(5)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(5)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.65,
+        "detector": "ClickableFallbackDetector",
+        "signals": [
+          "pointer-cursor + class hint",
+          "class~\\b(btn|button)\\b|[-_](btn|button)\\b|\\bbtn[-_]"
+        ]
+      },
+      "dom_ref": "0:38"
+    },
+    {
+      "id": "cmp_406e896ca9",
+      "type": "clickable",
+      "subtype": "custom",
+      "accessible_name": "Monthly report Opens the report",
+      "text": "Monthly report Opens the report",
+      "tag": "div",
+      "attributes": {
+        "class": "card"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 945.0,
+        "width": 246.0,
+        "height": 94.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(6)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(6)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": true
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.5,
+        "detector": "ClickableFallbackDetector",
+        "signals": [
+          "pointer-cursor + class hint",
+          "class~card|tile|item|row"
+        ]
+      },
+      "dom_ref": "0:39"
+    },
+    {
+      "id": "cmp_908a158c63",
+      "type": "checkbox",
+      "subtype": "aria",
+      "role": "checkbox",
+      "accessible_name": "Accept terms",
+      "label": "Accept terms",
+      "tag": "span",
+      "attributes": {
+        "role": "checkbox",
+        "aria-checked": "false",
+        "tabindex": "0",
+        "class": "fake-check",
+        "aria-label": "Accept terms"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "checked": false
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 1039.0,
+        "width": 18.0,
+        "height": 18.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('checkbox', name='Accept terms', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "checkbox",
+            "name": "Accept terms"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > span')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > span"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.9,
+        "detector": "CheckRadioDetector",
+        "signals": [
+          "role=checkbox",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:40"
+    },
+    {
+      "id": "cmp_96212fcf6f",
+      "type": "dropdown",
+      "subtype": "custom",
+      "role": "combobox",
+      "accessible_name": "Country",
+      "label": "Country",
+      "text": "Select country",
+      "tag": "div",
+      "attributes": {
+        "role": "combobox",
+        "aria-haspopup": "listbox",
+        "aria-expanded": "false",
+        "aria-controls": "country-list",
+        "aria-label": "Country",
+        "tabindex": "0",
+        "class": "combo"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "expanded": false
+      },
+      "properties": {
+        "options_load_on_open": true,
+        "controls": "country-list"
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 1061.0,
+        "width": 170.0,
+        "height": 28.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('combobox', name='Country', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "combobox",
+            "name": "Country"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(7)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(7)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.9,
+        "detector": "DropdownDetector",
+        "signals": [
+          "role=combobox",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:41"
+    },
+    {
+      "id": "cmp_05c703f8d3",
+      "type": "dropdown",
+      "subtype": "listbox",
+      "role": "listbox",
+      "text": "IndiaJapan",
+      "tag": "ul",
+      "attributes": {
+        "role": "listbox",
+        "id": "country-list"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {
+        "options_load_on_open": true
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "id",
+          "value": "page.locator('ul[id=\"country-list\"]')",
+          "args": {
+            "kind": "css",
+            "css": "ul[id=\"country-list\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": true
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.86,
+        "detector": "DropdownDetector",
+        "signals": [
+          "role=listbox"
+        ]
+      },
+      "dom_ref": "0:42"
+    },
+    {
+      "id": "cmp_49cf30db66",
+      "type": "option",
+      "role": "option",
+      "accessible_name": "India",
+      "text": "India",
+      "tag": "li",
+      "attributes": {
+        "role": "option"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('option', name='India', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "option",
+            "name": "India",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('India', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "India"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('ul[id=\"country-list\"] > li:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "ul[id=\"country-list\"] > li:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.9,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=option"
+        ]
+      },
+      "dom_ref": "0:43"
+    },
+    {
+      "id": "cmp_ec6f014b87",
+      "type": "option",
+      "role": "option",
+      "accessible_name": "Japan",
+      "text": "Japan",
+      "tag": "li",
+      "attributes": {
+        "role": "option"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('option', name='Japan', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "option",
+            "name": "Japan",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Japan', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Japan"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('ul[id=\"country-list\"] > li:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "ul[id=\"country-list\"] > li:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.9,
+        "detector": "MiscControlDetector",
+        "signals": [
+          "role=option"
+        ]
+      },
+      "dom_ref": "0:44"
+    },
+    {
+      "id": "cmp_2673e8dc06",
+      "type": "text_input",
+      "subtype": "rich_text",
+      "accessible_name": "Comment",
+      "label": "Comment",
+      "tag": "div",
+      "attributes": {
+        "aria-label": "Comment"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 1089.0,
+        "width": 1408.0,
+        "height": 42.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > div:nth-of-type(8)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > div:nth-of-type(8)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": true
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.82,
+        "detector": "TextInputDetector",
+        "signals": [
+          "contenteditable",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:45"
+    },
+    {
+      "id": "grp_48d907dfed",
+      "type": "table",
+      "role": "table",
+      "accessible_name": "Team members",
+      "tag": "table",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "headers": [
+          "Name",
+          "Email",
+          "Actions"
+        ],
+        "rows": 3,
+        "cols": 3,
+        "sortable_columns": [
+          "Name"
+        ],
+        "caption": "Team members"
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 1199.0,
+        "width": 328.0,
+        "height": 120.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_77adcebddb",
+        "cmp_18076ea160",
+        "cmp_62ef7b95ae",
+        "cmp_7aa9d57a76",
+        "cmp_d54a95ee54",
+        "cmp_ed4be94606",
+        "cmp_28dc874bee"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('table', name='Team members', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "table",
+            "name": "Team members"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "container=table"
+        ]
+      },
+      "dom_ref": "0:46"
+    },
+    {
+      "id": "cmp_77adcebddb",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Name",
+      "text": "Name",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Name"
+      },
+      "bbox": {
+        "x": 28.0,
+        "y": 1220.0,
+        "width": 52.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Name', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Name"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Name').get_by_role('button', name='Name', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Name",
+            "role": "button",
+            "name": "Name"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": false
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Name', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Name"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > thead > tr > th:nth-of-type(1) > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > thead > tr > th:nth-of-type(1) > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:47"
+    },
+    {
+      "id": "cmp_18076ea160",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Edit",
+      "text": "Edit",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Asha Rao"
+      },
+      "bbox": {
+        "x": 243.0,
+        "y": 1245.0,
+        "width": 39.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Asha Rao').get_by_role('button', name='Edit', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Asha Rao",
+            "role": "button",
+            "name": "Edit"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > tbody > tr:nth-of-type(1) > td:nth-of-type(3) > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > tbody > tr:nth-of-type(1) > td:nth-of-type(3) > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:48"
+    },
+    {
+      "id": "cmp_62ef7b95ae",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Delete",
+      "text": "Delete",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Asha Rao"
+      },
+      "bbox": {
+        "x": 287.0,
+        "y": 1245.0,
+        "width": 55.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Asha Rao').get_by_role('button', name='Delete', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Asha Rao",
+            "role": "button",
+            "name": "Delete"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > tbody > tr:nth-of-type(1) > td:nth-of-type(3) > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > tbody > tr:nth-of-type(1) > td:nth-of-type(3) > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:49"
+    },
+    {
+      "id": "cmp_7aa9d57a76",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Edit",
+      "text": "Edit",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Ben Ito"
+      },
+      "bbox": {
+        "x": 243.0,
+        "y": 1270.0,
+        "width": 39.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Ben Ito').get_by_role('button', name='Edit', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Ben Ito",
+            "role": "button",
+            "name": "Edit"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > tbody > tr:nth-of-type(2) > td:nth-of-type(3) > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > tbody > tr:nth-of-type(2) > td:nth-of-type(3) > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:50"
+    },
+    {
+      "id": "cmp_d54a95ee54",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Delete",
+      "text": "Delete",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Ben Ito"
+      },
+      "bbox": {
+        "x": 287.0,
+        "y": 1270.0,
+        "width": 55.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Ben Ito').get_by_role('button', name='Delete', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Ben Ito",
+            "role": "button",
+            "name": "Delete"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > tbody > tr:nth-of-type(2) > td:nth-of-type(3) > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > tbody > tr:nth-of-type(2) > td:nth-of-type(3) > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:51"
+    },
+    {
+      "id": "cmp_ed4be94606",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Edit",
+      "text": "Edit",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Chen Li"
+      },
+      "bbox": {
+        "x": 243.0,
+        "y": 1295.0,
+        "width": 39.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Chen Li').get_by_role('button', name='Edit', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Chen Li",
+            "role": "button",
+            "name": "Edit"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > tbody > tr:nth-of-type(3) > td:nth-of-type(3) > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > tbody > tr:nth-of-type(3) > td:nth-of-type(3) > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:52"
+    },
+    {
+      "id": "cmp_28dc874bee",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Delete",
+      "text": "Delete",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "row_key": "Chen Li"
+      },
+      "bbox": {
+        "x": 287.0,
+        "y": 1295.0,
+        "width": 55.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_48d907dfed",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "row_scoped",
+          "value": "page.get_by_role('row').filter(has_text='Chen Li').get_by_role('button', name='Delete', exact=True)",
+          "args": {
+            "kind": "row_scoped",
+            "row_key": "Chen Li",
+            "role": "button",
+            "name": "Delete"
+          },
+          "unique": true,
+          "stability": 0.82,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > table > tbody > tr:nth-of-type(3) > td:nth-of-type(3) > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > table > tbody > tr:nth-of-type(3) > td:nth-of-type(3) > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:53"
+    },
+    {
+      "id": "grp_61095628e9",
+      "type": "navigation",
+      "role": "navigation",
+      "accessible_name": "Pagination",
+      "label": "Pagination",
+      "tag": "nav",
+      "attributes": {
+        "aria-label": "Pagination"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 1319.0,
+        "width": 1408.0,
+        "height": 18.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_fc9c6a0d4e",
+        "cmp_3fe099ae80",
+        "cmp_967f4ea02f"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('navigation', name='Pagination', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "navigation",
+            "name": "Pagination"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > nav')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > nav"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "container=nav",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:54"
+    },
+    {
+      "id": "cmp_fc9c6a0d4e",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "1",
+      "text": "1",
+      "tag": "a",
+      "attributes": {
+        "href": "?page=1"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/app/dashboard.html?page=1",
+        "internal": true
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 1319.0,
+        "width": 9.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_61095628e9",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='1', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "1"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('1', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "1"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > nav > a:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > nav > a:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:55"
+    },
+    {
+      "id": "cmp_3fe099ae80",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "2",
+      "text": "2",
+      "tag": "a",
+      "attributes": {
+        "href": "?page=2"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/app/dashboard.html?page=2",
+        "internal": true
+      },
+      "bbox": {
+        "x": 29.0,
+        "y": 1319.0,
+        "width": 9.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_61095628e9",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='2', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "2"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('2', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "2"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > nav > a:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > nav > a:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:56"
+    },
+    {
+      "id": "cmp_967f4ea02f",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Next page",
+      "label": "Next page",
+      "text": "›",
+      "tag": "a",
+      "attributes": {
+        "href": "?page=2",
+        "aria-label": "Next page"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/app/dashboard.html?page=2",
+        "internal": true
+      },
+      "bbox": {
+        "x": 43.0,
+        "y": 1319.0,
+        "width": 5.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_61095628e9",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Next page', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Next page"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('›', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "›"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > nav > a:nth-of-type(3)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > nav > a:nth-of-type(3)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:57"
+    },
+    {
+      "id": "cmp_c8d539c5b2",
+      "type": "accordion",
+      "subtype": "details",
+      "role": "button",
+      "accessible_name": "Advanced options",
+      "text": "Advanced options",
+      "tag": "summary",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "expanded": false
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 1405.0,
+        "width": 1408.0,
+        "height": 18.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Advanced options', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Advanced options"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > details > summary')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > details > summary"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "AccordionDetector",
+        "signals": [
+          "tag=summary"
+        ]
+      },
+      "dom_ref": "0:58"
+    },
+    {
+      "id": "cmp_8f582a5715",
+      "type": "checkbox",
+      "role": "checkbox",
+      "accessible_name": "Enable beta features",
+      "label": "Enable beta features",
+      "tag": "input",
+      "attributes": {
+        "type": "checkbox",
+        "name": "beta"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true,
+        "checked": false
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('checkbox', name='Enable beta features', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "checkbox",
+            "name": "Enable beta features",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Enable beta features', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Enable beta features"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"beta\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"beta\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > details > label > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > details > label > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "CheckRadioDetector",
+        "signals": [
+          "input[type=checkbox]",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:59"
+    },
+    {
+      "id": "cmp_6a7ede9190",
+      "type": "accordion",
+      "subtype": "disclosure",
+      "role": "button",
+      "accessible_name": "More filters",
+      "text": "More filters",
+      "tag": "button",
+      "attributes": {
+        "aria-expanded": "false",
+        "aria-controls": "filters"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true,
+        "expanded": false
+      },
+      "properties": {
+        "controls": "filters"
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 1423.0,
+        "width": 82.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='More filters', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "More filters"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('More filters', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "More filters"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > button:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > button:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.98,
+        "detector": "AccordionDetector",
+        "signals": [
+          "button with aria-expanded + aria-controls"
+        ]
+      },
+      "dom_ref": "0:60"
+    },
+    {
+      "id": "cmp_c91ac761da",
+      "type": "dropdown",
+      "subtype": "native",
+      "role": "combobox",
+      "accessible_name": "Status",
+      "label": "Status",
+      "tag": "select",
+      "attributes": {
+        "name": "status"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {
+        "options": [
+          {
+            "text": "Any",
+            "value": "Any",
+            "selected": true
+          }
+        ],
+        "multiple": false
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('combobox', name='Status', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "combobox",
+            "name": "Status",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('select[name=\"status\"]')",
+          "args": {
+            "kind": "css",
+            "css": "select[name=\"status\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('div[id=\"filters\"] > label > select')",
+          "args": {
+            "kind": "css",
+            "css": "div[id=\"filters\"] > label > select"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "DropdownDetector",
+        "signals": [
+          "tag=select",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:61"
+    },
+    {
+      "id": "cmp_b92aba8fd2",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Open settings",
+      "text": "Open settings",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 102.0,
+        "y": 1423.0,
+        "width": 98.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Open settings', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Open settings"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Open settings', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Open settings"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > button:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > button:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:62"
+    },
+    {
+      "id": "grp_4560e1f736",
+      "type": "modal",
+      "role": "dialog",
+      "accessible_name": "Settings",
+      "label": "Settings",
+      "tag": "div",
+      "attributes": {
+        "id": "settings",
+        "class": "modal",
+        "role": "dialog",
+        "aria-modal": "true",
+        "aria-labelledby": "st"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {
+        "open": false,
+        "title": "Settings",
+        "aria_modal": true
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_07d9409627",
+        "cmp_462d8ddda2"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('dialog', name='Settings', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "dialog",
+            "name": "Settings",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "id",
+          "value": "page.locator('div[id=\"settings\"]')",
+          "args": {
+            "kind": "css",
+            "css": "div[id=\"settings\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "container=dialog",
+          "label:aria-labelledby"
+        ]
+      },
+      "dom_ref": "0:63"
+    },
+    {
+      "id": "cmp_07d9409627",
+      "type": "text_input",
+      "subtype": "text",
+      "role": "textbox",
+      "accessible_name": "Display name",
+      "label": "Display name",
+      "tag": "input",
+      "attributes": {
+        "name": "display"
+      },
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "text"
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_4560e1f736",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('textbox', name='Display name', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Display name",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Display name', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Display name"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "name",
+          "value": "page.locator('input[name=\"display\"]')",
+          "args": {
+            "kind": "css",
+            "css": "input[name=\"display\"]"
+          },
+          "unique": true,
+          "stability": 0.78,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('div[id=\"settings\"] > div > label > input')",
+          "args": {
+            "kind": "css",
+            "css": "div[id=\"settings\"] > div > label > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "input[type=text]",
+          "label:label-wrap"
+        ]
+      },
+      "dom_ref": "0:64"
+    },
+    {
+      "id": "cmp_462d8ddda2",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Close",
+      "text": "Close",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": false,
+        "enabled": true
+      },
+      "properties": {},
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "parent_id": "grp_4560e1f736",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Close', exact=True, include_hidden=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Close",
+            "include_hidden": true
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Close', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Close"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('div[id=\"settings\"] > div > button')",
+          "args": {
+            "kind": "css",
+            "css": "div[id=\"settings\"] > div > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:65"
+    },
+    {
+      "id": "cmp_07e7a84250",
+      "type": "text_input",
+      "subtype": "text",
+      "role": "textbox",
+      "accessible_name": "Nickname",
+      "label": "Nickname",
+      "tag": "input",
+      "attributes": {
+        "aria-label": "Nickname"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "input_type": "text"
+      },
+      "bbox": {
+        "x": 16.0,
+        "y": 1444.0,
+        "width": 185.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": true,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('textbox', name='Nickname', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Nickname"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.get_by_label('Nickname', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Nickname"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > user-card div > input')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > user-card div > input"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "input[type=text]",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "0:66"
+    },
+    {
+      "id": "cmp_869bc4299c",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Save nickname",
+      "text": "Save nickname",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 201.0,
+        "y": 1444.0,
+        "width": 107.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": true,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Save nickname', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Save nickname"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Save nickname', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Save nickname"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > user-card div > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > user-card div > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:67"
+    },
+    {
+      "id": "cmp_e5e4cee553",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Refresh data",
+      "text": "Refresh data",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 16.0,
+        "y": 1775.0,
+        "width": 92.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Refresh data', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Refresh data"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Refresh data', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Refresh data"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > section > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > section > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:68"
+    },
+    {
+      "id": "cmp_01ebe64541",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Privacy",
+      "text": "Privacy",
+      "tag": "a",
+      "attributes": {
+        "href": "/privacy"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/privacy",
+        "internal": true
+      },
+      "bbox": {
+        "x": 0.0,
+        "y": 1812.0,
+        "width": 52.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Privacy', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Privacy"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Privacy', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Privacy"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > footer > a:nth-of-type(1)')",
+          "args": {
+            "kind": "css",
+            "css": "body > footer > a:nth-of-type(1)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:69"
+    },
+    {
+      "id": "cmp_ef16f7468d",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Terms",
+      "text": "Terms",
+      "tag": "a",
+      "attributes": {
+        "href": "https://example.org/terms",
+        "target": "_blank"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "https://example.org/terms",
+        "internal": false,
+        "opens_new_tab": true
+      },
+      "bbox": {
+        "x": 57.0,
+        "y": 1812.0,
+        "width": 44.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Terms', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Terms"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Terms', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Terms"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > footer > a:nth-of-type(2)')",
+          "args": {
+            "kind": "css",
+            "css": "body > footer > a:nth-of-type(2)"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:70"
+    },
+    {
+      "id": "grp_c8b2a64977",
+      "type": "form",
+      "role": "form",
+      "accessible_name": "Feedback",
+      "label": "Feedback",
+      "tag": "form",
+      "attributes": {
+        "aria-label": "Feedback"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 8.0,
+        "y": 8.0,
+        "width": 404.0,
+        "height": 42.0
+      },
+      "frame_path": [
+        "iframe[title=\"Feedback\"]"
+      ],
+      "in_shadow_dom": false,
+      "children": [
+        "cmp_32d4c1488f",
+        "cmp_8e060d3b32"
+      ],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_role('form', name='Feedback', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "form",
+            "name": "Feedback"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "css",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').locator('body > form')",
+          "args": {
+            "kind": "css",
+            "css": "body > form"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.95,
+        "detector": "ContainerDetector",
+        "signals": [
+          "container=form",
+          "label:aria-label"
+        ]
+      },
+      "dom_ref": "1:0"
+    },
+    {
+      "id": "cmp_32d4c1488f",
+      "type": "text_input",
+      "subtype": "textarea",
+      "role": "textbox",
+      "accessible_name": "Your feedback",
+      "label": "Your feedback",
+      "tag": "textarea",
+      "attributes": {
+        "id": "fb"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 101.0,
+        "y": 8.0,
+        "width": 182.0,
+        "height": 36.0
+      },
+      "frame_path": [
+        "iframe[title=\"Feedback\"]"
+      ],
+      "in_shadow_dom": false,
+      "parent_id": "grp_c8b2a64977",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_role('textbox', name='Your feedback', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "textbox",
+            "name": "Your feedback"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "label",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_label('Your feedback', exact=True)",
+          "args": {
+            "kind": "label",
+            "label": "Your feedback"
+          },
+          "unique": true,
+          "stability": 0.88,
+          "primary": false
+        },
+        {
+          "strategy": "id",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').locator('textarea[id=\"fb\"]')",
+          "args": {
+            "kind": "css",
+            "css": "textarea[id=\"fb\"]"
+          },
+          "unique": true,
+          "stability": 0.85,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "TextInputDetector",
+        "signals": [
+          "tag=textarea",
+          "label:label-for"
+        ]
+      },
+      "dom_ref": "1:1"
+    },
+    {
+      "id": "cmp_8e060d3b32",
+      "type": "button",
+      "subtype": "submit",
+      "role": "button",
+      "accessible_name": "Send feedback",
+      "text": "Send feedback",
+      "tag": "button",
+      "attributes": {
+        "type": "submit"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 287.0,
+        "y": 29.0,
+        "width": 105.0,
+        "height": 21.0
+      },
+      "frame_path": [
+        "iframe[title=\"Feedback\"]"
+      ],
+      "in_shadow_dom": false,
+      "parent_id": "grp_c8b2a64977",
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_role('button', name='Send feedback', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Send feedback"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').get_by_text('Send feedback', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Send feedback"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.frame_locator('iframe[title=\"Feedback\"]').locator('body > form > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > form > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "1:2"
+    }
+  ]
+}

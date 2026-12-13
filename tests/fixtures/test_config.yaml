@@ -1,0 +1,5 @@
+# Config used by the test suite: the fixture IdP runs on "localhost".
+auth:
+  idp_domains: [localhost]
+  sessions_dir: .test_sessions
+output_dir: .test_output

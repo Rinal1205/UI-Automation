@@ -1,0 +1,29 @@
+# Copy this file per app only if the defaults don't fit. Every key is optional.
+browser:
+  channel: chrome          # Google Chrome; bundled Chromium is used if Chrome is missing
+  headless: true
+  viewport_width: 1440
+  viewport_height: 900
+
+stability:
+  dom_quiet_ms: 600        # page counts as settled after this long with no DOM changes
+  max_wait_ms: 15000
+
+auth:
+  sessions_dir: .sessions  # saved browser sessions (cookies). Keep out of git.
+  verify_logout: false     # true = click logout at the end and check the sign-in page returns
+  # Add your identity provider's host if it's not in the built-in list
+  # (Microsoft, Okta, Google, Auth0, OneLogin, Ping, Duo ...):
+  # idp_domains: [login.microsoftonline.com, sso.mycompany.com]
+
+detection:
+  # Attributes your developers use for test IDs (first match wins for locators)
+  test_id_attributes: [data-testid, data-test-id, data-test, data-qa, data-cy, data-automation-id]
+
+ai:                          # optional: LLM review of uncertain components (self-hosted, OpenAI-compatible)
+  enabled: false
+  # base_url: http://llm.internal:8000/v1
+  # model: your-model-name
+  # api_key_env: UIAUTO_LLM_API_KEY    # the key itself is never put in this file
+
+output_dir: output

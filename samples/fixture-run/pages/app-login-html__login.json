@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-30T14-57-54",
+  "page": {
+    "url": "http://127.0.0.1:37547/app/login.html?next=%2Fapp%2Fdashboard.html",
+    "url_pattern": "/app/login.html",
+    "title": "Acme Admin - Sign in",
+    "state_id": "login",
+    "fingerprint": "sha1:e960767519e71e13",
+    "screenshot": "screenshots/app-login-html__login.png",
+    "captured_at": "2026-11-30T14:57:56.016302Z",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "summary": {
+    "total": 2,
+    "by_type": {
+      "button": 1,
+      "link": 1
+    },
+    "unresolved_locators": 0,
+    "low_confidence": 0
+  },
+  "components": [
+    {
+      "id": "cmp_b96814ff6d",
+      "type": "button",
+      "subtype": "button",
+      "role": "button",
+      "accessible_name": "Sign in with SSO",
+      "text": "Sign in with SSO",
+      "tag": "button",
+      "attributes": {},
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {},
+      "bbox": {
+        "x": 662.0,
+        "y": 128.0,
+        "width": 116.0,
+        "height": 21.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('button', name='Sign in with SSO', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "button",
+            "name": "Sign in with SSO"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Sign in with SSO', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Sign in with SSO"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > button')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > button"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.97,
+        "detector": "ButtonDetector",
+        "signals": [
+          "tag=button"
+        ]
+      },
+      "dom_ref": "0:0"
+    },
+    {
+      "id": "cmp_47bec51818",
+      "type": "link",
+      "role": "link",
+      "accessible_name": "Need help?",
+      "text": "Need help?",
+      "tag": "a",
+      "attributes": {
+        "href": "/help"
+      },
+      "state": {
+        "visible": true,
+        "enabled": true
+      },
+      "properties": {
+        "href": "http://127.0.0.1:37547/help",
+        "internal": true
+      },
+      "bbox": {
+        "x": 684.0,
+        "y": 165.0,
+        "width": 72.0,
+        "height": 17.0
+      },
+      "frame_path": [],
+      "in_shadow_dom": false,
+      "children": [],
+      "locators": [
+        {
+          "strategy": "role",
+          "value": "page.get_by_role('link', name='Need help?', exact=True)",
+          "args": {
+            "kind": "role",
+            "role": "link",
+            "name": "Need help?"
+          },
+          "unique": true,
+          "stability": 0.9,
+          "primary": true
+        },
+        {
+          "strategy": "text",
+          "value": "page.get_by_text('Need help?', exact=True)",
+          "args": {
+            "kind": "text",
+            "text": "Need help?"
+          },
+          "unique": true,
+          "stability": 0.75,
+          "primary": false
+        },
+        {
+          "strategy": "css",
+          "value": "page.locator('body > main > p > a')",
+          "args": {
+            "kind": "css",
+            "css": "body > main > p > a"
+          },
+          "unique": true,
+          "stability": 0.5,
+          "primary": false
+        }
+      ],
+      "locator_status": "resolved",
+      "detection": {
+        "sources": [
+          "dom",
+          "ax"
+        ],
+        "confidence": 0.95,
+        "detector": "LinkDetector",
+        "signals": [
+          "a[href]"
+        ]
+      },
+      "dom_ref": "0:1"
+    }
+  ]
+}

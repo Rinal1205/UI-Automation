@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-11-30T14-57-54",
+  "target_url": "http://127.0.0.1:37547/app/dashboard.html",
+  "app_origin": "http://127.0.0.1:37547",
+  "browser": "chrome 153.0.8010.12",
+  "started_at": "2026-11-30T14:57:54.097045Z",
+  "finished_at": "2026-11-30T14:58:09.747318Z",
+  "duration_s": 15.7,
+  "auth": {
+    "session_used": "localhost",
+    "sso_redirect": "localhost",
+    "signed_in_interactively": false,
+    "status": "signed_in",
+    "logout_found": true,
+    "logout_verified": true
+  },
+  "pages": [
+    {
+      "state_id": "login",
+      "file": "pages/app-login-html__login.json",
+      "components": 2,
+      "url": "http://127.0.0.1:37547/app/login.html?next=%2Fapp%2Fdashboard.html"
+    },
+    {
+      "state_id": "authenticated",
+      "file": "pages/app-dashboard-html__authenticated.json",
+      "components": 74,
+      "url": "http://127.0.0.1:37547/app/dashboard.html"
+    },
+    {
+      "state_id": "user_menu_open",
+      "file": "pages/app-dashboard-html__user-menu-open.json",
+      "components": 74,
+      "url": "http://127.0.0.1:37547/app/dashboard.html"
+    }
+  ],
+  "errors": [],
+  "status": "completed"
+}

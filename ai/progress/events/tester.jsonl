@@ -1,0 +1,2 @@
+{"ts": "2026-12-09T16:09:47.269+00:00", "agent": "tester", "feature": "demo-checkout", "task": "T-005", "event": "claim", "note": ""}
+{"ts": "2026-12-09T16:09:48.065+00:00", "agent": "tester", "feature": "demo-checkout", "task": "T-005", "event": "progress", "note": "9 of 14 cases written"}

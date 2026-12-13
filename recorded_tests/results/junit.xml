@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="13.734" timestamp="2026-12-09T23:26:40.973797+05:30" hostname="SCSMP-38"><testcase classname="test_toys" name="test_toys[chromium]" time="13.057"><properties><property name="playwright_trace" value="results\evidence\2026-12-09T23-26-37\test-toys-py-test-toys-chromium\trace.zip" /></properties><failure message="AssertionError: Page URL expected to be 're.compile('^https://tinybricks\\.in/products/spider\\-man\\-mini\\-building\\-block\\-figure')'&#10;Actual value: None">page = &lt;Page url='https://tinybricks.in/'&gt;
+
+    def test_toys(page: Page) -&gt; None:
+        # Step 1: Open https://tinybricks.in/
+        page.goto('https://tinybricks.in/')
+        # Check: Check the page address is "https://tinybricks.in/"
+        expect(page).to_have_url(re.compile("^" + re.escape('https://tinybricks.in/')))
+        # Check: Check the page title is "TinyBricks – Mini Brick Collectibles for Every Fan – Tiny Bricks"
+        expect(page).to_have_title(re.compile(re.escape('TinyBricks – Mini Brick Collectibles for Every Fan – Tiny Bricks')))
+        # Step 2: Click on "Search" button
+        page.get_by_role("button", name="Search").click()
+        # Step 3: Click on "Search" searchbox
+        page.get_by_role("searchbox", name="Search").click()
+        # Step 4: Enter "spider" in "Search" searchbox
+        page.get_by_role("searchbox", name="Search").fill('spider')
+        # Check: Check the field holds "spider"
+        expect(page.get_by_role("searchbox", name="Search")).to_have_value('spider')
+        # Step 5: Click on "Spider-Man Mini Building Block Figure Rs." link
+        page.get_by_role("link", name="Spider-Man Mini Building Block Figure Rs.").click()
+        # Check: Check the page address is "https://tinybricks.in/products/spider-man-mini-building-block-figure"
+&gt;       expect(page).to_have_url(re.compile("^" + re.escape('https://tinybricks.in/products/spider-man-mini-building-block-figure')))
+E       AssertionError: Page URL expected to be 're.compile('^https://tinybricks\\.in/products/spider\\-man\\-mini\\-building\\-block\\-figure')'
+E       Actual value: None
+
+test_toys.py:33: AssertionError</failure></testcase></testsuite></testsuites>

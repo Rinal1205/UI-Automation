@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "recorded",
+  "generated_at": "2026-12-07T16:07:56.029653Z",
+  "source": {
+    "page_models": [],
+    "designer_version": "0.1.0"
+  },
+  "config_hash": "",
+  "seed": 0,
+  "cases": [],
+  "coverage_summary": {
+    "components_total": 0,
+    "components_covered": 0,
+    "cases_total": 0,
+    "by_type": {}
+  }
+}

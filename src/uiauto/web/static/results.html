@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results</title>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+  .filters{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+  .filters label{font-size:12px;color:var(--mute);display:block;margin-bottom:4px}.filters select{min-width:190px}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--line)}
+  .tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 15px;color:var(--mute);margin-bottom:-1px}
+  .tabs button:hover:not(:disabled){background:var(--hover);border-color:transparent;border-bottom-color:var(--line2);color:var(--ink)}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:500;box-shadow:0 10px 16px -12px var(--accent-glow)}
+  #content{transition:opacity .2s}#content.loading{opacity:.5}
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:18px}
+  @media(max-width:480px){.charts{grid-template-columns:1fr}}
+  .charts .chart:nth-child(2){animation-delay:.08s}.charts .chart:nth-child(3){animation-delay:.16s}.charts .chart:nth-child(4){animation-delay:.24s}
+  .chart{position:relative}.chart h3{margin:0;font-size:16px}.chart .sub{color:var(--mute);font-size:12px;margin-bottom:8px}
+  .chart svg{width:100%;height:auto;display:block;touch-action:none}.chart svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .chart .tt{position:absolute;pointer-events:none;background:var(--raise2);border:1px solid var(--line2);border-radius:10px;padding:7px 11px;font-size:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);white-space:nowrap;z-index:2}
+  .chart .tt b{font:600 16px var(--font-heading);display:block}.chart .tt .key{display:inline-block;width:14px;border-top:2px solid var(--series);vertical-align:middle;margin-right:6px}
+  .chart .tbl{margin-top:8px}.chart button.sm{font-size:12px;padding:3px 10px;margin-top:6px}
+  svg .grid{stroke:var(--viz-grid);stroke-width:1}svg .axis{stroke:var(--viz-axis);stroke-width:1}
+  svg text{fill:var(--mute);font-size:11px;font-family:inherit}svg .endlabel{fill:var(--ink);font-weight:600;font-size:12px}
+  /* the line draws itself, then the wash and the end dot settle in */
+  svg .line{fill:none;stroke:var(--series);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 1.7s var(--ease) .15s forwards;filter:drop-shadow(0 0 7px var(--series))}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  svg .wash{fill:var(--series);opacity:0;animation:wash 1.2s ease .9s forwards}@keyframes wash{to{opacity:.13}}
+  svg .dot{fill:var(--series);stroke:var(--bg);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pop .5s var(--ease) 1.5s both}
+  @keyframes pop{from{transform:scale(0)}}
+  svg .endlabel{animation:rise .5s ease 1.5s both}
+  svg .cross{stroke:var(--viz-axis);stroke-width:1}
+  iframe.report{width:100%;height:85vh;min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}
+  td.num{font-variant-numeric:tabular-nums;text-align:right}th.num{text-align:right}
+  code.loc{display:block;white-space:pre-wrap;word-break:break-all;font-size:12px;margin:3px 0}
+  #msg{font-size:13px}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+  <section class="hero sm">
+    <span class="eyebrow">Results</span>
+    <h1 class="split">Know what changed, <span class="grad">and what healed.</span></h1>
+    <p class="lede">Every run, with the cause of each failure, the locators that were repaired, and the tests that flake.</p>
+  </section>
+  <div class="filters">
+    <div><label for="project">Project</label><select id="project"></select></div>
+    <div id="showwrap"><label for="show">Show</label><select id="show"></select></div>
+    <button type="button" id="refresh">Refresh</button>
+    <span id="msg" role="status" aria-live="polite"></span>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="content" class="viz"></div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+$("#nav").innerHTML = nav("/results");
+const TABS = [["cases", "Test cases"], ["runs", "Runs"], ["trends", "Trends"], ["flaky", "Flaky tests"], ["heals", "Healed locators"]];
+const S = {projects: [], project: null, env: null, win: 30, show: "all", tab: "cases", runs: [], cases: [], sel: null, trends: null, flaky: [], heals: null, envs: []};
+const say = (t, cls = "") => { $("#msg").innerHTML = t ? `<span class="${cls}">${esc(t)}</span>` : ""; };
+const pct = v => v == null ? "n/a" : v + "%";
+const short = runWhen;      // takes a run row: its exact start time, else the id (local time)
+
+async function busy(fn) {
+  const c = $("#content"); c.classList.add("loading");              // refetch keeps the frame: previous render stays, dimmed
+  try { return await fn(); } finally { c.classList.remove("loading"); }
+}
+
+async function init() {
+  S.projects = await api("/api/projects");
+  const sel = $("#project");
+  if (!S.projects.length) {
+    sel.innerHTML = ""; $("#tabs").innerHTML = "";
+    $("#content").innerHTML = '<div class="card empty">No results found in this folder.<br>Run <code>uiauto run --url … --gate docs/ci/gate.yaml</code>, or <code>automator run …</code> then <code>reporter build automator-out/results</code>, and reload.</div>';
+    return;
+  }
+  const want = new URLSearchParams(location.search);       // a link from Review or Record names the project and run to show
+  S.project = S.projects.some(p => p.path === want.get("project")) ? want.get("project") : S.projects[0].path;
+  if (want.get("run")) { S.sel = want.get("run"); S.tab = "runs"; }      // a link to one run opens that run
+  fillProjects();
+  await loadProject();
+}
+
+function fillProjects() {
+  const sel = $("#project");
+  sel.innerHTML = S.projects.map(p => `<option value="${esc(p.path)}">${esc(p.name ? `${p.name} · ${p.site}` : p.path === "." ? "(this folder)" : p.path)} · ${p.runs} run${p.runs === 1 ? "" : "s"}</option>`).join("");
+  sel.value = S.project;
+}
+
+// Pick up runs made since the page was opened (for example from Review or Record in another tab). A new run is selected.
+async function refresh() {
+  const before = S.runs.length ? S.runs[0].run_id : null;
+  S.projects = await api("/api/projects");
+  if (!S.projects.length) return;
+  if (!S.projects.some(p => p.path === S.project)) S.project = S.projects[0].path;
+  fillProjects();
+  await loadProject(true);
+  if (S.runs.length && S.runs[0].run_id !== before) { S.sel = S.runs[0].run_id; render(); }
+}
+
+async function loadProject() {
+  await busy(async () => {
+    const q = encodeURIComponent(S.project);
+    S.runs = await api(`/api/project/runs?project=${q}`);
+    S.cases = await api(`/api/project/cases?project=${q}`);
+    const t = await api(`/api/project/trends?project=${q}&environment=&window=${S.win}`);    // trends and flaky tests use the project's latest environment
+    S.trends = t.trends; S.envs = t.environments; S.env = t.environment;
+    S.sel = S.runs.some(r => r.run_id === S.sel) ? S.sel : (S.runs[0] ? S.runs[0].run_id : null);
+    S.flaky = S.env ? await api(`/api/project/flaky?project=${q}&environment=${encodeURIComponent(S.env)}&window=${S.win}`) : [];
+    S.heals = await api(`/api/project/heals?project=${q}`);
+  });
+  render();
+}
+
+// ---- the Show filter: all / passed / failed (a test that could not run counts as failed) ------------------------------------------
+const FILTERS = {
+  all: [() => true, "All"],
+  passed: [s => s === "passed" || s === "passed_healed", "Passed"],
+  failed: [s => s === "failed" || s === "error", "Failed"],
+  flaky: [s => s === "flaky", "Flaky"],
+  skipped: [s => s === "skipped", "Skipped"],
+};
+const caseMatch = x => FILTERS[S.show][0](x.status);
+const runMatch = r => { const bad = r.totals.failed + r.totals.error; return S.show === "all" || (S.show === "failed" ? bad > 0 : S.show === "passed" ? !bad && r.totals.total > 0 : false); };
+
+function fillShow() {
+  const onCases = S.tab === "cases", onRuns = S.tab === "runs";
+  $("#showwrap").hidden = !(onCases || onRuns);
+  if (!(onCases || onRuns)) return;
+  const items = onCases ? S.cases.map(x => x.status) : S.runs.map(r => (r.totals.failed + r.totals.error) ? "failed" : (r.totals.total ? "passed" : "none"));
+  const count = k => onCases ? items.filter(FILTERS[k][0]).length : (k === "all" ? items.length : items.filter(s => s === k).length);
+  const keys = Object.keys(FILTERS).filter(k => k === "all" || k === "passed" || k === "failed" || (onCases && (count(k) || S.show === k)));
+  if (!keys.includes(S.show)) S.show = "all";
+  $("#show").innerHTML = keys.map(k => `<option value="${k}">${FILTERS[k][1]} (${count(k)})</option>`).join("");
+  $("#show").value = S.show;
+}
+
+function render() {
+  fillShow();
+  $("#tabs").innerHTML = TABS.map(([k, t]) => {
+    const n = k === "heals" ? (S.heals ? S.heals.heals.filter(h => h.status === "applied_in_run" || h.status === "proposed").length : 0) : (k === "flaky" ? S.flaky.length : null);
+    return `<button role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? "on" : ""}" data-t="${k}">${t}${n ? ` <span class="badge b-info">${n}</span>` : ""}</button>`;
+  }).join("");
+  $$("#tabs button").forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); });
+  ({cases: renderCases, runs: renderRuns, trends: renderTrends, flaky: renderFlaky, heals: renderHeals})[S.tab]();
+}
+
+// ---------------------------------------------------------------- runs ------------------------------------------------------------
+const RESULT = {passed: ["b-pass", "Passed"], passed_healed: ["b-pass", "Passed (healed)"], failed: ["b-fail", "Failed"], error: ["b-fail", "Error"],
+  flaky: ["b-warn", "Flaky"], skipped: ["b-info", "Skipped"]};
+const isPass = s => s === "passed" || s === "passed_healed";
+
+// One line for a whole run: Passed or Failed, and how many tests it had.
+function outcome(r) {
+  const t = r.totals, bad = t.failed + t.error, n = t.total, s = n === 1 ? "" : "s";
+  if (!n) return badge("No tests", "b-info");
+  if (bad) return badge("Failed", "b-fail") + `<div class="hint">${bad} of ${n} test${s} ${t.error && !t.failed ? "could not run" : "failed"}</div>`;
+  return badge("Passed", "b-pass") + `<div class="hint">${n} test${s}${t.flaky ? ", " + t.flaky + " flaky" : ""}</div>`;
+}
+function testNames(r) {
+  const t = r.tests || [];
+  if (!t.length) return '<span class="hint">—</span>';
+  return t.slice(0, 2).map(x => esc(x.title)).join(", ") + (t.length > 2 ? ` <span class="hint">+${t.length - 2} more</span>` : "");
+}
+
+// ---------------------------------------------------------------- test cases ------------------------------------------------------
+// A failed test gets a row under it with the possible reasons. The first three are open, the rest are one click away.
+const whyRow = (x, i, cols) => x.diagnosis ? `<tr class="whyrow"><td colspan="${cols}"><details class="whyd"${i < 3 ? " open" : ""}><summary>Why it may have failed: <b>${esc(x.diagnosis.headline)}</b></summary>${whyPanel(x)}</details></td></tr>` : "";
+
+// Each test case once, with the result of its latest run. This is the first thing you see.
+function renderCases() {
+  const c = $("#content");
+  if (!S.cases.length) {
+    c.innerHTML = '<div class="card empty">No test results yet.<br>Run a test from <a href="/review">Review cases</a> or <a href="/record">Record</a>, then press Refresh.</div>';
+    return;
+  }
+  const nOk = S.cases.filter(x => isPass(x.status)).length, nBad = S.cases.length - nOk;
+  const newest = S.cases.reduce((a, x) => (x.started_at || "") > (a.started_at || "") ? x : a, S.cases[0]);
+  const shown = S.cases.filter(caseMatch);
+  const rows = !shown.length ? `<tr><td colspan="7" class="empty">No ${FILTERS[S.show][1].toLowerCase()} test cases.</td></tr>` : shown.map((x, i) => { const b = RESULT[x.status] || ["b-info", x.status];
+    return `<tr data-run="${esc(x.run_id)}" tabindex="0">
+      <td>${badge(b[1], b[0])}</td>
+      <td>${esc(x.title)}<div class="hint">${esc(x.case_id)}</div>${x.message && !x.diagnosis ? `<div class="err hint">${esc(x.message)}</div>` : ""}</td>
+      <td>${esc(x.priority || "")}</td>
+      <td>${esc(fmtTime(x.started_at ? new Date(x.started_at) : runTime(x.run_id)) || x.run_id)}</td>
+      <td>${x.passed} of ${x.runs} run${x.runs === 1 ? "" : "s"} passed</td>
+      <td class="num">${(x.duration_s || 0).toFixed(1)}s</td>
+      <td>${x.screenshot ? `<a href="${esc(x.screenshot)}" target="_blank" rel="noopener">Screenshot</a>` : ""}</td></tr>${whyRow({...x, defect_url: defectLink(S.project, x.case_id, x.run_id)}, i, 7)}`; }).join("");
+  c.innerHTML = `<div class="tiles">
+      <div class="tile"><b>${S.cases.length}</b><span>test case${S.cases.length === 1 ? "" : "s"}</span></div>
+      <div class="tile"><b style="color:var(--ok)">${nOk}</b><span>passing now</span></div>
+      <div class="tile"><b style="color:${nBad ? "var(--bad)" : "inherit"}">${nBad}</b><span>failing now</span></div>
+      <div class="tile"><b style="font-size:15px;line-height:1.7">${esc(fmtTime(newest.started_at ? new Date(newest.started_at) : runTime(newest.run_id)) || "")}</b><span>latest run</span></div></div>
+    <div class="tablewrap" id="caselist"><table><thead><tr><th>Result</th><th>Test case</th><th>Priority</th><th>Last run</th><th>History</th><th class="num">Time</th><th>Screenshot</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="hint" style="margin-top:8px">Click a test case to open the run it last ran in. Failed and errored tests are listed first.</div>`;
+  $$("#caselist tbody tr[data-run]").forEach(tr => {
+    const go = () => { S.sel = tr.dataset.run; S.tab = "runs"; render(); };
+    tr.onclick = e => { if (!e.target.closest("a")) go(); };      // the reasons row below it is separate, so reading it never navigates
+    tr.onkeydown = e => { if (e.key === "Enter") go(); };
+  });
+}
+
+function renderRuns() {
+  const c = $("#content");
+  if (!S.runs.length) { c.innerHTML = '<div class="card empty">No reports yet for this project.<br>Run <code>reporter build &lt;results folder&gt;</code> to create one.</div>'; return; }
+  const gate = {pass: ["b-pass", "gate passed"], fail: ["b-fail", "gate failed"], none: ["b-info", "no gate"]};
+  const r0 = S.runs.find(r => r.run_id === S.sel) || S.runs[0];
+  const listed = S.runs.filter(runMatch);
+  const rows = !listed.length ? `<tr><td colspan="6" class="empty">No ${FILTERS[S.show][1].toLowerCase()} runs.</td></tr>` : listed.map(r => `<tr data-id="${esc(r.run_id)}" tabindex="0" class="${r.run_id === r0.run_id ? "sel" : ""}">
+    <td>${esc(short(r))}<div class="hint">${esc(r.environment)}${r.app_version ? " · " + esc(r.app_version.slice(0, 10)) : ""}</div></td>
+    <td>${testNames(r)}</td>
+    <td>${outcome(r)}</td>
+    <td>${badge(gate[r.gate][1], gate[r.gate][0])}${r.incomplete || r.run_status !== "completed" ? " " + badge(r.run_status.replace(/_/g, " "), "b-warn") : ""}</td>
+    <td class="num">${pct(r.rates.pass_rate)}</td><td class="num">${r.duration_s.toFixed(0)}s</td></tr>`).join("");
+  c.innerHTML = `<div class="tiles">
+      <div class="tile"><b>${pct(r0.rates.pass_rate)}</b><span>pass rate</span></div><div class="tile"><b>${pct(r0.rates.p0_pass_rate)}</b><span>P0 pass rate</span></div>
+      <div class="tile"><b>${r0.totals.failed + r0.totals.error}</b><span>failed</span></div><div class="tile"><b>${r0.regressions.length}</b><span>new failures</span></div>
+      <div class="tile"><b>${r0.totals.passed_healed}</b><span>healed</span></div><div class="tile"><b>${r0.totals.flaky}</b><span>flaky</span></div></div>
+    <div class="row" style="margin:0 0 8px"><span class="hint">${S.runs.length} run${S.runs.length === 1 ? "" : "s"}</span><span style="margin-left:auto"></span>
+      <button type="button" id="delrun" title="Delete the selected run: its report, evidence and history">Delete this run</button>
+      <button type="button" id="delruns" class="linkbtn" title="Delete every run of this project">Delete all runs</button></div>
+    <div class="tablewrap" id="runlist" style="max-height:44vh"><table><thead><tr><th>Started</th><th>Tests</th><th>Result</th><th>Gate</th><th class="num">Pass rate</th><th class="num">Time</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${r0.reason ? `<div class="banner warn">${esc(r0.reason)}</div>` : ""}
+    ${r0.rules.length ? `<div class="hint" style="margin-top:8px">Gate rules: ` + r0.rules.map(x => `${x.passed ? "✓" : "✗"} ${esc(x.name)} (${x.actual === null ? "n/a" : esc(x.actual)})`).join(" · ") + `</div>` : ""}
+    <h2 style="margin-top:14px">Tests in this run</h2>
+    <div id="runtests" class="tablewrap"><span class="hint" style="padding:8px">Loading…</span></div>
+    <h2 style="margin-top:18px">Test report</h2>
+    <div class="row" style="margin:0 0 6px"><span class="hint">Every test case with its steps, screenshots and failure details. Click a test case to open it.</span><span style="margin-left:auto"></span>
+      <a href="${esc(r0.report)}" target="_blank" rel="noopener">Open in a new tab</a>
+      <a href="${esc(r0.report)}" download="test-report-${esc(r0.run_id)}.html">Download</a></div>
+    <iframe class="report" id="reportframe" sandbox title="Test report for run ${esc(r0.run_id)}" src="${esc(r0.report)}"></iframe>`;
+  loadTests(r0.run_id);
+  $("#delrun").onclick = () => deleteRuns(r0.run_id, r0);
+  $("#delruns").onclick = () => deleteRuns(null);
+  $$("#runlist tbody tr[data-id]").forEach(tr => { tr.onclick = () => { S.sel = tr.dataset.id; renderRuns(); }; tr.onkeydown = e => { if (e.key === "Enter") tr.click(); }; });
+}
+
+// delete one run (runId) or every run of the project (null): its report, evidence and history. Evidence a defect points at is kept.
+async function deleteRuns(runId, r) {
+  const all = !runId, hdr = {"X-Requested-With": "results"}, q = encodeURIComponent(S.project);
+  const ask = all ? `Delete ALL ${S.runs.length} runs of this project, with their reports, screenshots and history? This cannot be undone.`
+    : `Delete the run of ${short(r)} with its report, screenshots and history? This cannot be undone.`;
+  if (!confirm(ask)) return;
+  try {
+    const d = await api(all ? `/api/project/runs?project=${q}&confirm=all` : `/api/project/run?project=${q}&run_id=${encodeURIComponent(runId)}`, {method: "DELETE", headers: hdr});
+    const kept = (d.kept_evidence_for || []);
+    toast((all ? `${d.deleted} runs deleted` : "Run deleted") + (kept.length ? `. Evidence kept for ${kept.join(", ")} (used by a defect)` : ""), kept.length ? 6000 : 2400);
+    S.projects = await api("/api/projects");
+    if (!S.projects.length) { await init(); return; }
+    if (!S.projects.some(p => p.path === S.project)) S.project = S.projects[0].path;
+    S.sel = null; fillProjects(); await loadProject();
+  } catch (e) { toast("Could not delete: " + e.message, 5000); }
+}
+
+const TEST_BADGE = {passed: ["b-pass", "Passed"], passed_healed: ["b-pass", "Passed (healed)"], failed: ["b-fail", "Failed"], error: ["b-fail", "Error"],
+  flaky: ["b-warn", "Flaky"], skipped: ["b-info", "Skipped"]};
+async function loadTests(runId) {
+  const box = $("#runtests");
+  try {
+    const all = await api(`/api/project/run/tests?project=${encodeURIComponent(S.project)}&run_id=${encodeURIComponent(runId)}`);
+    if (!box.isConnected) return;
+    const rows = all.filter(caseMatch);
+    if (all.length && !rows.length) { box.innerHTML = `<span class="hint" style="padding:8px">No ${FILTERS[S.show][1].toLowerCase()} tests in this run.</span>`; return; }
+    box.innerHTML = rows.length ? `<table><thead><tr><th>Result</th><th>Test</th><th>Priority</th><th class="num">Time</th><th>Reason and screenshot</th></tr></thead><tbody>` +
+      rows.map((r, i) => { const b = TEST_BADGE[r.status] || ["b-info", r.status];
+        return `<tr><td>${badge(b[1], b[0])}</td><td>${esc(r.title || r.case_id)}<div class="hint">${esc(r.case_id)}</div></td><td>${esc(r.priority || "")}</td>
+          <td class="num">${(r.duration_s || 0).toFixed(1)}s</td>
+          <td><a href="#reportframe" class="tcjump" data-case="${esc(r.case_id)}">Details</a> ${r.message && !r.diagnosis ? `<span class="err">${esc(r.message)}</span>` : ""}${r.diagnosis ? `<span class="err">${esc(r.diagnosis.headline)}</span>` : ""}${r.screenshot ? ` <a href="${esc(r.screenshot)}" target="_blank" rel="noopener">Screenshot</a>` : ""}</td></tr>${whyRow({...r, defect_url: defectLink(S.project, r.case_id, runId)}, i, 5)}`; }).join("") + `</tbody></table>`
+      : '<span class="hint" style="padding:8px">No tests recorded for this run.</span>';
+    $$("#runtests a.tcjump").forEach(a => a.onclick = ev => {        // open that test case inside the report below
+      const f = $("#reportframe"), run = S.runs.find(x => x.run_id === runId);
+      if (!f || !run) return;
+      ev.preventDefault();
+      f.src = run.report + "#tc-" + a.dataset.case.replace(/[^A-Za-z0-9]/g, "-");
+      f.scrollIntoView({behavior: "smooth", block: "start"});
+    });
+  } catch (e) { box.innerHTML = `<span class="err" style="padding:8px">${esc(e.message)}</span>`; }
+}
+
+// ---------------------------------------------------------------- trends -------------------------------------------------------------
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, text) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+
+/* One series over runs. Marks per the chart spec: 2px line, 10% wash, hairline grid, 8px end-dot with a surface ring,
+   a label on the last value only, a crosshair that snaps to the nearest run, and a table view. Labels are untrusted:
+   everything is written with textContent. */
+function lineChart(host, o) {
+  host.replaceChildren();
+  const pts = o.points, valid = pts.filter(p => p.value != null);
+  const head = document.createElement("div");
+  const h = document.createElement("h3"); h.textContent = o.title;
+  const sub = document.createElement("div"); sub.className = "sub";
+  sub.textContent = valid.length ? `${valid.length} run${valid.length === 1 ? "" : "s"}${o.sub ? " · " + o.sub : ""}` : (o.empty || "No data yet");
+  head.append(h, sub); host.append(head);
+  if (!valid.length) return;
+  if (valid.length === 1) sub.textContent += " · a line appears after the second run";
+
+  const W = 520, H = 190, m = {l: 44, r: 58, t: 12, b: 26}, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const top = o.max != null ? o.max : niceMax(Math.max(...valid.map(p => p.value)) * 1.05);
+  const ticks = o.max != null ? [0, 25, 50, 75, 100].map(t => t * o.max / 100) : [0, 1, 2, 3, 4].map(i => top * i / 4);
+  const X = i => m.l + (pts.length === 1 ? iw / 2 : iw * i / (pts.length - 1)), Y = v => m.t + ih * (1 - v / top);
+  const svg = el("svg", {viewBox: `0 0 ${W} ${H}`, role: "group", tabindex: "0", "aria-label": `${o.title}: ${valid.length} runs. Use the left and right arrow keys to read each run.`});
+  ticks.forEach(t => { svg.append(el("line", {class: t === 0 ? "axis" : "grid", x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t)}));
+                       svg.append(el("text", {x: m.l - 6, y: Y(t) + 4, "text-anchor": "end"}, o.fmt(t, true))); });
+  const xl = [...new Set([0, Math.round((pts.length - 1) / 2), pts.length - 1])];
+  xl.forEach(i => svg.append(el("text", {x: X(i), y: H - 6, "text-anchor": i === 0 && pts.length > 1 ? "start" : (i === pts.length - 1 && pts.length > 1 ? "end" : "middle")}, pts[i].short)));
+  // contiguous segments (a missing value breaks the line)
+  let seg = [];
+  const flush = () => {
+    if (seg.length > 1) {
+      const d = seg.map((i, k) => `${k ? "L" : "M"}${X(i)},${Y(pts[i].value)}`).join("");
+      svg.append(el("path", {class: "wash", d: `${d}L${X(seg[seg.length - 1])},${Y(0)}L${X(seg[0])},${Y(0)}Z`}));
+      svg.append(el("path", {class: "line", d}));
+    }
+    seg = [];
+  };
+  pts.forEach((p, i) => { if (p.value == null) flush(); else seg.push(i); }); flush();
+  const last = pts.length - 1 - [...pts].reverse().findIndex(p => p.value != null);
+  svg.append(el("circle", {class: "dot", cx: X(last), cy: Y(pts[last].value), r: 4}));
+  svg.append(el("text", {class: "endlabel", x: Math.min(W - 2, X(last) + 8), y: Y(pts[last].value) + 4}, o.fmt(pts[last].value)));
+  const cross = el("line", {class: "cross", y1: m.t, y2: m.t + ih, style: "display:none"});
+  const adot = el("circle", {class: "dot", r: 4, style: "display:none"});
+  const hit = el("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent"});
+  svg.append(cross, adot, hit); host.append(svg);
+
+  const tt = document.createElement("div"); tt.className = "tt"; tt.style.display = "none"; host.append(tt);
+  let active = last;
+  const show = i => {
+    active = i; const p = pts[i];
+    if (p.value == null) { tt.style.display = "none"; return; }
+    cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.style.display = "";
+    adot.setAttribute("cx", X(i)); adot.setAttribute("cy", Y(p.value)); adot.style.display = "";
+    tt.replaceChildren();
+    const b = document.createElement("b"); b.textContent = o.fmt(p.value);
+    const row = document.createElement("div"); const key = document.createElement("span"); key.className = "key";
+    row.append(key, document.createTextNode(p.label)); tt.append(b, row);
+    if (p.meta) { const mm = document.createElement("div"); mm.className = "hint"; mm.textContent = p.meta; tt.append(mm); }
+    tt.style.display = "";
+    const r = svg.getBoundingClientRect(), hr = host.getBoundingClientRect(), px = (X(i) / W) * r.width + (r.left - hr.left), py = (Y(p.value) / H) * r.height + (r.top - hr.top);
+    // keep the readout inside the plot: above the point when there is room, never over the title and subtitle
+    tt.style.left = Math.min(px + 12, hr.width - tt.offsetWidth - 4) + "px";
+    tt.style.top = Math.max(r.top - hr.top + 4, py - tt.offsetHeight - 10) + "px";
+  };
+  const nearest = ev => { const r = svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W; let best = 0, bd = 1e9;
+    pts.forEach((p, i) => { if (p.value != null && Math.abs(X(i) - x) < bd) { bd = Math.abs(X(i) - x); best = i; } }); return best; };
+  hit.addEventListener("pointermove", ev => show(nearest(ev)));
+  hit.addEventListener("pointerleave", () => { if (document.activeElement !== svg) { tt.style.display = "none"; cross.style.display = adot.style.display = "none"; } });
+  svg.addEventListener("focus", () => show(active));
+  svg.addEventListener("blur", () => { tt.style.display = "none"; cross.style.display = adot.style.display = "none"; });
+  svg.addEventListener("keydown", ev => {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return; ev.preventDefault();
+    let i = active + (ev.key === "ArrowRight" ? 1 : -1);
+    while (i >= 0 && i < pts.length && pts[i].value == null) i += ev.key === "ArrowRight" ? 1 : -1;
+    if (i >= 0 && i < pts.length) show(i);
+  });
+
+  // table view: every value is reachable without hovering
+  const btn = document.createElement("button"); btn.className = "sm"; btn.textContent = "Show as table"; btn.setAttribute("aria-pressed", "false");
+  const tbl = document.createElement("div"); tbl.className = "tbl tablewrap"; tbl.hidden = true; tbl.style.maxHeight = "220px";
+  const t = document.createElement("table"), thead = t.createTHead().insertRow();
+  ["Run", o.title].forEach(x => { const th = document.createElement("th"); th.textContent = x; thead.append(th); });
+  const tb = t.createTBody();
+  pts.forEach(p => { const r = tb.insertRow(); r.insertCell().textContent = p.label; r.insertCell().textContent = p.value == null ? "n/a" : o.fmt(p.value); });
+  tbl.append(t);
+  btn.onclick = () => { tbl.hidden = !tbl.hidden; btn.textContent = tbl.hidden ? "Show as table" : "Show chart only"; btn.setAttribute("aria-pressed", String(!tbl.hidden)); };
+  host.append(btn, tbl);
+}
+
+function renderTrends() {
+  const c = $("#content");
+  const t = S.trends;
+  if (!t || !t.runs.length) { c.innerHTML = '<div class="card empty">No history yet. Trends appear after <code>reporter build</code> has run at least once for this environment.</div>'; return; }
+  c.innerHTML = '<div class="charts"><div class="card chart" id="c1"></div><div class="card chart" id="c2"></div><div class="card chart" id="c3"></div><div class="card chart" id="c4"></div></div>';
+  const mk = (f, meta) => t.runs.map(r => ({label: short(r), short: short(r), value: f(r), meta: meta ? meta(r) : ""}));
+  const ver = r => r.app_version ? "version " + r.app_version.slice(0, 10) : "";
+  lineChart($("#c1"), {title: "Pass rate", sub: "healed and flaky tests count as passing", points: mk(r => r.pass_rate, ver), max: 100, fmt: (v, axis) => (axis ? Math.round(v) : Math.round(v * 10) / 10) + "%"});
+  lineChart($("#c2"), {title: "Tests needing a locator repair", sub: "% of tests; a rising line means the app is drifting", points: mk(r => r.heal_rate, ver), max: 100, fmt: (v, axis) => (axis ? Math.round(v) : Math.round(v * 10) / 10) + "%"});
+  lineChart($("#c3"), {title: "Run time", sub: "seconds", points: mk(r => r.duration_s, ver), fmt: (v, axis) => Math.round(v) + (axis ? "" : " s")});
+  const cov = mk(r => r.coverage && r.coverage.components_total ? Math.round(1000 * r.coverage.components_covered / r.coverage.components_total) / 10 : null,
+                 r => r.coverage ? `${r.coverage.components_covered} of ${r.coverage.components_total} components` : "");
+  lineChart($("#c4"), {title: "Component coverage", sub: "share of discovered components that have a test", points: cov, max: 100, empty: "No coverage data. Pass --coverage designer-out/coverage.json to reporter build.", fmt: (v, axis) => (axis ? Math.round(v) : Math.round(v * 10) / 10) + "%"});
+  if (t.drift && t.drift.some(d => d.rising)) {
+    const d = document.createElement("div"); d.className = "card"; d.style.marginTop = "14px";
+    const h = document.createElement("h2"); h.textContent = "Pages drifting (more locator repairs lately)"; d.append(h);
+    t.drift.filter(x => x.rising).forEach(x => { const p = document.createElement("div"); p.textContent = `${x.page}: ${x.heals} repairs in this window (recent average ${x.recent_avg} vs ${x.earlier_avg} before). Consider re-exploring this page.`; d.append(p); });
+    c.append(d);
+  }
+}
+
+// ---------------------------------------------------------------- flaky ---------------------------------------------------------------
+function renderFlaky() {
+  const c = $("#content");
+  if (!S.env) { c.innerHTML = '<div class="card empty">No history yet, so flaky tests cannot be detected.</div>'; return; }
+  if (!S.flaky.length) { c.innerHTML = `<div class="card empty">No flaky tests in the last ${S.win} runs of this environment.</div>`; return; }
+  c.innerHTML = `<p class="hint">A test is flaky when it was reported flaky, or passed and failed on the same app version. Quarantined tests still run and appear in reports, but do not count toward the gate.</p>
+    <div class="tablewrap"><table><thead><tr><th>Test</th><th class="num">Flake score</th><th class="num">Runs</th><th>Status</th><th></th></tr></thead><tbody>` +
+    S.flaky.map(f => `<tr><td>${esc(f.title)}<div class="hint">${esc(f.case_id)}</div></td><td class="num">${f.score}</td><td class="num">${f.runs}</td>
+      <td>${f.quarantined ? badge("quarantined", "b-info") + (f.reason ? `<div class="hint">${esc(f.reason)}</div>` : "") : badge("counts toward gate", "b-warn")}</td>
+      <td><button data-q="${esc(f.case_id)}" data-on="${f.quarantined ? "0" : "1"}">${f.quarantined ? "Remove from quarantine" : "Quarantine"}</button></td></tr>`).join("") + "</tbody></table></div>";
+  $$("[data-q]").forEach(b => b.onclick = async () => {
+    try {
+      await api("/api/project/quarantine", jsonBody("POST", {project: S.project, environment: S.env, case_id: b.dataset.q, quarantine: b.dataset.on === "1"}));
+      say(b.dataset.on === "1" ? "Quarantined. Rebuild the report for it to take effect in the gate." : "Removed from quarantine.", "okmsg");
+      S.flaky = await api(`/api/project/flaky?project=${encodeURIComponent(S.project)}&environment=${encodeURIComponent(S.env)}&window=${S.win}`); render();
+    } catch (e) { say(e.message, "err"); }
+  });
+}
+
+// ---------------------------------------------------------------- heals -----------------------------------------------------------------
+function renderHeals() {
+  const c = $("#content"), h = S.heals;
+  if (!h || !h.heals.length) { c.innerHTML = '<div class="card empty">No locators needed repairing in the latest run.</div>'; return; }
+  const cls = {applied_in_run: "b-warn", proposed: "b-warn", accepted: "b-pass", rejected: "b-fail"};
+  c.innerHTML = (h.can_apply ? "" : '<div class="banner warn">The generated tests folder was not found next to these results, so repairs cannot be accepted here.</div>') +
+    `<p class="hint">A repair was used during the run so the test could continue, but the tests are not changed until you accept it. Rejected repairs are never proposed again.</p>
+    <div class="tablewrap"><table><thead><tr><th>Test</th><th>How</th><th>Locator change</th><th>Status</th><th></th></tr></thead><tbody>` +
+    h.heals.map(x => {
+      const open = x.status === "applied_in_run" || x.status === "proposed";
+      return `<tr><td>${esc(x.title)}<div class="hint">${esc(x.case_id)}${x.step_n ? " · step " + x.step_n : ""}</div></td>
+        <td>${esc(x.method)}${x.score != null ? `<div class="hint">score ${x.score.toFixed(2)}</div>` : ""}</td>
+        <td><code class="loc">− ${esc(x.old)}</code><code class="loc">+ ${esc(x.new)}</code>
+          ${x.screenshot ? `<a class="hint" target="_blank" rel="noopener" href="/files/${S.project === "." ? "" : esc(S.project) + "/"}results/${esc(x.screenshot)}">element screenshot</a>` : ""}</td>
+        <td>${badge(x.status.replace(/_/g, " "), cls[x.status] || "b-info")}</td>
+        <td>${open ? `<div class="row"><button class="ok" data-h="${esc(x.id)}" data-a="accept" ${h.can_apply ? "" : "disabled"}>Accept</button><button class="bad" data-h="${esc(x.id)}" data-a="reject" ${h.can_apply ? "" : "disabled"}>Reject</button></div>` : ""}</td></tr>`;
+    }).join("") + "</tbody></table></div><div id=\"diff\"></div>";
+  $$("[data-h]").forEach(b => b.onclick = async () => {
+    try {
+      const r = await api(`/api/project/heals/${encodeURIComponent(b.dataset.h)}/${b.dataset.a}`, jsonBody("POST", {project: S.project}));
+      say(r.status === "accepted" ? "Accepted. The healed locator is now the primary one." : "Rejected. It will not be proposed again.", "okmsg");
+      S.heals = await api(`/api/project/heals?project=${encodeURIComponent(S.project)}`); render();
+      if (r.diff) { const d = document.createElement("pre"); d.textContent = r.diff; $("#content").append(d); }
+    } catch (e) { say(e.message, "err"); }
+  });
+}
+
+$("#project").onchange = e => { S.project = e.target.value; S.sel = null; S.env = null; loadProject().catch(e => say(e.message, "err")); };
+$("#show").onchange = e => { S.show = e.target.value; render(); };
+$("#refresh").onclick = () => refresh().catch(e => say(e.message, "err"));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.project) refresh().catch(() => {}); });   // back on this tab: show new runs
+init().catch(e => say(e.message, "err"));
+</script>
+</body>
+</html>
